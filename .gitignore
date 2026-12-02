@@ -1,0 +1,56 @@
+# ---------- Secrets (never commit) ----------
+.env
+*.env
+!.env.example
+
+# ---------- Python / environments ----------
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+htmlcov/
+.coverage
+
+# ---------- Data (versioned by DVC, not Git) ----------
+data/**
+!data/**/
+!data/**/.gitkeep
+!data/**/*.dvc
+
+# ---------- Models and generated artifacts ----------
+*.pt
+*.pth
+*.onnx
+*.torchscript
+legacy_models/
+artifacts/models/*
+!artifacts/models/.gitkeep
+artifacts/predictions/*
+!artifacts/predictions/.gitkeep
+
+# ---------- Experiment tracking and training output ----------
+mlruns/
+mlartifacts/
+runs/
+wandb/
+
+# ---------- Logs ----------
+logs/*
+!logs/.gitkeep
+*.log
+
+# ---------- Editor / OS ----------
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# ---------- Archives ----------
+*.zip
+*.tar
+*.tar.gz

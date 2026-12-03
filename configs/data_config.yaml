@@ -38,3 +38,37 @@ validation:
   small_image_side_px: 100       # informational flag
   reference_imgsz: [416, 640]    # training sizes used to estimate small-object risk
   small_object_px: 8             # object min-side (after resize) counted as "small"
+# ---- Added in Phase 3B ----
+# Source families: first match wins. A HEURISTIC from file names, not verified provenance.
+source_families:
+  - name: "gtsrb_like"
+    regex: '^\d{5}_\d{5}_\d{5}\.'
+  - name: "whatsapp"
+    regex: '^IMG-\d{8}-WA\d+'
+  - name: "video_frame"
+    regex: '^VID\d+|_mp4-\d+|_mov-\d+'
+  - name: "datacluster"
+    regex: '^Datacluster'
+  - name: "img_camera"
+    regex: '^IMG_\d+'
+  - name: "dscf_camera"
+    regex: '^DSCF\d+'
+  - name: "converted_name"
+    regex: '(?i)_png|_jpe?g|conv'
+  - name: "digits_only"
+    regex: '(?i)^\d+\.(jpg|jpeg|png)$'
+  - name: "d_digits"
+    regex: '(?i)^d\d+\.'
+
+bias:
+  square_size_px: 640            # images of exactly this square size are reported separately
+  size_buckets_mp: [0.2, 1.0]    # megapixel boundaries for the other images
+  area_bins: [0.02, 0.10, 0.30]  # box area / image area boundaries
+
+near_duplicates:
+  hash_side: 16                  # hash has side*side = 256 bits
+  max_bits_provisional: 24       # PROVISIONAL grouping threshold, finalised from evidence in 3C
+  report_thresholds: [4, 8, 16, 24, 32, 48]
+  candidate_max_bits: 64         # pairs up to this distance are kept for review
+  max_pairs_saved: 5000
+  cache_file: "data/validated/image_hashes.csv"

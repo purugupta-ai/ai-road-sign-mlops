@@ -1,0 +1,19 @@
+# Data ingestion settings (non-secret). Secrets live in .env only.
+roboflow:
+  api_base: "https://api.roboflow.com"
+  search_page_size: 250          # documented maximum for the search endpoint
+  request_delay_seconds: 0.3     # polite pause between API calls
+  timeout_seconds: 60
+  max_retries: 4                 # attempts per request on temporary errors
+  backoff_seconds: 2.0           # wait grows: 2s, 4s, 8s ...
+
+paths:
+  raw_dir: "data/raw"            # immutable source data
+  images_subdir: "images"
+  annotations_subdir: "annotations"
+  log_file: "logs/ingestion.log"
+
+# Class names we expect to see (checked, never silently changed)
+expected_classes:
+  - "Reflective"
+  - "Non-Reflective"

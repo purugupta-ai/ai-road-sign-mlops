@@ -1,4 +1,4 @@
-# Data ingestion settings (non-secret). Secrets live in .env only.
+# Data settings (non-secret). Secrets live in .env only.
 roboflow:
   api_base: "https://api.roboflow.com"
   search_page_size: 250          # documented maximum for the search endpoint
@@ -12,8 +12,29 @@ paths:
   images_subdir: "images"
   annotations_subdir: "annotations"
   log_file: "logs/ingestion.log"
+  validated_dir: "data/validated"    # derived tables (versioned by DVC, not Git)
+  reports_dir: "artifacts/reports"   # human-readable reports (committed)
 
 # Class names we expect to see (checked, never silently changed)
 expected_classes:
   - "Reflective"
   - "Non-Reflective"
+
+# Single source of truth for class IDs in the whole project
+class_names:
+  0: "Reflective"
+  1: "Non-Reflective"
+positive_class: "Non-Reflective"     # the class whose recall and precision we report
+
+validation:
+  verify_checksums: true         # re-hash every raw file against manifest.csv
+  bounds_ok_px: 1.0              # overshoot up to this is clipped without a warning
+  bounds_critical_px: 20.0       # overshoot above this is CRITICAL (frame problem)
+  api_box_tolerance_px: 0.05     # Roboflow x/y/w/h vs box derived from polygon points
+  min_polygon_points: 3
+  min_box_side_px: 2.0           # boxes thinner than this get a warning
+  duplicate_object_iou: 0.7      # two objects in one image overlapping this much are flagged
+  large_image_megapixels: 12.0   # informational flag
+  small_image_side_px: 100       # informational flag
+  reference_imgsz: [416, 640]    # training sizes used to estimate small-object risk
+  small_object_px: 8             # object min-side (after resize) counted as "small"

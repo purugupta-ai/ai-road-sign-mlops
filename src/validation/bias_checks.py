@@ -1,7 +1,7 @@
 """Bias and shortcut checks: could a model learn "where the picture came from"
 (or "how big the sign is") instead of reflectivity?
 
-Reads data/validated/images.csv and objects.csv (written by run_validation).
+Reads data/validated/images.csv and labels_curated.csv (written by run_validation).
 Writes artifacts/reports/bias_report.json and bias_report.md. Changes no data.
 
 "Source family" is a HEURISTIC based on file-name patterns in the config.
@@ -139,9 +139,9 @@ def run(args: argparse.Namespace) -> int:
     paths, bcfg = cfg["paths"], cfg["bias"]
     validated_dir = resolve(paths["validated_dir"])
     reports_dir = resolve(paths["reports_dir"])
-    for needed in ("images.csv", "objects.csv"):
+    for needed in ("images.csv", "labels_curated.csv"):
         if not (validated_dir / needed).is_file():
-            print(f"ERROR: {needed} not found. Run src.validation.run_validation first.")
+            print(f"ERROR: {needed} not found. Run src.validation.curate first.")
             return 1
 
     labels = [cfg["class_names"][k] for k in sorted(cfg["class_names"])]
@@ -150,7 +150,7 @@ def run(args: argparse.Namespace) -> int:
 
     with open(validated_dir / "images.csv", newline="", encoding="utf-8") as fh:
         images = {r["image_id"]: r for r in csv.DictReader(fh)}
-    with open(validated_dir / "objects.csv", newline="", encoding="utf-8") as fh:
+    with open(validated_dir / "labels_curated.csv", newline="", encoding="utf-8") as fh:
         objects = list(csv.DictReader(fh))
 
     rows = []

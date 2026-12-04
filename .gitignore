@@ -54,3 +54,6 @@ Desktop.ini
 *.zip
 *.tar
 *.tar.gz
+
+# Derived review images
+artifacts/overlays/

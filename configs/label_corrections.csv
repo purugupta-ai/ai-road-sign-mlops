@@ -1,0 +1,5 @@
+image_id,obj_index,action,expect_label,expect_box,new_label,reason,decided_by,decided_on
+JYRcHDx7OsqSO4NoSadS,0,relabel,Non-Reflective,1088;223;1191;350,Reflective,same sign as copy JlSD7y4iHhPYGFwwIm0Z - owner verdict Reflective,owner,2026-12-03
+7TL01M22WTL1rrRSmVpi,0,relabel,Non-Reflective,590;332;653;376,Reflective,left sign of the 106_png scene - owner revised verdict Reflective,owner,2026-12-03
+7TL01M22WTL1rrRSmVpi,1,relabel,Non-Reflective,726;329;793;370,Reflective,right sign of the 106_png scene - owner revised verdict Reflective,owner,2026-12-03
+tWXcvAZaSqkTNy7MPKCU,1,drop,Reflective,3464;0;3561;356,,rectangle on empty sky - not a sign (owner checked),owner,2026-12-03

@@ -72,3 +72,29 @@ near_duplicates:
   candidate_max_bits: 64         # pairs up to this distance are kept for review
   max_pairs_saved: 5000
   cache_file: "data/validated/image_hashes.csv"
+
+# ---- Added in Phase 3C ----
+overlays:
+  out_dir: "artifacts/overlays"
+  tile_size: [440, 330]
+  columns: 4
+  rows_per_sheet: 3
+  seed: 42
+  rectangle_samples_each: 9      # rectangle-only images and mixed (rectangle + polygon) images
+  random_per_class: 12
+  pair_samples: 6
+
+# ---- Added in Phase 3D ----
+curation:
+  corrections_file: "configs/label_corrections.csv"
+  exclusions_file: "configs/image_exclusions.csv"
+  correction_box_tolerance_px: 1.5
+  redundant_iou: 0.9              # same class + same image + IoU >= this: keep the first only
+  consistency_max_bits: 16        # look-alike pairs up to this distance are compared label by label
+  consistency_match_iou: 0.5      # two boxes (one per copy) count as "the same sign" above this overlap
+
+# ---- Added in Phase 3E ----
+letterbox:
+  thumb_max_side: 160            # images are shrunk to this size before measuring
+  black_max_value: 12            # a row or column counts as "black" if its brightest pixel is <= this (0-255)
+  min_pad_fraction: 0.03         # at least this share of the image must be padding to be flagged

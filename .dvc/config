@@ -1,0 +1,5 @@
+[core]
+    analytics = false
+    remote = localstore
+['remote "localstore"']
+    url = E:\Backups\AI_Road_Sign_MLOps_Fresh\dvc_store

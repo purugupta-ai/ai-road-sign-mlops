@@ -1,0 +1,56 @@
+stages:
+  ingest:
+    cmd: python -m src.ingestion.roboflow_ingest
+    deps:
+      - src/ingestion
+    params:
+      - configs/data_config.yaml:
+          - roboflow
+          - expected_classes
+          - paths.raw_dir
+          - paths.images_subdir
+          - paths.annotations_subdir
+    outs:
+      - data/raw:
+          persist: true
+
+  validate:
+    cmd: python -m src.validation.run_all
+    deps:
+      - data/raw
+      - src/validation
+      - configs/label_corrections.csv
+      - configs/image_exclusions.csv
+    params:
+      - configs/data_config.yaml:
+          - paths
+          - class_names
+          - expected_classes
+          - positive_class
+          - validation
+          - source_families
+          - bias
+          - near_duplicates
+          - curation
+          - letterbox
+    outs:
+      - data/validated:
+          persist: true
+
+  split:
+    cmd: python -m src.data_splitting.make_split
+    deps:
+      - data/validated
+      - data/raw/manifest.csv
+      - src/data_splitting
+    params:
+      - configs/data_config.yaml:
+          - paths.raw_dir
+          - paths.validated_dir
+          - paths.reports_dir
+          - class_names
+          - positive_class
+          - source_families
+          - split
+    outs:
+      - data/splits

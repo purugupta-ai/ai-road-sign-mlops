@@ -1,7 +1,7 @@
 # Data quality report
 
-- Generated (UTC): 2026-12-04T03:51:01+00:00
-- Code commit: `dd2bd64178b12ccad8cab7dd9e1029f0993224f3` (working tree changed: False)
+- Generated (UTC): 2026-12-04T08:55:28+00:00
+- Code commit: `5a077814b197fbbbb8b7f2bf1024f85951d4833b` (working tree changed: True)
 - **Verdict: PASS**  (CRITICAL 0, WARNING 7, INFO 44)
 - Dataset fingerprint: `ac45ead34c2f2067238febfed7ca1d9825d525d11cf3a5c068b394fb58905db1`
 - Checksums re-verified: True

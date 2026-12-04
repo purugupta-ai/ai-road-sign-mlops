@@ -18,7 +18,6 @@ htmlcov/
 # ---------- Data (versioned by DVC, not Git) ----------
 data/**
 !data/**/
-!data/**/.gitkeep
 !data/**/*.dvc
 
 # ---------- Models and generated artifacts ----------

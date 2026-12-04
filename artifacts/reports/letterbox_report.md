@@ -1,7 +1,7 @@
 # Letterbox (black bar) report
 
-- Generated (UTC): 2026-12-04T03:51:46+00:00
-- Code commit: `dd2bd64178b12ccad8cab7dd9e1029f0993224f3` (working tree changed: False)
+- Generated (UTC): 2026-12-04T08:56:08+00:00
+- Code commit: `5a077814b197fbbbb8b7f2bf1024f85951d4833b` (working tree changed: True)
 - Parameters: {'thumb_max_side': 160, 'black_max_value': 12, 'min_pad_fraction': 0.03}
 
 Only black padding is measured. A very dark night photo can be flagged by mistake.

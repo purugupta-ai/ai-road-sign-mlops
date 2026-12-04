@@ -1,0 +1,207 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingestion.roboflow_ingest
+    deps:
+    - path: src/ingestion
+      hash: md5
+      md5: 27b88a580820b35534ca7b700cd3117d.dir
+      size: 27459
+      nfiles: 3
+    params:
+      configs/data_config.yaml:
+        expected_classes:
+        - Reflective
+        - Non-Reflective
+        paths.annotations_subdir: annotations
+        paths.images_subdir: images
+        paths.raw_dir: data/raw
+        roboflow:
+          api_base: https://api.roboflow.com
+          search_page_size: 250
+          request_delay_seconds: 0.3
+          timeout_seconds: 60
+          max_retries: 4
+          backoff_seconds: 2.0
+    outs:
+    - path: data/raw
+      hash: md5
+      md5: 2c7b0742e4bbbd974ea25b244ab85f63.dir
+      size: 407743626
+      nfiles: 2009
+  validate:
+    cmd: python -m src.validation.run_all
+    deps:
+    - path: configs/image_exclusions.csv
+      hash: md5
+      md5: 7811825c8781822568cafa867d4f7170
+      size: 344
+    - path: configs/label_corrections.csv
+      hash: md5
+      md5: a604e603cc93595ca86867ab035276f8
+      size: 686
+    - path: data/raw
+      hash: md5
+      md5: 2c7b0742e4bbbd974ea25b244ab85f63.dir
+      size: 407743626
+      nfiles: 2009
+    - path: src/validation
+      hash: md5
+      md5: b4e93d37d98e228a376e9d7a55eb39a2.dir
+      size: 117408
+      nfiles: 18
+    params:
+      configs/data_config.yaml:
+        bias:
+          square_size_px: 640
+          size_buckets_mp:
+          - 0.2
+          - 1.0
+          area_bins:
+          - 0.02
+          - 0.1
+          - 0.3
+        class_names:
+          0: Reflective
+          1: Non-Reflective
+        curation:
+          corrections_file: configs/label_corrections.csv
+          exclusions_file: configs/image_exclusions.csv
+          correction_box_tolerance_px: 1.5
+          redundant_iou: 0.9
+          consistency_max_bits: 16
+          consistency_match_iou: 0.5
+        expected_classes:
+        - Reflective
+        - Non-Reflective
+        letterbox:
+          thumb_max_side: 160
+          black_max_value: 12
+          min_pad_fraction: 0.03
+        near_duplicates:
+          hash_side: 16
+          max_bits_provisional: 24
+          report_thresholds:
+          - 4
+          - 8
+          - 16
+          - 24
+          - 32
+          - 48
+          candidate_max_bits: 64
+          max_pairs_saved: 5000
+          cache_file: data/validated/image_hashes.csv
+        paths:
+          raw_dir: data/raw
+          images_subdir: images
+          annotations_subdir: annotations
+          log_file: logs/ingestion.log
+          validated_dir: data/validated
+          reports_dir: artifacts/reports
+        positive_class: Non-Reflective
+        source_families:
+        - name: gtsrb_like
+          regex: ^\d{5}_\d{5}_\d{5}\.
+        - name: whatsapp
+          regex: ^IMG-\d{8}-WA\d+
+        - name: video_frame
+          regex: ^VID\d+|_mp4-\d+|_mov-\d+
+        - name: datacluster
+          regex: ^Datacluster
+        - name: img_camera
+          regex: ^IMG_\d+
+        - name: dscf_camera
+          regex: ^DSCF\d+
+        - name: converted_name
+          regex: (?i)_png|_jpe?g|conv
+        - name: digits_only
+          regex: (?i)^\d+\.(jpg|jpeg|png)$
+        - name: d_digits
+          regex: (?i)^d\d+\.
+        validation:
+          verify_checksums: true
+          bounds_ok_px: 1.0
+          bounds_critical_px: 20.0
+          api_box_tolerance_px: 0.05
+          min_polygon_points: 3
+          min_box_side_px: 2.0
+          duplicate_object_iou: 0.7
+          large_image_megapixels: 12.0
+          small_image_side_px: 100
+          reference_imgsz:
+          - 416
+          - 640
+          small_object_px: 8
+    outs:
+    - path: data/validated
+      hash: md5
+      md5: e0cf1d0f7db7a17aceb43aee749fbd57.dir
+      size: 1051272
+      nfiles: 12
+  split:
+    cmd: python -m src.data_splitting.make_split
+    deps:
+    - path: data/raw/manifest.csv
+      hash: md5
+      md5: fa1b2735621734b0d5b010979deb1158
+      size: 280141
+    - path: data/validated
+      hash: md5
+      md5: e0cf1d0f7db7a17aceb43aee749fbd57.dir
+      size: 1051272
+      nfiles: 12
+    - path: src/data_splitting
+      hash: md5
+      md5: 5dc888ac3575e52623a281387ca40e83.dir
+      size: 21633
+      nfiles: 2
+    params:
+      configs/data_config.yaml:
+        class_names:
+          0: Reflective
+          1: Non-Reflective
+        paths.raw_dir: data/raw
+        paths.reports_dir: artifacts/reports
+        paths.validated_dir: data/validated
+        positive_class: Non-Reflective
+        source_families:
+        - name: gtsrb_like
+          regex: ^\d{5}_\d{5}_\d{5}\.
+        - name: whatsapp
+          regex: ^IMG-\d{8}-WA\d+
+        - name: video_frame
+          regex: ^VID\d+|_mp4-\d+|_mov-\d+
+        - name: datacluster
+          regex: ^Datacluster
+        - name: img_camera
+          regex: ^IMG_\d+
+        - name: dscf_camera
+          regex: ^DSCF\d+
+        - name: converted_name
+          regex: (?i)_png|_jpe?g|conv
+        - name: digits_only
+          regex: (?i)^\d+\.(jpg|jpeg|png)$
+        - name: d_digits
+          regex: (?i)^d\d+\.
+        split:
+          seed: 42
+          ratios:
+            train: 0.7
+            val: 0.15
+            test: 0.15
+          group_max_bits: 32
+          sequence_key_regex: 
+            ^(?P<key>.+?)[_-](?:mp4|mov|avi|mkv)-\d+\.[A-Za-z0-9]+$
+          positive_weight: 6.0
+          family_weight: 0.5
+          out_dir: data/splits
+          gates:
+            max_image_share_error: 0.03
+            max_object_share_error: 0.05
+            min_positive_objects_val_test: 40
+    outs:
+    - path: data/splits
+      hash: md5
+      md5: 7c316da4a2c20c2065097353989e7c61.dir
+      size: 93814
+      nfiles: 2

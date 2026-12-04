@@ -1,7 +1,7 @@
 # Bias and shortcut report
 
-- Generated (UTC): 2026-12-04T08:56:08+00:00
-- Code commit: `5a077814b197fbbbb8b7f2bf1024f85951d4833b` (working tree changed: True)
+- Generated (UTC): 2026-12-04T09:45:43+00:00
+- Code commit: `508048155cefb3d1d48a5f891c848b511a037ce5` (working tree changed: True)
 - Objects analysed: 1303  |  positive class: Non-Reflective
 
 Source families are guessed from file names. The shortcut scores below are measured on the same data (in-sample), so they are optimistic: they show how much a shortcut COULD help, not what a model would score. 'Many cells' means a feature has many values, which also inflates the score.

@@ -188,3 +188,22 @@ def test_refuses_an_output_folder_that_would_delete_source_data(tmp_path):
     config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
     assert run(parse_args(["--config", str(config_path)])) == 1
     assert (tmp_path / "validated" / "labels_curated.csv").is_file()
+
+
+# ----------------------------------------------------------------------- bar threshold and reasons
+from src.processing.build_dataset import content_box_result  # noqa: E402
+
+
+def test_a_faint_edge_above_black_is_only_cut_with_a_higher_threshold():
+    image = padded(200, 100, 20)                                  # black bars
+    image.paste(Image.new("RGB", (160, 3), (18, 18, 18)), (20, 97))   # a faint dark strip under the picture
+    assert content_box(image, 10, 0.3) == (20, 0, 180, 100)       # strip counts as content at threshold 10
+    assert content_box(image, 24, 0.3) == (20, 0, 180, 97)        # and is cut at threshold 24
+
+
+def test_the_reason_for_not_cutting_is_given():
+    assert "entirely dark" in content_box_result(Image.new("RGB", (50, 50), (0, 0, 0)), 10, 0.3)[1]
+    assert "less than the safety limit" in content_box_result(
+        (lambda im: (im.paste(Image.new("RGB", (10, 10), (200, 200, 200)), (40, 40)), im)[1])(
+            Image.new("RGB", (100, 100), (0, 0, 0))), 10, 0.3)[1]
+    assert "no black bars" in content_box_result(Image.new("RGB", (50, 50), (120, 120, 120)), 10, 0.3)[1]

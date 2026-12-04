@@ -1,8 +1,8 @@
 # Processed dataset
 
-- Generated (UTC): 2026-12-04T09:26:54+00:00
-- Code commit: `ea49286bccd8693c95285e29eabf284a93863ab2` (code changed since commit: True)
-- Parameters: {'out_dir': 'data/processed', 'jpeg_quality': 95, 'max_side': 2048, 'crop_bars': True, 'min_content_fraction': 0.3, 'min_object_retention': 0.5, 'crop_margin': 0.1, 'min_crop_side_px': 24, 'min_box_side_px': 2.0}
+- Generated (UTC): 2026-12-04T09:47:04+00:00
+- Code commit: `508048155cefb3d1d48a5f891c848b511a037ce5` (code changed since commit: True)
+- Parameters: {'out_dir': 'data/processed', 'jpeg_quality': 95, 'max_side': 2048, 'crop_bars': True, 'min_content_fraction': 0.3, 'min_object_retention': 0.5, 'crop_margin': 0.1, 'bar_threshold': 24, 'min_crop_side_px': 24, 'min_box_side_px': 2.0}
 - **Verdict: PASS**
 
 Upright images, black bars cut away where flagged, boxes for the detector (polygons kept in `polygons/`), one crop per object for the classifier. No augmentation is applied here.
@@ -17,7 +17,7 @@ Upright images, black bars cut away where flagged, boxes for the detector (polyg
 
 ## What was changed
 
-- Images with black bars cut away: 172 (of 173 flagged)
+- Images with black bars cut away: 173 (of 173 flagged)
 - Images scaled down to at most 2048px on the long side: 55
 - Objects dropped by the bar cut: 0
 - Objects trimmed by the bar cut: 0
@@ -27,9 +27,10 @@ Upright images, black bars cut away where flagged, boxes for the detector (polyg
 
 |  | images | still padded |
 |---|---|---|
-| all | 1001 | 2 |
+| all | 1001 | 1 |
 
-Before processing, 174 images were flagged.
+Of the 173 images flagged as padded, 173 were cut.
+- Still padded: qEEcQsi4yByDdLBj30bFLw.jpg (NpnNztU73r1ef6Gs9vGg): 0.0794, letterbox
 
 ## Problems
 

@@ -10,12 +10,28 @@ from pathlib import Path
 from src.validation.issues import CRITICAL, WARNING, IssueLog
 
 
+ROBOFLOW = "roboflow"
+EXTRA_MANIFEST = "manifest_extra.csv"      # images added by import adapters (see src/ingestion/import_folder.py)
+
+
 def load_manifest(raw_dir: Path) -> list[dict]:
+    """All images: the Roboflow manifest plus, when present, the manifest of imported batches.
+
+    Every row gets `source` and `batch_id` (Roboflow rows: "roboflow").
+    """
     path = raw_dir / "manifest.csv"
     if not path.is_file():
         raise FileNotFoundError(f"manifest not found: {path}")
     with open(path, newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+        rows = list(csv.DictReader(fh))
+    for r in rows:
+        r.setdefault("source", ROBOFLOW)
+        r.setdefault("batch_id", ROBOFLOW)
+    extra = raw_dir / EXTRA_MANIFEST
+    if extra.is_file():
+        with open(extra, newline="", encoding="utf-8") as fh:
+            rows += list(csv.DictReader(fh))
+    return rows
 
 
 def sha256_file(path: Path) -> str:
@@ -105,15 +121,17 @@ def check_raw_integrity(raw_dir: Path, images_subdir: str, annotations_subdir: s
                 if p.is_file() and not p.name.endswith(".part") and p.name not in known:
                     log.add("orphan_file", WARNING, "", f"not in manifest: {folder.name}/{p.name}")
 
+    # Roboflow-only checks look at the Roboflow rows; imported batches have no Roboflow listing
+    roboflow_ids = [r["image_id"] for r in rows if r.get("source", ROBOFLOW) == ROBOFLOW]
     # The saved Roboflow listing must agree with the manifest
     index = _read_json(raw_dir / "search_index.json")
     if index is None:
         log.add("missing_search_index", CRITICAL, "", "search_index.json missing or unreadable")
     else:
         index_ids = {r.get("id") for r in index.get("results", [])}
-        if index_ids != set(ids):
+        if index_ids != set(roboflow_ids):
             log.add("index_manifest_mismatch", CRITICAL, "",
-                    f"search index lists {len(index_ids)} images, manifest lists {len(set(ids))}")
+                    f"search index lists {len(index_ids)} images, manifest lists {len(set(roboflow_ids))}")
     if sorted(raw_dir.glob("search_index_*.json")):
         log.add("dataset_changed_since_first_ingestion", WARNING, "",
                 "Roboflow data changed between ingestions; review before trusting old splits")
@@ -124,8 +142,9 @@ def check_raw_integrity(raw_dir: Path, images_subdir: str, annotations_subdir: s
         log.add("missing_source_metadata", CRITICAL, "", "source_metadata.json missing or unreadable")
     else:
         reported = (meta.get("counts") or {}).get("roboflow_reported_total")
-        if reported != len(rows):
-            log.add("total_mismatch", CRITICAL, "", f"Roboflow reported {reported}, manifest has {len(rows)}")
+        if reported != len(roboflow_ids):
+            log.add("total_mismatch", CRITICAL, "",
+                    f"Roboflow reported {reported}, manifest has {len(roboflow_ids)}")
         if meta.get("generated_dataset_version_used") is not False:
             log.add("generated_version_flag", CRITICAL, "", "metadata does not confirm that no generated version was used")
         if meta.get("roboflow_preprocessing_or_augmentation_used") is not False:

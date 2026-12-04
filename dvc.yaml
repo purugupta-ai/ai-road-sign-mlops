@@ -72,3 +72,19 @@ stages:
           - processing
     outs:
       - data/processed
+
+  batches:
+    cmd: python -m src.validation.batches_report
+    deps:
+      - data/raw
+      - data/validated
+      - data/splits
+      - src/validation/batches_report.py
+    params:
+      - configs/data_config.yaml:
+          - paths
+          - class_names
+          - positive_class
+          - split.out_dir
+          - split.group_max_bits
+          - batches

@@ -1,0 +1,37 @@
+{
+  "generated_utc": "2026-12-04T09:47:17+00:00",
+  "git_commit": "508048155cefb3d1d48a5f891c848b511a037ce5",
+  "git_dirty": true,
+  "labels": [
+    "Reflective",
+    "Non-Reflective"
+  ],
+  "positive_class": "Non-Reflective",
+  "parameters": {
+    "share_gap": 0.15,
+    "min_images": 20
+  },
+  "batches": {
+    "roboflow": {
+      "images": 1003,
+      "included": 1001,
+      "objects": {
+        "Reflective": 866,
+        "Non-Reflective": 437
+      },
+      "positive_share": 0.3353798925556408,
+      "padded_share": 0.17282717282717283,
+      "median_megapixels": 0.4096,
+      "median_area_ratio": 0.0145,
+      "splits": {
+        "test": 153,
+        "train": 695,
+        "val": 153,
+        "excluded": 2
+      },
+      "near_duplicates_of_other_batches": 0,
+      "source": "roboflow",
+      "flags": []
+    }
+  }
+}

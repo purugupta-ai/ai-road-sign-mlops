@@ -52,8 +52,8 @@ LOG_COLUMNS = ["action", "image_id", "obj_index", "detail"]
 # --------------------------------------------------------------------------
 # Geometry helpers (pure functions)
 # --------------------------------------------------------------------------
-def content_box(image: Image.Image, black_max_value: int, min_content_fraction: float):
-    """(x0, y0, x1, y1) of the picture without solid black bars, or None when nothing should be cut.
+def content_box_result(image: Image.Image, black_max_value: int, min_content_fraction: float):
+    """(box, reason): the picture without solid black bars, or (None, why nothing is cut).
 
     The content box is the bounding box of all pixels brighter than black_max_value, which is the
     same as removing every outer row and column whose brightest pixel is <= black_max_value.
@@ -62,13 +62,19 @@ def content_box(image: Image.Image, black_max_value: int, min_content_fraction: 
     bright = gray.point(lambda v: 255 if v > black_max_value else 0)
     box = bright.getbbox()
     if box is None:
-        return None                                     # entirely dark: nothing can be defined
+        return None, "the image is entirely dark, so no bars can be told from content"
     x0, y0, x1, y1 = box
-    if (x1 - x0) * (y1 - y0) < min_content_fraction * image.width * image.height:
-        return None                                     # suspicious: refuse to throw most of it away
+    share = (x1 - x0) * (y1 - y0) / (image.width * image.height)
+    if share < min_content_fraction:
+        return None, f"only {share:.0%} of the image would remain, which is less than the safety limit"
     if (x0, y0, x1, y1) == (0, 0, image.width, image.height):
-        return None
-    return box
+        return None, "no black bars at the edges at this threshold"
+    return box, ""
+
+
+def content_box(image: Image.Image, black_max_value: int, min_content_fraction: float):
+    """Just the box of content_box_result (None when nothing should be cut)."""
+    return content_box_result(image, black_max_value, min_content_fraction)[0]
 
 
 def shift_box(box, dx, dy, width, height):
@@ -134,14 +140,15 @@ def process_image(row: dict, objects: list[dict], polygons: dict[int, list], src
     dx = dy = 0
     cropped = False
     if flagged and pcfg["crop_bars"]:
-        box = content_box(full, black_max_value, float(pcfg["min_content_fraction"]))
+        box, reason = content_box_result(full, int(pcfg.get("bar_threshold", black_max_value)),
+                                         float(pcfg["min_content_fraction"]))
         if box is not None:
             full = full.crop(box)
             dx, dy = box[0], box[1]
             cropped = True
         else:
             log.append({"action": "bars_not_cropped", "image_id": image_id, "obj_index": "",
-                        "detail": "flagged as padded but no safe content box was found"})
+                        "detail": f"flagged as padded but not cut: {reason}"})
     width, height = full.size
 
     kept = []
@@ -297,8 +304,10 @@ def report_markdown(summary: dict) -> str:
     res = summary["residual_padding"]
     out.append(md_table(["", "images", "still padded"],
                         [["all", res["images"], res["flagged"]]]))
-    out += ["", "Before processing, 174 images were flagged." if summary.get("flagged_images") else "", "",
-            "## Problems", ""]
+    out += ["", f"Of the {summary['flagged_images']} images flagged as padded, {summary['bars_cropped']} were cut."]
+    out += [f"- Still padded: {e['image_name']} ({e['image_id']}): {e['pad_fraction']}, {e['kind']}" for e in res.get("list", [])]
+    out += [f"- Not cut: {e}" for e in summary.get("not_cut", [])]
+    out += ["", "## Problems", ""]
     out += [f"- {p}" for p in summary["problems"]] or ["None."]
     out.append("")
     return "\n".join(out)
@@ -381,11 +390,16 @@ def run(args: argparse.Namespace) -> int:
     problems += compare_with_split(disk_counts, split_metrics, dropped, labels)
 
     residual = Counter()
+    still_padded = []
     for item in tqdm(processed, desc="Re-measuring padding", unit="img"):
         gray = load_gray_thumb(out_root / "yolo" / "images" / item["file"].split("/")[0] / f"{item['image_id']}.jpg",
                                int(lcfg["thumb_max_side"]))
         residual["images"] += 1
-        residual["flagged"] += bool(measure_bars(gray, int(lcfg["black_max_value"]), float(lcfg["min_pad_fraction"]))["letterboxed"])
+        bars = measure_bars(gray, int(lcfg["black_max_value"]), float(lcfg["min_pad_fraction"]))
+        residual["flagged"] += bool(bars["letterboxed"])
+        if bars["letterboxed"]:
+            still_padded.append({"image_id": item["image_id"], "image_name": item["image_name"],
+                                 "pad_fraction": round(bars["pad_fraction"], 4), "kind": bars["kind"]})
 
     crops_by = {s: Counter(c["label"] for c in crops if c["split"] == s) for s in SPLITS}
     summary = {
@@ -398,7 +412,8 @@ def run(args: argparse.Namespace) -> int:
         "dropped_by_crop": sum(dropped.values()),
         "trimmed_by_crop": sum(1 for e in log if e["action"] == "object_trimmed_by_crop"),
         "crops_too_small": sum(1 for e in log if e["action"] == "crop_too_small"),
-        "residual_padding": {"images": residual["images"], "flagged": residual["flagged"]},
+        "residual_padding": {"images": residual["images"], "flagged": residual["flagged"], "list": still_padded},
+        "not_cut": [e["image_id"] + ": " + e["detail"] for e in log if e["action"] == "bars_not_cropped"],
         "problems": problems, "verdict": "FAIL" if problems else "PASS"}
     write_text_atomic(reports_dir / "processing_report.json", json.dumps(summary, indent=2))
     write_text_atomic(reports_dir / "processing_report.md", report_markdown(summary))
@@ -410,6 +425,10 @@ def run(args: argparse.Namespace) -> int:
         print(f"{s:6s} images={summary['images'][s]:4d}  objects: {parts}  crops: {crop_parts}")
     print(f"Bars cut away: {summary['bars_cropped']} of {summary['flagged_images']} flagged  |  "
           f"still padded afterwards: {residual['flagged']} of {residual['images']}")
+    for entry in still_padded:
+        print(f"  still padded: {entry['image_name']} ({entry['image_id']}) {entry['pad_fraction']} {entry['kind']}")
+    for entry in summary["not_cut"]:
+        print(f"  not cut: {entry}")
     print(f"Downscaled: {summary['downscaled']}  |  objects dropped by the bar cut: {summary['dropped_by_crop']}  |  "
           f"trimmed: {summary['trimmed_by_crop']}  |  crops too small: {summary['crops_too_small']}")
     print(f"VERDICT: {summary['verdict']}")

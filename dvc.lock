@@ -5,9 +5,9 @@ stages:
     deps:
     - path: src/ingestion
       hash: md5
-      md5: 27b88a580820b35534ca7b700cd3117d.dir
-      size: 27459
-      nfiles: 3
+      md5: b78368a60046e19950b07fa926325a78.dir
+      size: 39972
+      nfiles: 4
     params:
       configs/data_config.yaml:
         expected_classes:
@@ -26,8 +26,8 @@ stages:
     outs:
     - path: data/raw
       hash: md5
-      md5: 2c7b0742e4bbbd974ea25b244ab85f63.dir
-      size: 407743626
+      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      size: 407744623
       nfiles: 2009
   validate:
     cmd: python -m src.validation.run_all
@@ -42,14 +42,14 @@ stages:
       size: 686
     - path: data/raw
       hash: md5
-      md5: 2c7b0742e4bbbd974ea25b244ab85f63.dir
-      size: 407743626
+      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      size: 407744623
       nfiles: 2009
     - path: src/validation
       hash: md5
-      md5: b4e93d37d98e228a376e9d7a55eb39a2.dir
-      size: 117408
-      nfiles: 18
+      md5: 07064f8630d7d40800c31d98e3f987ee.dir
+      size: 127816
+      nfiles: 19
     params:
       configs/data_config.yaml:
         bias:
@@ -143,8 +143,8 @@ stages:
     deps:
     - path: data/raw/manifest.csv
       hash: md5
-      md5: fa1b2735621734b0d5b010979deb1158
-      size: 280141
+      md5: e88a48c44c45abc2a4e59a328c56af20
+      size: 281144
     - path: data/validated
       hash: md5
       md5: e0cf1d0f7db7a17aceb43aee749fbd57.dir
@@ -202,7 +202,7 @@ stages:
     outs:
     - path: data/splits
       hash: md5
-      md5: 1c18b0a1bdb1c9f915de213b626fe287.dir
+      md5: 6a62319bf9717d3f8f05107867b153cc.dir
       size: 159110
       nfiles: 2
   process:
@@ -210,12 +210,12 @@ stages:
     deps:
     - path: data/raw
       hash: md5
-      md5: 2c7b0742e4bbbd974ea25b244ab85f63.dir
-      size: 407743626
+      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      size: 407744623
       nfiles: 2009
     - path: data/splits
       hash: md5
-      md5: 1c18b0a1bdb1c9f915de213b626fe287.dir
+      md5: 6a62319bf9717d3f8f05107867b153cc.dir
       size: 159110
       nfiles: 2
     - path: data/validated
@@ -225,8 +225,8 @@ stages:
       nfiles: 12
     - path: src/processing
       hash: md5
-      md5: ab125c2e671dfb2a1d88befee311f007.dir
-      size: 23775
+      md5: 0ca53bcb38f0afa4dcd1ba8d6909a24f.dir
+      size: 25001
       nfiles: 2
     params:
       configs/data_config.yaml:
@@ -252,12 +252,53 @@ stages:
           min_content_fraction: 0.3
           min_object_retention: 0.5
           crop_margin: 0.1
+          bar_threshold: 24
           min_crop_side_px: 24
           min_box_side_px: 2.0
         split.out_dir: data/splits
     outs:
     - path: data/processed
       hash: md5
-      md5: 3e5c703420bd3c1e6d7cfe98c286996d.dir
-      size: 248620973
+      md5: 1e21f68e7e8e72a431dd9044197e2a66.dir
+      size: 248875819
       nfiles: 4272
+  batches:
+    cmd: python -m src.validation.batches_report
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      size: 407744623
+      nfiles: 2009
+    - path: data/splits
+      hash: md5
+      md5: 6a62319bf9717d3f8f05107867b153cc.dir
+      size: 159110
+      nfiles: 2
+    - path: data/validated
+      hash: md5
+      md5: e0cf1d0f7db7a17aceb43aee749fbd57.dir
+      size: 1051272
+      nfiles: 12
+    - path: src/validation/batches_report.py
+      hash: md5
+      md5: d040cabd979b7b204847b24106a59fba
+      size: 9705
+    params:
+      configs/data_config.yaml:
+        batches:
+          share_gap: 0.15
+          min_images: 20
+        class_names:
+          0: Reflective
+          1: Non-Reflective
+        paths:
+          raw_dir: data/raw
+          images_subdir: images
+          annotations_subdir: annotations
+          log_file: logs/ingestion.log
+          validated_dir: data/validated
+          reports_dir: artifacts/reports
+        positive_class: Non-Reflective
+        split.group_max_bits: 32
+        split.out_dir: data/splits

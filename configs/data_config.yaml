@@ -124,5 +124,11 @@ processing:
   min_content_fraction: 0.30    # refuse to cut if less than this share of the image would remain
   min_object_retention: 0.50    # an object that loses more than half its box to the cut is dropped (and logged)
   crop_margin: 0.10             # context around each classifier crop, as a share of the box size
+  bar_threshold: 24             # brightness up to which an edge counts as a black bar (cutting only)
   min_crop_side_px: 24          # smaller crops are skipped (and logged)
   min_box_side_px: 2.0
+
+
+batches:
+  share_gap: 0.15               # flag a batch whose class share or padding differs by more than this
+  min_images: 20                # below this many images a batch is "too few to judge"

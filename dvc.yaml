@@ -53,4 +53,22 @@ stages:
           - source_families
           - split
     outs:
+      - data/splits:
+          persist: true
+
+  process:
+    cmd: python -m src.processing.build_dataset
+    deps:
+      - data/raw
+      - data/validated
       - data/splits
+      - src/processing
+    params:
+      - configs/data_config.yaml:
+          - paths
+          - class_names
+          - letterbox
+          - split.out_dir
+          - processing
+    outs:
+      - data/processed

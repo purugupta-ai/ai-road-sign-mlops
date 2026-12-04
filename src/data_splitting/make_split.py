@@ -9,6 +9,11 @@ Rules (checked by verify_split and by the gates):
   * Groups are assigned greedily so that images, objects per class, images per class and the
     source families (guessed from file names) stay close to the target ratios. The positive class
     is weighted more. A fixed seed makes the result reproducible.
+  * FROZEN SPLITS: an image that already has a split in data/splits/split_assignments.csv keeps it
+    for good (the file is a persisted DVC output, so the previous result is still on disk when the
+    stage runs). Only new images are assigned, and a new image that is a look-alike of an old one
+    goes to that image's split. This keeps old test results valid when data is added later.
+    `--rebuild` ignores the old file and re-splits everything (the old test set is then void).
   * The stage fails (exit code 1) if a rule is broken, a share is too far from its target, or the
     validation or test set holds too few positive-class objects.
 
@@ -39,7 +44,7 @@ from src.validation.report import write_csv
 
 SPLITS = ("train", "val", "test")
 ASSIGN_COLUMNS = ["image_id", "image_name", "split", "group_id", "group_size", "source_family",
-                  "n_objects", "classes", "letterboxed", "roboflow_split", "note"]
+                  "n_objects", "classes", "letterboxed", "roboflow_split", "sha256", "note"]
 
 
 # --------------------------------------------------------------------------
@@ -91,8 +96,14 @@ def dimension_weight(dim: str, positive: str, positive_weight: float, family_wei
 
 
 def assign_groups(features: dict[str, Counter], forced_train: set[str], ratios: dict[str, float],
-                  seed: int, positive: str, positive_weight: float, family_weight: float) -> dict[str, str]:
-    """Greedy, chi-square-style balancing. Bigger groups first; ties broken by the seed."""
+                  seed: int, positive: str, positive_weight: float, family_weight: float,
+                  fixed: dict[str, str] | None = None) -> dict[str, str]:
+    """Greedy, chi-square-style balancing. Bigger groups first; ties broken by the seed.
+
+    `fixed` maps group id -> split for groups whose split is already decided (frozen from an earlier
+    run). They are placed first, count towards the balance, and are never moved.
+    """
+    fixed = fixed or {}
     totals: Counter = Counter()
     for feat in features.values():
         totals.update(feat)
@@ -101,12 +112,17 @@ def assign_groups(features: dict[str, Counter], forced_train: set[str], ratios: 
     current = {s: Counter() for s in SPLITS}
     result: dict[str, str] = {}
 
+    for gid in sorted(fixed):
+        if gid in features:
+            result[gid] = fixed[gid]
+            current[fixed[gid]].update(features[gid])
     for gid in sorted(forced_train):
-        result[gid] = "train"
-        current["train"].update(features[gid])
+        if gid not in result:
+            result[gid] = "train"
+            current["train"].update(features[gid])
 
     rng = random.Random(seed)
-    rest = sorted(g for g in features if g not in forced_train)
+    rest = sorted(g for g in features if g not in result)
     rng.shuffle(rest)
     rest.sort(key=lambda g: (-features[g]["images"], -features[g]["obj:" + positive]))   # stable sort
 
@@ -241,6 +257,33 @@ def percent(part: int, whole: int) -> str:
     return f"{100 * part / whole:.1f}%" if whole else "-"
 
 
+def load_previous_split(path: Path) -> dict[str, str]:
+    """image id -> split from an earlier run (only train/val/test rows). Empty when there is none."""
+    if not path.is_file():
+        return {}
+    with open(path, newline="", encoding="utf-8-sig") as fh:
+        return {r["image_id"]: r["split"] for r in csv.DictReader(fh) if r.get("split") in SPLITS}
+
+
+def freeze_plan(members: dict[str, list[str]], previous: dict[str, str]) -> tuple[dict[str, str], list[str]]:
+    """Group id -> split for groups that contain an already-assigned image, plus conflict messages.
+
+    A group whose old members sit in different splits is a conflict: the old images keep their split
+    (never moved), new members follow the first old member, and the conflict is reported.
+    """
+    fixed: dict[str, str] = {}
+    conflicts: list[str] = []
+    for gid, ids in members.items():
+        old = sorted((i, previous[i]) for i in ids if i in previous)
+        if not old:
+            continue
+        fixed[gid] = old[0][1]
+        if len({s for _, s in old}) > 1:
+            conflicts.append(f"group {gid} joins images that were already in different splits: "
+                             + ", ".join(f"{i}={s}" for i, s in old[:6]))
+    return fixed, conflicts
+
+
 def report_markdown(summary: dict) -> str:
     m, labels = summary["metrics"], summary["labels"]
     positive, ratios = summary["positive_class"], summary["ratios"]
@@ -253,8 +296,14 @@ def report_markdown(summary: dict) -> str:
            f"- Raw data fingerprint: `{summary.get('dataset_fingerprint')}`",
            f"- **Verdict: {summary['verdict']}**", "",
            "The unit of the split is a group of look-alike images (and frames of one video). Images on the "
-           "label review list can only be in train. Excluded images are not used anywhere.", "",
-           "## Images and groups", ""]
+           "label review list can only be in train. Excluded images are not used anywhere.", ""]
+    frozen = summary.get("frozen")
+    if frozen:
+        out += [f"Frozen split: {frozen['kept']} images kept their earlier split, {frozen['new']} are new "
+                f"(assigned: {frozen['new_by_split']}).", ""]
+    elif summary.get("rebuilt"):
+        out += ["**The split was rebuilt from scratch (`--rebuild`): earlier test results are void.**", ""]
+    out += ["## Images and groups", ""]
     out.append(md_table(["split", "images", "share", "target", "groups"],
                         [[s, m["images"][s], percent(m["images"][s], total_images),
                           f"{100 * ratios[s]:.0f}%", m["groups"][s]] for s in SPLITS]))
@@ -349,16 +398,23 @@ def run(args: argparse.Namespace) -> int:
         members[gid].append(image_id)
     features = {gid: group_features(sorted(m), info) for gid, m in members.items()}
     forced = {group_of[i] for i in review & included}
+    previous = {} if args.rebuild else load_previous_split(out_dir / "split_assignments.csv")
+    previous = {i: s for i, s in previous.items() if i in included}
+    fixed, conflicts = freeze_plan(members, previous)
     group_split = assign_groups(features, forced, ratios, int(scfg["seed"]), positive,
-                                float(scfg["positive_weight"]), float(scfg["family_weight"]))
+                                float(scfg["positive_weight"]), float(scfg["family_weight"]), fixed)
 
-    image_split = {i: group_split[group_of[i]] for i in included}
+    image_split = {i: previous.get(i, group_split[group_of[i]]) for i in included}
     image_split.update({i: "excluded" for i in excluded})
+    new_ids = included - set(previous)
+    frozen_info = ({"kept": len(previous), "new": len(new_ids),
+                    "new_by_split": dict(Counter(image_split[i] for i in new_ids))} if previous else None)
 
     objects_per_image = {i: sum(info[i]["counts"].values()) for i in included}
     problems = verify_split(image_split, group_of, included, set(excluded), review, pairs, max_bits,
                             sha, objects_per_image)
     metrics = split_metrics(image_split, info, group_of, labels)
+    problems += conflicts
     problems += check_gates(metrics, ratios, labels, positive, scfg["gates"])
 
     rows = []
@@ -370,12 +426,13 @@ def run(args: argparse.Namespace) -> int:
                          "n_objects": sum(item["counts"].values()),
                          "classes": "+".join(sorted(l for l, n in item["counts"].items() if n)),
                          "letterboxed": letterbox.get(image_id, ""), "roboflow_split": roboflow.get(image_id, ""),
+                         "sha256": sha.get(image_id, ""),
                          "note": "review list: train only" if image_id in review else ""})
         else:
             rows.append({"image_id": image_id, "image_name": names[image_id], "split": "excluded",
                          "group_id": "", "group_size": "", "source_family": "", "n_objects": 0, "classes": "",
                          "letterboxed": "", "roboflow_split": roboflow.get(image_id, ""),
-                         "note": "excluded: " + excluded[image_id]})
+                         "sha256": sha.get(image_id, ""), "note": "excluded: " + excluded[image_id]})
     write_csv(out_dir / "split_assignments.csv", rows, ASSIGN_COLUMNS)
 
     fingerprint = hashlib.sha256("\n".join(f"{i}:{image_split[i]}" for i in sorted(image_split))
@@ -391,7 +448,8 @@ def run(args: argparse.Namespace) -> int:
                "group_max_bits": max_bits, "labels": labels, "positive_class": positive,
                "split_fingerprint": fingerprint, "dataset_fingerprint": dataset_fingerprint,
                "groups_total": len(members), "review_images_forced_to_train": len(review & included),
-               "excluded_images": len(excluded), "metrics": metrics, "problems": problems,
+               "excluded_images": len(excluded), "frozen": frozen_info, "rebuilt": bool(args.rebuild),
+               "metrics": metrics, "problems": problems,
                "verdict": "FAIL" if problems else "PASS"}
     write_text_atomic(out_dir / "split_summary.json", json.dumps(summary, indent=2))
     write_text_atomic(reports_dir / "split_report.md", report_markdown(summary))
@@ -403,6 +461,9 @@ def run(args: argparse.Namespace) -> int:
         print(f"{s:6s} images={metrics['images'][s]:4d} ({100 * metrics['images'][s] / total_images:4.1f}%)  "
               f"groups={metrics['groups'][s]:4d}  objects: {parts}")
     print(f"Groups: {len(members)}  |  review images forced to train: {len(review & included)}  |  excluded: {len(excluded)}")
+    if frozen_info:
+        print(f"Frozen: {frozen_info['kept']} images kept their split, {frozen_info['new']} new "
+              f"{frozen_info['new_by_split']}")
     print(f"Split fingerprint: {fingerprint}")
     print(f"VERDICT: {summary['verdict']}")
     for problem in problems[:20]:
@@ -414,6 +475,8 @@ def run(args: argparse.Namespace) -> int:
 def parse_args(argv=None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Create the grouped train/val/test split")
     p.add_argument("--config", default="configs/data_config.yaml")
+    p.add_argument("--rebuild", action="store_true",
+                   help="ignore the earlier split and assign every image again (voids old test results)")
     return p.parse_args(argv)
 
 

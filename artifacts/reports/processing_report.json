@@ -1,0 +1,65 @@
+{
+  "generated_utc": "2026-12-04T09:26:54+00:00",
+  "git_commit": "ea49286bccd8693c95285e29eabf284a93863ab2",
+  "git_dirty": true,
+  "parameters": {
+    "out_dir": "data/processed",
+    "jpeg_quality": 95,
+    "max_side": 2048,
+    "crop_bars": true,
+    "min_content_fraction": 0.3,
+    "min_object_retention": 0.5,
+    "crop_margin": 0.1,
+    "min_crop_side_px": 24,
+    "min_box_side_px": 2.0
+  },
+  "labels": [
+    "Reflective",
+    "Non-Reflective"
+  ],
+  "images": {
+    "train": 695,
+    "val": 153,
+    "test": 153
+  },
+  "objects": {
+    "train": {
+      "Non-Reflective": 321,
+      "Reflective": 607
+    },
+    "val": {
+      "Non-Reflective": 58,
+      "Reflective": 129
+    },
+    "test": {
+      "Non-Reflective": 58,
+      "Reflective": 130
+    }
+  },
+  "crops": {
+    "train": {
+      "Non-Reflective": 302,
+      "Reflective": 596
+    },
+    "val": {
+      "Non-Reflective": 56,
+      "Reflective": 125
+    },
+    "test": {
+      "Non-Reflective": 57,
+      "Reflective": 129
+    }
+  },
+  "flagged_images": 173,
+  "bars_cropped": 172,
+  "downscaled": 55,
+  "dropped_by_crop": 0,
+  "trimmed_by_crop": 0,
+  "crops_too_small": 38,
+  "residual_padding": {
+    "images": 1001,
+    "flagged": 2
+  },
+  "problems": [],
+  "verdict": "PASS"
+}

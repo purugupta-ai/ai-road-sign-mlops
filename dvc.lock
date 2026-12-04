@@ -152,8 +152,8 @@ stages:
       nfiles: 12
     - path: src/data_splitting
       hash: md5
-      md5: 5dc888ac3575e52623a281387ca40e83.dir
-      size: 21633
+      md5: 2f8d91dbfa476ddd667bff338dcd40d2.dir
+      size: 24732
       nfiles: 2
     params:
       configs/data_config.yaml:
@@ -202,6 +202,62 @@ stages:
     outs:
     - path: data/splits
       hash: md5
-      md5: 7c316da4a2c20c2065097353989e7c61.dir
-      size: 93814
+      md5: 1c18b0a1bdb1c9f915de213b626fe287.dir
+      size: 159110
       nfiles: 2
+  process:
+    cmd: python -m src.processing.build_dataset
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 2c7b0742e4bbbd974ea25b244ab85f63.dir
+      size: 407743626
+      nfiles: 2009
+    - path: data/splits
+      hash: md5
+      md5: 1c18b0a1bdb1c9f915de213b626fe287.dir
+      size: 159110
+      nfiles: 2
+    - path: data/validated
+      hash: md5
+      md5: e0cf1d0f7db7a17aceb43aee749fbd57.dir
+      size: 1051272
+      nfiles: 12
+    - path: src/processing
+      hash: md5
+      md5: ab125c2e671dfb2a1d88befee311f007.dir
+      size: 23775
+      nfiles: 2
+    params:
+      configs/data_config.yaml:
+        class_names:
+          0: Reflective
+          1: Non-Reflective
+        letterbox:
+          thumb_max_side: 160
+          black_max_value: 12
+          min_pad_fraction: 0.03
+        paths:
+          raw_dir: data/raw
+          images_subdir: images
+          annotations_subdir: annotations
+          log_file: logs/ingestion.log
+          validated_dir: data/validated
+          reports_dir: artifacts/reports
+        processing:
+          out_dir: data/processed
+          jpeg_quality: 95
+          max_side: 2048
+          crop_bars: true
+          min_content_fraction: 0.3
+          min_object_retention: 0.5
+          crop_margin: 0.1
+          min_crop_side_px: 24
+          min_box_side_px: 2.0
+        split.out_dir: data/splits
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 3e5c703420bd3c1e6d7cfe98c286996d.dir
+      size: 248620973
+      nfiles: 4272

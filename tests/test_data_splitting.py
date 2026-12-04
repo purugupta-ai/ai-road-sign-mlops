@@ -1,4 +1,5 @@
 import csv
+import json
 import re
 from collections import Counter
 
@@ -217,3 +218,90 @@ def test_run_end_to_end_is_reproducible_and_respects_the_rules(tmp_path):
 def test_run_fails_when_a_gate_cannot_be_met(tmp_path):
     config_path = build_project(tmp_path, min_positive=10 ** 6)
     assert run(parse_args(["--config", str(config_path)])) == 1
+
+# ---------------------------------------------------------------------------
+# Frozen splits: adding data later must not move anything that is already assigned
+# ---------------------------------------------------------------------------
+from src.data_splitting.make_split import freeze_plan, load_previous_split  # noqa: E402
+
+
+def read_split(root):
+    with open(root / "splits" / "split_assignments.csv", newline="", encoding="utf-8") as fh:
+        return {r["image_id"]: r["split"] for r in csv.DictReader(fh)}
+
+
+def append_csv_rows(path, rows):
+    with open(path, newline="", encoding="utf-8") as fh:
+        fieldnames = csv.DictReader(fh).fieldnames
+    with open(path, "a", newline="", encoding="utf-8") as fh:
+        csv.DictWriter(fh, fieldnames=fieldnames).writerows(rows)
+
+
+def add_images(root, specs, pairs=()):
+    """Add images (id, name, label) to the synthetic project, as a later batch of data would."""
+    validated, raw = root / "validated", root / "raw"
+    for image_id, name, label in specs:
+        append_csv_rows(validated / "images_curated.csv",
+                        [{"image_id": image_id, "image_name": name, "included": "True",
+                          "exclusion_reason": "", "n_objects_kept": 1}])
+        append_csv_rows(validated / "labels_curated.csv",
+                        [{"image_id": image_id, "image_name": name, "obj_index": 0, "label": label}])
+        append_csv_rows(validated / "letterbox.csv", [{"image_id": image_id, "letterboxed": "False"}])
+        append_csv_rows(raw / "manifest.csv",
+                        [{"image_id": image_id, "original_name": name, "saved_filename": name,
+                          "annotation_file": f"{image_id}.json", "sha256": f"sha-{image_id}",
+                          "roboflow_split": "train"}])
+    if pairs:
+        append_csv_rows(validated / "near_duplicate_pairs.csv",
+                        [{"image_id_a": a, "image_id_b": b, "distance": d, "matched_variant": "identity"}
+                         for a, b, d in pairs])
+
+
+def test_freeze_plan_follows_old_members_and_reports_conflicts():
+    members = {"s1": ["a", "b"], "s2": ["c"], "s3": ["d", "e"]}
+    fixed, conflicts = freeze_plan(members, {"a": "val", "d": "train", "e": "test"})
+    assert fixed == {"s1": "val", "s3": "train"} and "s2" not in fixed
+    assert len(conflicts) == 1 and "s3" in conflicts[0]
+
+
+def test_load_previous_split_ignores_excluded_and_missing_files(tmp_path):
+    assert load_previous_split(tmp_path / "nothing.csv") == {}
+    write_csv_file(tmp_path / "p.csv", [{"image_id": "a", "split": "val"}, {"image_id": "b", "split": "excluded"}])
+    assert load_previous_split(tmp_path / "p.csv") == {"a": "val"}
+
+
+def test_adding_data_keeps_every_old_assignment_and_follows_look_alikes(tmp_path):
+    config_path = build_project(tmp_path)
+    assert run(parse_args(["--config", str(config_path)])) == 0
+    before = read_split(tmp_path)
+
+    new = [(f"img{i}", f"d{i:04d}.jpg", POSITIVE if i % 3 == 0 else "Reflective") for i in range(200, 230)]
+    new.append(("img300", "new_copy.jpg", "Reflective"))
+    add_images(tmp_path, new, pairs=[("img010", "img300", 3)])
+    assert run(parse_args(["--config", str(config_path)])) == 0
+    after = read_split(tmp_path)
+
+    assert all(after[i] == s for i, s in before.items())                     # nothing old moved
+    assert after["img300"] == before["img010"]                               # look-alike follows its twin
+    assert {after[f"img{i}"] for i in range(200, 230)} <= {"train", "val", "test"}
+    summary = json.loads((tmp_path / "splits" / "split_summary.json").read_text(encoding="utf-8"))
+    assert summary["frozen"]["kept"] == 120 and summary["frozen"]["new"] == 31
+
+
+def test_a_new_image_that_bridges_two_old_splits_is_reported_not_hidden(tmp_path):
+    config_path = build_project(tmp_path)
+    assert run(parse_args(["--config", str(config_path)])) == 0
+    before = read_split(tmp_path)
+    a = next(i for i in before if before[i] == "val")
+    b = next(i for i in before if before[i] == "test")
+    add_images(tmp_path, [("img400", "bridge.jpg", "Reflective")], pairs=[(a, "img400", 2), (b, "img400", 2)])
+    assert run(parse_args(["--config", str(config_path)])) == 1
+    assert read_split(tmp_path)[a] == "val" and read_split(tmp_path)[b] == "test"        # still not moved
+
+
+def test_rebuild_ignores_the_old_split_and_says_so(tmp_path):
+    config_path = build_project(tmp_path)
+    assert run(parse_args(["--config", str(config_path)])) == 0
+    assert run(parse_args(["--config", str(config_path), "--rebuild"])) == 0
+    summary = json.loads((tmp_path / "splits" / "split_summary.json").read_text(encoding="utf-8"))
+    assert summary["rebuilt"] is True and summary["frozen"] is None

@@ -115,3 +115,14 @@ split:
     max_image_share_error: 0.03
     max_object_share_error: 0.05
     min_positive_objects_val_test: 40
+
+processing:
+  out_dir: "data/processed"
+  jpeg_quality: 95
+  max_side: 2048                # long side of the detector images; crops are cut from the full-size image
+  crop_bars: true               # cut solid black bars from images flagged in letterbox.csv
+  min_content_fraction: 0.30    # refuse to cut if less than this share of the image would remain
+  min_object_retention: 0.50    # an object that loses more than half its box to the cut is dropped (and logged)
+  crop_margin: 0.10             # context around each classifier crop, as a share of the box size
+  min_crop_side_px: 24          # smaller crops are skipped (and logged)
+  min_box_side_px: 2.0

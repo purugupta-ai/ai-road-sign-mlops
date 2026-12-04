@@ -1,0 +1,100 @@
+{
+  "generated_utc": "2026-12-04T10:58:58+00:00",
+  "git_commit": "b340863b5e74c414fb4b1cf9fe11742075dbfc6a",
+  "git_dirty": true,
+  "checks": [
+    {
+      "check": "arch1_detector_2class: data.yaml classes",
+      "ok": true,
+      "detail": "{0: 'Reflective', 1: 'Non-Reflective'}"
+    },
+    {
+      "check": "arch1_detector_2class: pretrained model loads",
+      "ok": true,
+      "detail": "yolo26s.pt: task detect, 10.0M parameters"
+    },
+    {
+      "check": "arch1_detector_2class: head rebuilt for our classes",
+      "ok": true,
+      "detail": "nc=2"
+    },
+    {
+      "check": "arch1_detector_2class: training loss goes down",
+      "ok": true,
+      "detail": "8.785 -> 8.738 over 6 epochs (192s on this CPU)"
+    },
+    {
+      "check": "arch1_detector_2class: trained model gives boxes",
+      "ok": true,
+      "detail": "300 boxes on 0erhgHdlRTHkaLoU0WbI.jpg (accuracy is not judged here)"
+    },
+    {
+      "check": "arch2_detector_1class: data.yaml classes",
+      "ok": true,
+      "detail": "{0: 'sign'}"
+    },
+    {
+      "check": "arch2_detector_1class: pretrained model loads",
+      "ok": true,
+      "detail": "yolo26s.pt: task detect, 10.0M parameters"
+    },
+    {
+      "check": "arch2_detector_1class: head rebuilt for our classes",
+      "ok": true,
+      "detail": "nc=1"
+    },
+    {
+      "check": "arch2_detector_1class: training loss goes down",
+      "ok": true,
+      "detail": "6.983 -> 6.836 over 6 epochs (140s on this CPU)"
+    },
+    {
+      "check": "arch2_detector_1class: trained model gives boxes",
+      "ok": true,
+      "detail": "300 boxes on 0erhgHdlRTHkaLoU0WbI.jpg (accuracy is not judged here)"
+    },
+    {
+      "check": "classifier: crops found",
+      "ok": true,
+      "detail": "898 train crops, class weights [0.7533556818962097, 1.4867550134658813]"
+    },
+    {
+      "check": "classifier: training transform",
+      "ok": true,
+      "detail": "tensor (3, 224, 224)"
+    },
+    {
+      "check": "classifier: model output",
+      "ok": true,
+      "detail": "logits (2, 2), 27.8M parameters, pretrained=True"
+    },
+    {
+      "check": "classifier: loss goes down on a small balanced sample",
+      "ok": true,
+      "detail": "0.515 -> 0.014 over 12 steps (52s)"
+    },
+    {
+      "check": "classifier: probabilities",
+      "ok": true,
+      "detail": "each row sums to 1"
+    },
+    {
+      "check": "pipeline: crop windows equal the training crops (within 1 px)",
+      "ok": true,
+      "detail": "16 of 16 windows on 12 validation images"
+    },
+    {
+      "check": "pipeline: crops are classified",
+      "ok": true,
+      "detail": "16 crops classified"
+    }
+  ],
+  "settings": {
+    "what": "all",
+    "epochs": 6,
+    "fraction": 0.03,
+    "imgsz": 320,
+    "classifier_pretrained": true
+  },
+  "verdict": "PASS"
+}

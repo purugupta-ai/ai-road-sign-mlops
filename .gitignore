@@ -56,3 +56,7 @@ Desktop.ini
 
 # Derived review images
 artifacts/overlays/
+
+# Phase 6: model runs and weights
+runs/
+*.pt

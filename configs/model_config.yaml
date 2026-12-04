@@ -1,0 +1,30 @@
+# Model settings (non-secret). Data paths and class names stay in data_config.yaml.
+detector:
+  weights: "yolo26s.pt"            # COCO-pretrained; Ultralytics downloads it on first use
+  imgsz: 640
+  conf: 0.25                       # detection confidence used by the two-stage pipeline
+  # Ultralytics training arguments, used from Phase 7 (kept here so both architectures share them)
+  train:
+    epochs: 100
+    batch: 16
+    patience: 30
+    seed: 42
+    deterministic: true
+    close_mosaic: 10
+    flipud: 0.0
+    fliplr: 0.5
+
+classifier:
+  arch: "convnext_tiny"
+  pretrained: true                 # ImageNet weights from torchvision (downloaded on first use)
+  image_size: 224
+  # Training-only augmentation. Colour changes are kept mild on purpose: faded or dirty paint is
+  # exactly what separates the classes, so strong colour jitter could erase the signal.
+  augment:
+    scale_min: 0.75
+    ratio: [0.8, 1.25]
+    hflip: 0.5
+    rotation_deg: 10
+    brightness: 0.15
+    contrast: 0.15
+    saturation: 0.10

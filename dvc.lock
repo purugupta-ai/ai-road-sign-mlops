@@ -302,3 +302,30 @@ stages:
         positive_class: Non-Reflective
         split.group_max_bits: 32
         split.out_dir: data/splits
+  signs:
+    cmd: python -m src.models.signs_dataset
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: 1e21f68e7e8e72a431dd9044197e2a66.dir
+      size: 248875819
+      nfiles: 4272
+    - path: src/models/signs_dataset.py
+      hash: md5
+      md5: 286d2883fe090dbf45a1cfe7e4a03733
+      size: 5362
+    params:
+      configs/data_config.yaml:
+        paths.raw_dir: data/raw
+        paths.reports_dir: artifacts/reports
+        paths.validated_dir: data/validated
+        processing.out_dir: data/processed
+        signs_dataset:
+          out_dir: data/processed_signs
+          class_name: sign
+    outs:
+    - path: data/processed_signs
+      hash: md5
+      md5: aa1d1142c17f0737e4ee859a1e2d4da4.dir
+      size: 205674061
+      nfiles: 2003

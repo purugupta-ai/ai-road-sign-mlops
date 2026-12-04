@@ -132,3 +132,7 @@ processing:
 batches:
   share_gap: 0.15               # flag a batch whose class share or padding differs by more than this
   min_images: 20                # below this many images a batch is "too few to judge"
+
+signs_dataset:
+  out_dir: "data/processed_signs"   # one-class (sign) copy of the detector dataset, for the two-stage detector
+  class_name: "sign"

@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-12-04T10:56:51+00:00",
+  "git_commit": "b340863b5e74c414fb4b1cf9fe11742075dbfc6a",
+  "git_dirty": true,
+  "class_name": "sign",
+  "counts": {
+    "train": {
+      "images": 695,
+      "boxes": 928
+    },
+    "val": {
+      "images": 153,
+      "boxes": 187
+    },
+    "test": {
+      "images": 153,
+      "boxes": 188
+    }
+  },
+  "problems": [],
+  "verdict": "PASS"
+}

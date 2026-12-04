@@ -88,3 +88,18 @@ stages:
           - split.out_dir
           - split.group_max_bits
           - batches
+
+  signs:
+    cmd: python -m src.models.signs_dataset
+    deps:
+      - data/processed
+      - src/models/signs_dataset.py
+    params:
+      - configs/data_config.yaml:
+          - paths.reports_dir
+          - paths.raw_dir
+          - paths.validated_dir
+          - processing.out_dir
+          - signs_dataset
+    outs:
+      - data/processed_signs

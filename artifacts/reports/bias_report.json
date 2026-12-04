@@ -1,0 +1,257 @@
+{
+  "generated_utc": "2026-12-04T03:51:47+00:00",
+  "git_commit": "dd2bd64178b12ccad8cab7dd9e1029f0993224f3",
+  "git_dirty": false,
+  "objects": 1303,
+  "labels": [
+    "Reflective",
+    "Non-Reflective"
+  ],
+  "positive_class": "Non-Reflective",
+  "shortcut_baselines": {
+    "no information (majority class)": {
+      "accuracy": 0.6646,
+      "balanced_accuracy": 0.5,
+      "recall_per_class": {
+        "Non-Reflective": 0.0,
+        "Reflective": 1.0
+      },
+      "n_cells": 1
+    },
+    "source_family": {
+      "accuracy": 0.802,
+      "balanced_accuracy": 0.7558,
+      "recall_per_class": {
+        "Non-Reflective": 0.6156,
+        "Reflective": 0.8961
+      },
+      "n_cells": 10
+    },
+    "image_size_bucket": {
+      "accuracy": 0.6646,
+      "balanced_accuracy": 0.5,
+      "recall_per_class": {
+        "Non-Reflective": 0.0,
+        "Reflective": 1.0
+      },
+      "n_cells": 4
+    },
+    "file_format": {
+      "accuracy": 0.6646,
+      "balanced_accuracy": 0.5,
+      "recall_per_class": {
+        "Non-Reflective": 0.0,
+        "Reflective": 1.0
+      },
+      "n_cells": 2
+    },
+    "box_area_bin": {
+      "accuracy": 0.8066,
+      "balanced_accuracy": 0.7786,
+      "recall_per_class": {
+        "Non-Reflective": 0.6934,
+        "Reflective": 0.8637
+      },
+      "n_cells": 4
+    },
+    "source_family+box_area_bin": {
+      "accuracy": 0.8258,
+      "balanced_accuracy": 0.8123,
+      "recall_per_class": {
+        "Non-Reflective": 0.7712,
+        "Reflective": 0.8533
+      },
+      "n_cells": 32
+    }
+  },
+  "tables": {
+    "source_family": [
+      {
+        "source_family": "digits_only",
+        "objects": 338,
+        "share_positive": 0.065,
+        "Reflective_objects": 316,
+        "Reflective_median_area": 0.0082,
+        "Non-Reflective_objects": 22,
+        "Non-Reflective_median_area": 0.0029
+      },
+      {
+        "source_family": "d_digits",
+        "objects": 317,
+        "share_positive": 0.779,
+        "Reflective_objects": 70,
+        "Reflective_median_area": 0.4077,
+        "Non-Reflective_objects": 247,
+        "Non-Reflective_median_area": 0.5756
+      },
+      {
+        "source_family": "img_camera",
+        "objects": 188,
+        "share_positive": 0.457,
+        "Reflective_objects": 102,
+        "Reflective_median_area": 0.0313,
+        "Non-Reflective_objects": 86,
+        "Non-Reflective_median_area": 0.3976
+      },
+      {
+        "source_family": "other",
+        "objects": 144,
+        "share_positive": 0.132,
+        "Reflective_objects": 125,
+        "Reflective_median_area": 0.0036,
+        "Non-Reflective_objects": 19,
+        "Non-Reflective_median_area": 0.0029
+      },
+      {
+        "source_family": "converted_name",
+        "objects": 105,
+        "share_positive": 0.162,
+        "Reflective_objects": 88,
+        "Reflective_median_area": 0.0057,
+        "Non-Reflective_objects": 17,
+        "Non-Reflective_median_area": 0.02
+      },
+      {
+        "source_family": "whatsapp",
+        "objects": 91,
+        "share_positive": 0.066,
+        "Reflective_objects": 85,
+        "Reflective_median_area": 0.012,
+        "Non-Reflective_objects": 6,
+        "Non-Reflective_median_area": 0.0109
+      },
+      {
+        "source_family": "dscf_camera",
+        "objects": 44,
+        "share_positive": 0.25,
+        "Reflective_objects": 33,
+        "Reflective_median_area": 0.0054,
+        "Non-Reflective_objects": 11,
+        "Non-Reflective_median_area": 0.0022
+      },
+      {
+        "source_family": "video_frame",
+        "objects": 42,
+        "share_positive": 0.524,
+        "Reflective_objects": 20,
+        "Reflective_median_area": 0.006,
+        "Non-Reflective_objects": 22,
+        "Non-Reflective_median_area": 0.0028
+      },
+      {
+        "source_family": "datacluster",
+        "objects": 31,
+        "share_positive": 0.194,
+        "Reflective_objects": 25,
+        "Reflective_median_area": 0.0214,
+        "Non-Reflective_objects": 6,
+        "Non-Reflective_median_area": 0.0209
+      },
+      {
+        "source_family": "gtsrb_like",
+        "objects": 3,
+        "share_positive": 0.333,
+        "Reflective_objects": 2,
+        "Reflective_median_area": 0.5773,
+        "Non-Reflective_objects": 1,
+        "Non-Reflective_median_area": 0.6412
+      }
+    ],
+    "image_size_bucket": [
+      {
+        "image_size_bucket": "exactly_640x640",
+        "objects": 960,
+        "share_positive": 0.426,
+        "Reflective_objects": 551,
+        "Reflective_median_area": 0.0136,
+        "Non-Reflective_objects": 409,
+        "Non-Reflective_median_area": 0.4797
+      },
+      {
+        "image_size_bucket": ">=1MP",
+        "objects": 269,
+        "share_positive": 0.082,
+        "Reflective_objects": 247,
+        "Reflective_median_area": 0.0064,
+        "Non-Reflective_objects": 22,
+        "Non-Reflective_median_area": 0.0024
+      },
+      {
+        "image_size_bucket": "0.2-1MP",
+        "objects": 69,
+        "share_positive": 0.072,
+        "Reflective_objects": 64,
+        "Reflective_median_area": 0.0021,
+        "Non-Reflective_objects": 5,
+        "Non-Reflective_median_area": 0.002
+      },
+      {
+        "image_size_bucket": "<0.2MP",
+        "objects": 5,
+        "share_positive": 0.2,
+        "Reflective_objects": 4,
+        "Reflective_median_area": 0.5951,
+        "Non-Reflective_objects": 1,
+        "Non-Reflective_median_area": 0.6412
+      }
+    ],
+    "file_format": [
+      {
+        "file_format": "JPEG",
+        "objects": 1263,
+        "share_positive": 0.34,
+        "Reflective_objects": 833,
+        "Reflective_median_area": 0.0102,
+        "Non-Reflective_objects": 430,
+        "Non-Reflective_median_area": 0.4339
+      },
+      {
+        "file_format": "PNG",
+        "objects": 40,
+        "share_positive": 0.175,
+        "Reflective_objects": 33,
+        "Reflective_median_area": 0.0013,
+        "Non-Reflective_objects": 7,
+        "Non-Reflective_median_area": 0.002
+      }
+    ],
+    "box_area_bin": [
+      {
+        "box_area_bin": "<0.02",
+        "objects": 741,
+        "share_positive": 0.148,
+        "Reflective_objects": 631,
+        "Reflective_median_area": 0.0061,
+        "Non-Reflective_objects": 110,
+        "Non-Reflective_median_area": 0.0029
+      },
+      {
+        "box_area_bin": ">=0.3",
+        "objects": 334,
+        "share_positive": 0.751,
+        "Reflective_objects": 83,
+        "Reflective_median_area": 0.5877,
+        "Non-Reflective_objects": 251,
+        "Non-Reflective_median_area": 0.6506
+      },
+      {
+        "box_area_bin": "0.02-0.1",
+        "objects": 141,
+        "share_positive": 0.17,
+        "Reflective_objects": 117,
+        "Reflective_median_area": 0.0304,
+        "Non-Reflective_objects": 24,
+        "Non-Reflective_median_area": 0.0502
+      },
+      {
+        "box_area_bin": "0.1-0.3",
+        "objects": 87,
+        "share_positive": 0.598,
+        "Reflective_objects": 35,
+        "Reflective_median_area": 0.1696,
+        "Non-Reflective_objects": 52,
+        "Non-Reflective_median_area": 0.202
+      }
+    ]
+  }
+}

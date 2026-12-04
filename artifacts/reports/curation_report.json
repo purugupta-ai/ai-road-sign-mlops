@@ -1,0 +1,40 @@
+{
+  "generated_utc": "2026-12-04T03:51:05+00:00",
+  "git_commit": "dd2bd64178b12ccad8cab7dd9e1029f0993224f3",
+  "git_dirty": false,
+  "objects_in": 1312,
+  "objects_kept": 1303,
+  "object_status": {
+    "kept": 1303,
+    "dropped_redundant": 6,
+    "excluded_image": 2,
+    "dropped_correction": 1
+  },
+  "actions": {
+    "relabel": 3,
+    "drop_correction": 1,
+    "exclude_image": 2,
+    "drop_redundant": 6
+  },
+  "images_in": 1003,
+  "images_included": 1001,
+  "images_excluded": {
+    "7xbgDRnRo3LZRfQHdzWg": "incomplete labels - copy of 7TL01M22WTL1rrRSmVpi with only the left sign labelled",
+    "kgBLwH7FLnJ3bekFyPT6": "incomplete labels - copy of 7TL01M22WTL1rrRSmVpi with only the right sign labelled"
+  },
+  "included_images_without_objects": [],
+  "kept_per_class": {
+    "Reflective": {
+      "objects": 866,
+      "images": 647
+    },
+    "Non-Reflective": {
+      "objects": 437,
+      "images": 383
+    }
+  },
+  "parameters": {
+    "redundant_iou": 0.9,
+    "correction_box_tolerance_px": 1.5
+  }
+}

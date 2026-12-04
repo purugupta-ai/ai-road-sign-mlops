@@ -1,0 +1,350 @@
+{
+  "generated_utc": "2026-12-04T03:51:01+00:00",
+  "git_commit": "dd2bd64178b12ccad8cab7dd9e1029f0993224f3",
+  "git_dirty": false,
+  "verdict": "PASS",
+  "issue_totals": {
+    "CRITICAL": 0,
+    "WARNING": 7,
+    "INFO": 44
+  },
+  "issues_by_check": {
+    "alpha_channel": {
+      "CRITICAL": 0,
+      "WARNING": 0,
+      "INFO": 21
+    },
+    "exif_transpose_required": {
+      "CRITICAL": 0,
+      "WARNING": 0,
+      "INFO": 6
+    },
+    "invalid_exif_orientation": {
+      "CRITICAL": 0,
+      "WARNING": 0,
+      "INFO": 1
+    },
+    "large_image": {
+      "CRITICAL": 0,
+      "WARNING": 0,
+      "INFO": 12
+    },
+    "possible_duplicate_object": {
+      "CRITICAL": 0,
+      "WARNING": 7,
+      "INFO": 0
+    },
+    "small_image": {
+      "CRITICAL": 0,
+      "WARNING": 0,
+      "INFO": 4
+    }
+  },
+  "issue_examples": {
+    "small_image": [
+      {
+        "severity": "INFO",
+        "image_id": "01SO8meyOb6jrfL8V2EL",
+        "detail": "00013_00050_00028.png: shortest side 99px"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "D1ZqOtPOezaXAvZqCmNW",
+        "detail": "00011_00003_00021.png: shortest side 70px"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "Hhdb3MFYj7tQmIwMI5ay",
+        "detail": "15333.jpg: shortest side 84px"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "oRo8pzfWQ4olI71XTI4r",
+        "detail": "00013_00046_00022.png: shortest side 63px"
+      }
+    ],
+    "large_image": [
+      {
+        "severity": "INFO",
+        "image_id": "19tXjzrFqtrQbmzzNn8u",
+        "detail": "Datacluster Traffic Sign (5).jpg: 12.583 megapixels"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "5NEops9hXq3yRFipnXzR",
+        "detail": "Datacluster Traffic Sign (148).jpg: 12.193 megapixels"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "FVMPNrS5whzvj88wEDse",
+        "detail": "QZihTuG2O0kij4yDiUkriQ.jpg: 12.193 megapixels"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "Hd0F46cQAGV3kDwfLhr2",
+        "detail": "rrh-FsMDrwlTq198QgNlog.jpg: 15.872 megapixels"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "aktklM8okP2TJG4eglDP",
+        "detail": "Datacluster Traffic Sign (80).jpg: 12.78 megapixels"
+      }
+    ],
+    "possible_duplicate_object": [
+      {
+        "severity": "WARNING",
+        "image_id": "7hJQ5A6f8zRIuDXtzIop",
+        "detail": "d0631.jpg: objects 0 (Non-Reflective, polygon) and 1 (Non-Reflective, polygon) overlap with IoU 0.99"
+      },
+      {
+        "severity": "WARNING",
+        "image_id": "Xh5KfOPEqsPZy7IdZJEk",
+        "detail": "110_png.jpg: objects 0 (Reflective, polygon) and 1 (Reflective, polygon) overlap with IoU 0.98"
+      },
+      {
+        "severity": "WARNING",
+        "image_id": "fcFMuhRLwFUvcBLTvo8T",
+        "detail": "9481.jpg: objects 0 (Reflective, polygon) and 1 (Reflective, polygon) overlap with IoU 0.98"
+      },
+      {
+        "severity": "WARNING",
+        "image_id": "fcFMuhRLwFUvcBLTvo8T",
+        "detail": "9481.jpg: objects 0 (Reflective, polygon) and 2 (Reflective, polygon) overlap with IoU 0.95"
+      },
+      {
+        "severity": "WARNING",
+        "image_id": "fcFMuhRLwFUvcBLTvo8T",
+        "detail": "9481.jpg: objects 1 (Reflective, polygon) and 2 (Reflective, polygon) overlap with IoU 0.98"
+      }
+    ],
+    "invalid_exif_orientation": [
+      {
+        "severity": "INFO",
+        "image_id": "7zvjxXEvaiXCzX9Nm4Ss",
+        "detail": "Datacluster Traffic Sign (105).jpg: EXIF orientation value 0 is not valid; treated as 'no rotation'"
+      }
+    ],
+    "exif_transpose_required": [
+      {
+        "severity": "INFO",
+        "image_id": "9EHplYyrKAbvmNZVBMmW",
+        "detail": "Datacluster Traffic Sign (6).jpg: stored 4000x3000, upright 3000x4000 (orientation 6)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "aktklM8okP2TJG4eglDP",
+        "detail": "Datacluster Traffic Sign (80).jpg: stored 4128x3096, upright 3096x4128 (orientation 6)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "cDSh2q9Rw3NGwg6fbxEq",
+        "detail": "Datacluster Traffic Sign (110).jpg: stored 4128x3096, upright 3096x4128 (orientation 6)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "ogWfXtOoRHIsVKRdqx9A",
+        "detail": "Datacluster Traffic Sign (76).jpg: stored 4128x3096, upright 3096x4128 (orientation 6)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "ptvz1KATUBQ758LnkM1o",
+        "detail": "Datacluster Traffic Sign (85).jpg: stored 4128x3096, upright 3096x4128 (orientation 6)"
+      }
+    ],
+    "alpha_channel": [
+      {
+        "severity": "INFO",
+        "image_id": "AwGDOaFlsEKYtAdKBU5H",
+        "detail": "img_2362.png: RGBA image (has transparency channel)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "C61jkpp2DfaeACePWyMG",
+        "detail": "img_2191.png: RGBA image (has transparency channel)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "C8YyVf5qfAdPtewV1ep4",
+        "detail": "img_2211.png: RGBA image (has transparency channel)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "DSGLq0IzFHOw5zGqjPj2",
+        "detail": "img_2215.png: RGBA image (has transparency channel)"
+      },
+      {
+        "severity": "INFO",
+        "image_id": "FnJ8F3iy9lfxW15Vik05",
+        "detail": "img_2217.png: RGBA image (has transparency channel)"
+      }
+    ]
+  },
+  "raw_integrity": {
+    "manifest_rows": 1003,
+    "image_files_found": 1003,
+    "annotation_files_found": 1003,
+    "leftover_part_files": 0,
+    "checksums_verified": true,
+    "dataset_fingerprint": "ac45ead34c2f2067238febfed7ca1d9825d525d11cf3a5c068b394fb58905db1"
+  },
+  "stats": {
+    "images": {
+      "count": 1003,
+      "formats": {
+        "PNG": 24,
+        "JPEG": 979
+      },
+      "modes": {
+        "RGB": 982,
+        "RGBA": 21
+      },
+      "upright_width": {
+        "n": 1003,
+        "min": 68,
+        "p10": 640,
+        "median": 640,
+        "p90": 1920,
+        "max": 5312,
+        "mean": 978.209
+      },
+      "upright_height": {
+        "n": 1003,
+        "min": 63,
+        "p10": 640,
+        "median": 640,
+        "p90": 1080,
+        "max": 4160,
+        "mean": 806.986
+      },
+      "megapixels": {
+        "n": 1003,
+        "min": 0.004,
+        "p10": 0.41,
+        "median": 0.41,
+        "p90": 2.074,
+        "max": 15.872,
+        "mean": 1.125
+      },
+      "exif_transpose_required": 6,
+      "frame_ok": 1003,
+      "objects_per_image": {
+        "1": 779,
+        "2": 171,
+        "3": 31,
+        "4": 15,
+        "5": 5,
+        "6": 1,
+        "7": 1
+      }
+    },
+    "classes": {
+      "Non-Reflective": {
+        "images": 385,
+        "objects": 441,
+        "kinds": {
+          "polygon": 441
+        },
+        "box_area_ratio": {
+          "n": 441,
+          "min": 0.0,
+          "p10": 0.002,
+          "median": 0.418,
+          "p90": 0.802,
+          "max": 0.997,
+          "mean": 0.395
+        },
+        "box_min_side_px": {
+          "n": 441,
+          "min": 3.0,
+          "p10": 26.661,
+          "median": 372.5,
+          "p90": 556.0,
+          "max": 639.0,
+          "mean": 319.516
+        },
+        "polygon_fill_ratio": {
+          "n": 441,
+          "min": 0.287,
+          "p10": 0.524,
+          "median": 0.777,
+          "p90": 0.954,
+          "max": 0.998,
+          "mean": 0.734
+        }
+      },
+      "Reflective": {
+        "images": 647,
+        "objects": 871,
+        "kinds": {
+          "polygon": 836,
+          "rectangle": 35
+        },
+        "box_area_ratio": {
+          "n": 871,
+          "min": 0.0,
+          "p10": 0.002,
+          "median": 0.01,
+          "p90": 0.266,
+          "max": 0.914,
+          "mean": 0.071
+        },
+        "box_min_side_px": {
+          "n": 871,
+          "min": 10.0,
+          "p10": 28.862,
+          "median": 72.111,
+          "p90": 324.0,
+          "max": 860.682,
+          "mean": 122.108
+        },
+        "polygon_fill_ratio": {
+          "n": 836,
+          "min": 0.325,
+          "p10": 0.534,
+          "median": 0.785,
+          "p90": 0.948,
+          "max": 0.992,
+          "mean": 0.776
+        }
+      }
+    },
+    "objects_total": 1312,
+    "images_with_more_than_one_class": 29,
+    "small_objects_at_reference_sizes": {
+      "416": {
+        "total_objects": 1312,
+        "min_side_below_8px": 34,
+        "min_side_below_4px": 3
+      },
+      "640": {
+        "total_objects": 1312,
+        "min_side_below_8px": 8,
+        "min_side_below_4px": 1
+      }
+    },
+    "box_vs_roboflow": {
+      "objects_compared": 1277,
+      "max_difference_px": 0.0009,
+      "over_tolerance": 0
+    },
+    "boxes_clipped_to_image": 0,
+    "objects_with_confidence_value": 0,
+    "rectangles_with_blank_confidence": 35
+  },
+  "thresholds": {
+    "verify_checksums": true,
+    "bounds_ok_px": 1.0,
+    "bounds_critical_px": 20.0,
+    "api_box_tolerance_px": 0.05,
+    "min_polygon_points": 3,
+    "min_box_side_px": 2.0,
+    "duplicate_object_iou": 0.7,
+    "large_image_megapixels": 12.0,
+    "small_image_side_px": 100,
+    "reference_imgsz": [
+      416,
+      640
+    ],
+    "small_object_px": 8
+  }
+}

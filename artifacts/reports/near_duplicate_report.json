@@ -1,0 +1,342 @@
+{
+  "generated_utc": "2026-12-04T03:51:04+00:00",
+  "git_commit": "dd2bd64178b12ccad8cab7dd9e1029f0993224f3",
+  "git_dirty": false,
+  "parameters": {
+    "hash_bits": 256,
+    "provisional_max_bits": 24,
+    "candidate_max_bits": 64,
+    "variants": [
+      "identity",
+      "hflip",
+      "vflip",
+      "rot180"
+    ]
+  },
+  "images_hashed": 1003,
+  "hashed_this_run": 0,
+  "nearest_neighbour_histogram": {
+    "<=4": 44,
+    "<=8": 31,
+    "<=16": 9,
+    "<=24": 0,
+    "<=32": 0,
+    "<=48": 0,
+    "<=64": 25,
+    "<=96": 773,
+    ">96": 121
+  },
+  "sensitivity": [
+    {
+      "max_bits": 4,
+      "pairs": 25,
+      "images_in_groups_of_2_or_more": 44,
+      "groups": 980,
+      "largest_group": 3,
+      "pairs_crossing_roboflow_splits": 13,
+      "pairs_with_no_class_in_common": 1
+    },
+    {
+      "max_bits": 8,
+      "pairs": 44,
+      "images_in_groups_of_2_or_more": 75,
+      "groups": 963,
+      "largest_group": 3,
+      "pairs_crossing_roboflow_splits": 19,
+      "pairs_with_no_class_in_common": 1
+    },
+    {
+      "max_bits": 16,
+      "pairs": 54,
+      "images_in_groups_of_2_or_more": 84,
+      "groups": 957,
+      "largest_group": 3,
+      "pairs_crossing_roboflow_splits": 26,
+      "pairs_with_no_class_in_common": 3
+    },
+    {
+      "max_bits": 24,
+      "pairs": 54,
+      "images_in_groups_of_2_or_more": 84,
+      "groups": 957,
+      "largest_group": 3,
+      "pairs_crossing_roboflow_splits": 26,
+      "pairs_with_no_class_in_common": 3
+    },
+    {
+      "max_bits": 32,
+      "pairs": 54,
+      "images_in_groups_of_2_or_more": 84,
+      "groups": 957,
+      "largest_group": 3,
+      "pairs_crossing_roboflow_splits": 26,
+      "pairs_with_no_class_in_common": 3
+    },
+    {
+      "max_bits": 48,
+      "pairs": 54,
+      "images_in_groups_of_2_or_more": 84,
+      "groups": 957,
+      "largest_group": 3,
+      "pairs_crossing_roboflow_splits": 26,
+      "pairs_with_no_class_in_common": 3
+    }
+  ],
+  "provisional_groups": {
+    "threshold": 24,
+    "groups": 957,
+    "singletons": 919,
+    "largest": 3,
+    "size_distribution": {
+      "1": 919,
+      "2": 30,
+      "3": 8
+    }
+  },
+  "closest_pairs": [
+    {
+      "image_id_a": "403DQ2l4FXc1ru5Hcfzp",
+      "name_a": "102_png.jpg",
+      "image_id_b": "MFPc3rkviaseC7oy6kwp",
+      "name_b": "102_png.jpg",
+      "distance": 0,
+      "matched_variant": "identity",
+      "roboflow_split_a": "valid",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "6RxLaeIXYf9GQHiODuin",
+      "name_a": "10076.jpg",
+      "image_id_b": "PwiMMMlXPhYhlXQGyWeo",
+      "name_b": "10075.jpg",
+      "distance": 0,
+      "matched_variant": "identity",
+      "roboflow_split_a": "valid",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "ElL8oIuq0rsNZPGBy0Sk",
+      "name_a": "104_png.jpg",
+      "image_id_b": "dMVbJebGqnTmKOPBppX2",
+      "name_b": "104_png.jpg",
+      "distance": 0,
+      "matched_variant": "identity",
+      "roboflow_split_a": "test",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "NRIvalmb2Zxo5CmmsyRJ",
+      "name_a": "10124.jpg",
+      "image_id_b": "czZFYUvoM3BME6FDtaYN",
+      "name_b": "10123.jpg",
+      "distance": 0,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "T5OXQrjb6XntCzKH8QqL",
+      "name_a": "10105.jpg",
+      "image_id_b": "rFQUaS68ZCrY9prqEWvE",
+      "name_b": "10106.jpg",
+      "distance": 0,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "WUSv7hOt57jJMEaAtkF4",
+      "name_a": "86_png.jpg",
+      "image_id_b": "gA7DtUqrxwurl1XzC6qI",
+      "name_b": "86_png.jpg",
+      "distance": 0,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "cOEHpdDBabXqfSf0qGKZ",
+      "name_a": "9477.jpg",
+      "image_id_b": "qpeE5ud7sCiedzwxrHTJ",
+      "name_b": "9478.jpg",
+      "distance": 0,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "6aNIJZBOmyXjZP8fAi5N",
+      "name_a": "93_png.jpg",
+      "image_id_b": "KFwu2oT27M6v1n7XVUgx",
+      "name_b": "93_png.jpg",
+      "distance": 1,
+      "matched_variant": "identity",
+      "roboflow_split_a": "valid",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "6j50DuvR8xsFby3aTccE",
+      "name_a": "86_png.jpg",
+      "image_id_b": "WUSv7hOt57jJMEaAtkF4",
+      "name_b": "86_png.jpg",
+      "distance": 1,
+      "matched_variant": "identity",
+      "roboflow_split_a": "valid",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "6j50DuvR8xsFby3aTccE",
+      "name_a": "86_png.jpg",
+      "image_id_b": "gA7DtUqrxwurl1XzC6qI",
+      "name_b": "86_png.jpg",
+      "distance": 1,
+      "matched_variant": "identity",
+      "roboflow_split_a": "valid",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "ElL8oIuq0rsNZPGBy0Sk",
+      "name_a": "104_png.jpg",
+      "image_id_b": "WHbGhlQNaCH3pJ5iOBdi",
+      "name_b": "104_png.jpg",
+      "distance": 1,
+      "matched_variant": "identity",
+      "roboflow_split_a": "test",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "WHbGhlQNaCH3pJ5iOBdi",
+      "name_a": "104_png.jpg",
+      "image_id_b": "dMVbJebGqnTmKOPBppX2",
+      "name_b": "104_png.jpg",
+      "distance": 1,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "ZDOOv77lnwA2AoQGDwy2",
+      "name_a": "10126.jpg",
+      "image_id_b": "csTthjKWJtBDGb9xNl5n",
+      "name_b": "10125.jpg",
+      "distance": 1,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "paOCHUgBT2aICzgr7YQd",
+      "name_a": "10104.jpg",
+      "image_id_b": "qy3rQn3TSHtSXSPExUcW",
+      "name_b": "10103.jpg",
+      "distance": 1,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "GUbOJGMypfV3A83iAL3M",
+      "name_a": "10107.jpg",
+      "image_id_b": "fuD5yWagcDHGzRgRX71t",
+      "name_b": "10108.jpg",
+      "distance": 2,
+      "matched_variant": "identity",
+      "roboflow_split_a": "test",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "J2qPrQxTtwWF8w5ZqPTQ",
+      "name_a": "10084.jpg",
+      "image_id_b": "zytimFIbukVexLzMueg0",
+      "name_b": "10083.jpg",
+      "distance": 2,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "JYRcHDx7OsqSO4NoSadS",
+      "name_a": "80_png.jpg",
+      "image_id_b": "JlSD7y4iHhPYGFwwIm0Z",
+      "name_b": "80_png.jpg",
+      "distance": 2,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Non-Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "PpRhDdEjpEN1VHgZz83G",
+      "name_a": "110_png.jpg",
+      "image_id_b": "wNDxnThQQWRu4NQx4eS7",
+      "name_b": "110_png.jpg",
+      "distance": 2,
+      "matched_variant": "identity",
+      "roboflow_split_a": "train",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "5TfVrMl2XvGHmCrN34SO",
+      "name_a": "10114.jpg",
+      "image_id_b": "kGOwELKxeqMFuvmb7kUf",
+      "name_b": "10113.jpg",
+      "distance": 3,
+      "matched_variant": "identity",
+      "roboflow_split_a": "valid",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    },
+    {
+      "image_id_a": "7tIXdt3i5RkHT8STMKh0",
+      "name_a": "9494.jpg",
+      "image_id_b": "nNjyse0iZXsYV8nQZUIP",
+      "name_b": "9493.jpg",
+      "distance": 3,
+      "matched_variant": "identity",
+      "roboflow_split_a": "valid",
+      "roboflow_split_b": "train",
+      "classes_a": "Reflective",
+      "classes_b": "Reflective"
+    }
+  ],
+  "limits": [
+    "Finds copies of the same scene; does not reliably find the same sign photographed from a different position or at a very different scale.",
+    "The grouping threshold is provisional and must be confirmed by looking at image pairs."
+  ]
+}

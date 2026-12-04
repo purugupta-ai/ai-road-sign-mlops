@@ -1,0 +1,163 @@
+{
+  "generated_utc": "2026-12-04T03:51:46+00:00",
+  "git_commit": "dd2bd64178b12ccad8cab7dd9e1029f0993224f3",
+  "git_dirty": false,
+  "parameters": {
+    "thumb_max_side": 160,
+    "black_max_value": 12,
+    "min_pad_fraction": 0.03
+  },
+  "images": {
+    "measured": 1003,
+    "letterboxed": 174,
+    "kinds": {
+      "letterbox": 102,
+      "pillarbox": 70,
+      "both": 2
+    },
+    "all_dark": 0,
+    "most_padded": [
+      {
+        "image_id": "BWj3vEbdUsMttKr1Cnzq",
+        "image_name": "d1699.jpg",
+        "pad_fraction": 0.5687,
+        "kind": "letterbox"
+      },
+      {
+        "image_id": "CVn9wTVLxmnacj4IRsg3",
+        "image_name": "d1564.jpg",
+        "pad_fraction": 0.5625,
+        "kind": "letterbox"
+      },
+      {
+        "image_id": "OvpsVq4hEoKFvi5eMugI",
+        "image_name": "d1924.jpg",
+        "pad_fraction": 0.525,
+        "kind": "letterbox"
+      },
+      {
+        "image_id": "1gsjtNmMGagN94HedWo1",
+        "image_name": "d1985.jpg",
+        "pad_fraction": 0.4875,
+        "kind": "letterbox"
+      },
+      {
+        "image_id": "aMg4jY5baknk19dJ53UI",
+        "image_name": "d1987.jpg",
+        "pad_fraction": 0.4625,
+        "kind": "letterbox"
+      },
+      {
+        "image_id": "khYCziUn6vnB85CDPClW",
+        "image_name": "d1163.jpg",
+        "pad_fraction": 0.45,
+        "kind": "letterbox"
+      },
+      {
+        "image_id": "emJ6XFUhDf8Qyr9kb76A",
+        "image_name": "d0939.jpg",
+        "pad_fraction": 0.4375,
+        "kind": "letterbox"
+      },
+      {
+        "image_id": "gbCRczHH8kPuLj8DMKWT",
+        "image_name": "d1902.jpg",
+        "pad_fraction": 0.4375,
+        "kind": "letterbox"
+      }
+    ]
+  },
+  "per_class": {
+    "Reflective": {
+      "objects": 866,
+      "in_letterboxed_images": 59,
+      "share": 0.068
+    },
+    "Non-Reflective": {
+      "objects": 437,
+      "in_letterboxed_images": 149,
+      "share": 0.341
+    }
+  },
+  "per_family": {
+    "digits_only": {
+      "objects": 338,
+      "in_letterboxed_images": 0,
+      "share": 0.0
+    },
+    "d_digits": {
+      "objects": 317,
+      "in_letterboxed_images": 202,
+      "share": 0.637
+    },
+    "img_camera": {
+      "objects": 188,
+      "in_letterboxed_images": 2,
+      "share": 0.011
+    },
+    "other": {
+      "objects": 144,
+      "in_letterboxed_images": 2,
+      "share": 0.014
+    },
+    "converted_name": {
+      "objects": 105,
+      "in_letterboxed_images": 0,
+      "share": 0.0
+    },
+    "whatsapp": {
+      "objects": 91,
+      "in_letterboxed_images": 0,
+      "share": 0.0
+    },
+    "dscf_camera": {
+      "objects": 44,
+      "in_letterboxed_images": 0,
+      "share": 0.0
+    },
+    "video_frame": {
+      "objects": 42,
+      "in_letterboxed_images": 2,
+      "share": 0.048
+    },
+    "datacluster": {
+      "objects": 31,
+      "in_letterboxed_images": 0,
+      "share": 0.0
+    },
+    "gtsrb_like": {
+      "objects": 3,
+      "in_letterboxed_images": 0,
+      "share": 0.0
+    }
+  },
+  "shortcut_baselines": {
+    "no information": {
+      "accuracy": 0.6646,
+      "balanced_accuracy": 0.5,
+      "recall_per_class": {
+        "Non-Reflective": 0.0,
+        "Reflective": 1.0
+      },
+      "n_cells": 1
+    },
+    "padding flag": {
+      "accuracy": 0.7337,
+      "balanced_accuracy": 0.6364,
+      "recall_per_class": {
+        "Non-Reflective": 0.341,
+        "Reflective": 0.9319
+      },
+      "n_cells": 2
+    },
+    "source family + padding flag": {
+      "accuracy": 0.8035,
+      "balanced_accuracy": 0.757,
+      "recall_per_class": {
+        "Non-Reflective": 0.6156,
+        "Reflective": 0.8984
+      },
+      "n_cells": 14
+    }
+  }
+}

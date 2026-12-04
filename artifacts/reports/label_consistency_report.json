@@ -1,0 +1,15 @@
+{
+  "generated_utc": "2026-12-04T03:51:05+00:00",
+  "git_commit": "dd2bd64178b12ccad8cab7dd9e1029f0993224f3",
+  "git_dirty": false,
+  "parameters": {
+    "max_bits": 16,
+    "match_iou": 0.5
+  },
+  "pairs_compared": 51,
+  "pairs_with_findings": 6,
+  "findings": {
+    "unmatched_in_b": 7,
+    "unmatched_in_a": 2
+  }
+}

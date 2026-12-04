@@ -1,4 +1,4 @@
-# Data settings (non-secret). Secrets live in .env only.
+﻿# Data settings (non-secret). Secrets live in .env only.
 roboflow:
   api_base: "https://api.roboflow.com"
   search_page_size: 250          # documented maximum for the search endpoint
@@ -98,3 +98,20 @@ letterbox:
   thumb_max_side: 160            # images are shrunk to this size before measuring
   black_max_value: 12            # a row or column counts as "black" if its brightest pixel is <= this (0-255)
   min_pad_fraction: 0.03         # at least this share of the image must be padding to be flagged
+
+# ---- Added in Phase 4 ----
+split:
+  seed: 42
+  ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  group_max_bits: 32              # look-alike pairs up to this hash distance are kept together
+  sequence_key_regex: '^(?P<key>.+?)[_-](?:mp4|mov|avi|mkv)-\d+\.[A-Za-z0-9]+$'
+  positive_weight: 6.0            # the positive class counts double when balancing
+  family_weight: 0.5
+  out_dir: "data/splits"
+  gates:
+    max_image_share_error: 0.03
+    max_object_share_error: 0.05
+    min_positive_objects_val_test: 40

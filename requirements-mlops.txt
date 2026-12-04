@@ -1,0 +1,5 @@
+# MLOps tooling (Phase 7). Versions tested together in the project; install in the project venv:
+#   python -m pip install -r requirements-mlops.txt
+mlflow==3.18.0
+prefect==3.9.6
+kaggle==2.2.5

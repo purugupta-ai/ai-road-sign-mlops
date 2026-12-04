@@ -60,3 +60,6 @@ artifacts/overlays/
 # Phase 6: model runs and weights
 runs/
 *.pt
+
+mlflow/
+runs/

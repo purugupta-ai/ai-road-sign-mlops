@@ -1,0 +1,436 @@
+{
+  "generated_utc": "2026-12-04T12:28:37+00:00",
+  "git_commit": "c5780340054cc17cec217c0706889e0b4183aac8",
+  "git_dirty": true,
+  "positive_class": "Non-Reflective",
+  "scores": {
+    "majority class": {
+      "train": {
+        "n": 928,
+        "accuracy": 0.6541,
+        "balanced_accuracy": 0.5,
+        "recall_per_class": {
+          "Reflective": 1.0,
+          "Non-Reflective": 0.0
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 607,
+            "Non-Reflective": 0
+          },
+          "Non-Reflective": {
+            "Reflective": 321,
+            "Non-Reflective": 0
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 321,
+          "predicted": 0,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.0118
+          ],
+          "precision": null,
+          "precision_ci": [
+            null,
+            null
+          ],
+          "f1": 0.0
+        }
+      },
+      "val": {
+        "n": 187,
+        "accuracy": 0.6898,
+        "balanced_accuracy": 0.5,
+        "recall_per_class": {
+          "Reflective": 1.0,
+          "Non-Reflective": 0.0
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 129,
+            "Non-Reflective": 0
+          },
+          "Non-Reflective": {
+            "Reflective": 58,
+            "Non-Reflective": 0
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 0,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.0621
+          ],
+          "precision": null,
+          "precision_ci": [
+            null,
+            null
+          ],
+          "f1": 0.0
+        }
+      },
+      "test": {
+        "n": 188,
+        "accuracy": 0.6915,
+        "balanced_accuracy": 0.5,
+        "recall_per_class": {
+          "Reflective": 1.0,
+          "Non-Reflective": 0.0
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 130,
+            "Non-Reflective": 0
+          },
+          "Non-Reflective": {
+            "Reflective": 58,
+            "Non-Reflective": 0
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 0,
+          "recall": 0.0,
+          "recall_ci": [
+            0.0,
+            0.0621
+          ],
+          "precision": null,
+          "precision_ci": [
+            null,
+            null
+          ],
+          "f1": 0.0
+        }
+      }
+    },
+    "source family": {
+      "train": {
+        "n": 928,
+        "accuracy": 0.7963,
+        "balanced_accuracy": 0.7548,
+        "recall_per_class": {
+          "Reflective": 0.8896,
+          "Non-Reflective": 0.6199
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 540,
+            "Non-Reflective": 67
+          },
+          "Non-Reflective": {
+            "Reflective": 122,
+            "Non-Reflective": 199
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 321,
+          "predicted": 266,
+          "recall": 0.6199,
+          "recall_ci": [
+            0.5657,
+            0.6713
+          ],
+          "precision": 0.7481,
+          "precision_ci": [
+            0.6927,
+            0.7965
+          ],
+          "f1": 0.678
+        }
+      },
+      "val": {
+        "n": 187,
+        "accuracy": 0.8128,
+        "balanced_accuracy": 0.7552,
+        "recall_per_class": {
+          "Reflective": 0.907,
+          "Non-Reflective": 0.6034
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 117,
+            "Non-Reflective": 12
+          },
+          "Non-Reflective": {
+            "Reflective": 23,
+            "Non-Reflective": 35
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 47,
+          "recall": 0.6034,
+          "recall_ci": [
+            0.4749,
+            0.7191
+          ],
+          "precision": 0.7447,
+          "precision_ci": [
+            0.6049,
+            0.8475
+          ],
+          "f1": 0.6666
+        }
+      },
+      "test": {
+        "n": 188,
+        "accuracy": 0.8138,
+        "balanced_accuracy": 0.7604,
+        "recall_per_class": {
+          "Reflective": 0.9,
+          "Non-Reflective": 0.6207
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 117,
+            "Non-Reflective": 13
+          },
+          "Non-Reflective": {
+            "Reflective": 22,
+            "Non-Reflective": 36
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 49,
+          "recall": 0.6207,
+          "recall_ci": [
+            0.492,
+            0.7344
+          ],
+          "precision": 0.7347,
+          "precision_ci": [
+            0.5974,
+            0.8379
+          ],
+          "f1": 0.6729
+        }
+      }
+    },
+    "box area": {
+      "train": {
+        "n": 928,
+        "accuracy": 0.792,
+        "balanced_accuracy": 0.7595,
+        "recall_per_class": {
+          "Reflective": 0.8649,
+          "Non-Reflective": 0.6542
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 525,
+            "Non-Reflective": 82
+          },
+          "Non-Reflective": {
+            "Reflective": 111,
+            "Non-Reflective": 210
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 321,
+          "predicted": 292,
+          "recall": 0.6542,
+          "recall_ci": [
+            0.6006,
+            0.7041
+          ],
+          "precision": 0.7192,
+          "precision_ci": [
+            0.665,
+            0.7676
+          ],
+          "f1": 0.6852
+        }
+      },
+      "val": {
+        "n": 187,
+        "accuracy": 0.8396,
+        "balanced_accuracy": 0.8268,
+        "recall_per_class": {
+          "Reflective": 0.8605,
+          "Non-Reflective": 0.7931
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 111,
+            "Non-Reflective": 18
+          },
+          "Non-Reflective": {
+            "Reflective": 12,
+            "Non-Reflective": 46
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 64,
+          "recall": 0.7931,
+          "recall_ci": [
+            0.6723,
+            0.8775
+          ],
+          "precision": 0.7188,
+          "precision_ci": [
+            0.5987,
+            0.8141
+          ],
+          "f1": 0.7541
+        }
+      },
+      "test": {
+        "n": 188,
+        "accuracy": 0.8457,
+        "balanced_accuracy": 0.8359,
+        "recall_per_class": {
+          "Reflective": 0.8615,
+          "Non-Reflective": 0.8103
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 112,
+            "Non-Reflective": 18
+          },
+          "Non-Reflective": {
+            "Reflective": 11,
+            "Non-Reflective": 47
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 65,
+          "recall": 0.8103,
+          "recall_ci": [
+            0.6915,
+            0.8907
+          ],
+          "precision": 0.7231,
+          "precision_ci": [
+            0.6042,
+            0.8171
+          ],
+          "f1": 0.7642
+        }
+      }
+    },
+    "source family + box area": {
+      "train": {
+        "n": 928,
+        "accuracy": 0.8211,
+        "balanced_accuracy": 0.8075,
+        "recall_per_class": {
+          "Reflective": 0.8517,
+          "Non-Reflective": 0.7632
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 517,
+            "Non-Reflective": 90
+          },
+          "Non-Reflective": {
+            "Reflective": 76,
+            "Non-Reflective": 245
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 321,
+          "predicted": 335,
+          "recall": 0.7632,
+          "recall_ci": [
+            0.7138,
+            0.8065
+          ],
+          "precision": 0.7313,
+          "precision_ci": [
+            0.6815,
+            0.776
+          ],
+          "f1": 0.7469
+        }
+      },
+      "val": {
+        "n": 187,
+        "accuracy": 0.8396,
+        "balanced_accuracy": 0.8268,
+        "recall_per_class": {
+          "Reflective": 0.8605,
+          "Non-Reflective": 0.7931
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 111,
+            "Non-Reflective": 18
+          },
+          "Non-Reflective": {
+            "Reflective": 12,
+            "Non-Reflective": 46
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 64,
+          "recall": 0.7931,
+          "recall_ci": [
+            0.6723,
+            0.8775
+          ],
+          "precision": 0.7188,
+          "precision_ci": [
+            0.5987,
+            0.8141
+          ],
+          "f1": 0.7541
+        }
+      },
+      "test": {
+        "n": 188,
+        "accuracy": 0.8298,
+        "balanced_accuracy": 0.8244,
+        "recall_per_class": {
+          "Reflective": 0.8385,
+          "Non-Reflective": 0.8103
+        },
+        "confusion": {
+          "Reflective": {
+            "Reflective": 109,
+            "Non-Reflective": 21
+          },
+          "Non-Reflective": {
+            "Reflective": 11,
+            "Non-Reflective": 47
+          }
+        },
+        "positive": {
+          "class": "Non-Reflective",
+          "objects": 58,
+          "predicted": 68,
+          "recall": 0.8103,
+          "recall_ci": [
+            0.6915,
+            0.8907
+          ],
+          "precision": 0.6912,
+          "precision_ci": [
+            0.5736,
+            0.7883
+          ],
+          "f1": 0.746
+        }
+      }
+    }
+  }
+}

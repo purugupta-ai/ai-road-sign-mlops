@@ -1,0 +1,72 @@
+[
+  {
+    "model_id": "arch1_seed42",
+    "weights_sha256": {
+      "detector": "79ee5066ef74c621a74b8fdaf9f78a7aecb87366e4220544f2ac786bd0b39411"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:08:54+00:00"
+  },
+  {
+    "model_id": "arch1_seed43",
+    "weights_sha256": {
+      "detector": "63c9964e41e04f9e871ba9f577efabcd4dbc91ed6a66123c897bc18fb16b88bc"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:09:54+00:00"
+  },
+  {
+    "model_id": "arch1_seed44",
+    "weights_sha256": {
+      "detector": "f71cd0e0e13b5283a5d1055db6d3cebb1cccbea27a703e9d066cfd8f344494bf"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:10:54+00:00"
+  },
+  {
+    "model_id": "arch2_seed42",
+    "weights_sha256": {
+      "classifier": "301074b061e6c6c268f30049e471ee47dc08075d64a7ce3e0779e5600b1ffea6",
+      "detector": "0b3932ccf1f9b5fd9f9b5ca7a5598c2ed25118c99e99f29a45611326aa1b33cc"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:12:47+00:00"
+  },
+  {
+    "model_id": "arch2_seed43",
+    "weights_sha256": {
+      "classifier": "e4856a59f6824558d2f9794a56d0dd595e09c2b7680d82c874c57abeaf37e3e1",
+      "detector": "9145daf610ce90a24b01672ff72fa4695357a99fd222e4d39ba236fca301e993"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:14:38+00:00"
+  },
+  {
+    "model_id": "arch2_seed44",
+    "weights_sha256": {
+      "classifier": "280b22dce184e0bcfa6d7a90ac33dc52a18d2d9fb478f869559337878758be80",
+      "detector": "11f57c3ac403a51aca0f2062d51760c51113a40010b3e5be8f88efd6bbe61e8e"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:16:25+00:00"
+  },
+  {
+    "model_id": "legacy_single",
+    "weights_sha256": {
+      "detector": "600313bbfa49246237e5371ab3750880dc8829c00eeba45dc01660faefaf6f07",
+      "options": "3e0b9bc8ed53affca9d5bd92ad71c9b9e696983b98154f5392695c82f6821f2c"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:18:49+00:00"
+  },
+  {
+    "model_id": "legacy_two_stage",
+    "weights_sha256": {
+      "classifier": "b14905a081934d6f0b242168450b197a87b9d789f55af61bb04b3ba12a0b323a",
+      "detector": "4add1ece12388cc12511fd5bc65d9a03cb3361c6fb2c90fc51e101ab41d6d164",
+      "options": "3e0b9bc8ed53affca9d5bd92ad71c9b9e696983b98154f5392695c82f6821f2c"
+    },
+    "split": "test",
+    "scored_utc": "2026-12-05T18:21:44+00:00"
+  }
+]

@@ -146,3 +146,17 @@ def test_predictor_classifies_crops_and_never_guesses_tiny_ones():
 def test_predictor_handles_an_image_without_detections():
     predictor = TwoStagePredictor(lambda im: [], Tiny(), eval_transform(16), {0: "a", 1: "b"}, margin=0.1)
     assert predictor.predict(Image.new("RGB", (50, 50))) == []
+
+
+def test_classifying_in_small_chunks_gives_the_same_answers_as_one_big_batch():
+    image = Image.new("RGB", (300, 300), (120, 120, 120))
+    for i in range(40):
+        image.paste((i * 5 % 255, 40, 200), (i % 8 * 36, i // 8 * 50, i % 8 * 36 + 30, i // 8 * 50 + 40))
+    detections = [(i % 8 * 36, i // 8 * 50, i % 8 * 36 + 30, i // 8 * 50 + 40, 0.5) for i in range(40)]
+    torch.manual_seed(0)
+    net = Tiny()
+    names = {0: "a", 1: "b"}
+    big = TwoStagePredictor(lambda im: detections, net, eval_transform(16), names, margin=0.1, min_crop_side=8, chunk=1000)
+    small = TwoStagePredictor(lambda im: detections, net, eval_transform(16), names, margin=0.1, min_crop_side=8, chunk=7)
+    a, b = big.predict(image), small.predict(image)
+    assert len(a) == len(b) == 40 and all(x["probabilities"] == pytest.approx(y["probabilities"], abs=1e-6) for x, y in zip(a, b))

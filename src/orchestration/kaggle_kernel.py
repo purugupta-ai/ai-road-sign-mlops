@@ -46,6 +46,25 @@ def unpack(archive: str, folders: list[str], target: Path) -> None:
         shutil.copytree(extracted, target / extracted.name, dirs_exist_ok=True)
 
 
+def unpack_data(target: Path) -> None:
+    """Put the processed data at target/data, whichever way Kaggle presented the dataset.
+
+    Kaggle may keep our data.zip, or unpack it into a folder named after it (giving data/data/processed), or
+    flatten it. The one thing that is always true: processed/yolo/data.yaml sits two folders below the data root."""
+    zipped = find("data.zip")
+    if zipped is not None and zipped.is_file():
+        with zipfile.ZipFile(zipped) as zf:
+            zf.extractall(target)
+    else:
+        marker = next((p for p in INPUT.rglob("data.yaml") if p.parent.name == "yolo" and p.parent.parent.name == "processed"), None)
+        if marker is None:
+            raise SystemExit(f"processed data not found under {INPUT}: no processed/yolo/data.yaml")
+        shutil.copytree(marker.parents[2], target / "data", dirs_exist_ok=True)
+    needed = target / "data" / "processed" / "yolo" / "data.yaml"
+    if not needed.is_file():
+        raise SystemExit(f"data unpacked but {needed} is missing")
+
+
 def run(command: list[str], log: Path, env: dict) -> int:
     with open(log, "w", encoding="utf-8") as fh:
         return subprocess.run(command, cwd=OUT, env=env, stdout=fh, stderr=subprocess.STDOUT).returncode
@@ -55,7 +74,7 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     PROJECT.mkdir(parents=True, exist_ok=True)
     unpack("code.zip", ["src", "configs"], PROJECT)
-    unpack("data.zip", ["data"], PROJECT)
+    unpack_data(PROJECT)
     if not os.environ.get("KERNEL_SKIP_PIP"):                       # KERNEL_* switches exist so the laptop tests can run this script
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ultralytics==8.4.226", "mlflow==3.18.0"], check=True)
     for weights in PROJECT.glob("*.pt"):                            # the jobs run in OUT, so give them the YOLO weights there
@@ -93,6 +112,7 @@ def main() -> int:
         code = run(command, OUT / f"{name}.log", env)
         status["jobs"].append({**job, "ok": code == 0, "returncode": code, "seconds": round(time.time() - started, 1)})
         (OUT / "jobs_status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
+    shutil.rmtree(PROJECT, ignore_errors=True)       # the unpacked data (thousands of files) must not end up in the downloaded output
     status["finished"] = time.time()
     (OUT / "jobs_status.json").write_text(json.dumps(status, indent=2), encoding="utf-8")
     print(json.dumps(status, indent=2))

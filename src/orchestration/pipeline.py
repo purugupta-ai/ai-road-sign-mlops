@@ -54,13 +54,35 @@ def upload_and_train(api, username: str, mcfg: dict, jobs: list[dict], work: Pat
     ref = f"{username}/{kcfg['kernel']}"
     log(f"Kernel {ref} started with {len(jobs)} jobs")
     kr.wait_for_kernel(api, ref, float(kcfg["timeout_hours"]), float(kcfg["poll_seconds"]), sleep=sleep, log=log)
-    files = kr.download_outputs(api, ref, outputs)
+    files = kr.download_outputs(api, ref, outputs, log=log)
     return {"kernel": ref, "downloaded_files": len(files), "code": code_result, "data": data_result}
+
+
+def download_finished_kernel(api, username: str, mcfg: dict, outputs: Path, log=print) -> dict:
+    """Resume after an interrupted download: take the outputs of the kernel run that already finished, train nothing."""
+    ref = f"{username}/{mcfg['orchestration']['kaggle']['kernel']}"
+    name, message = kr.kernel_status(api, ref)
+    if name != "complete":
+        raise kr.KaggleError(f"cannot resume: kernel {ref} has status {name} {message}".strip())
+    files = kr.download_outputs(api, ref, outputs, log=log)
+    return {"kernel": ref, "downloaded_files": len(files), "resumed": True}
+
+
+def resolve_outputs(root: Path) -> Path:
+    """Kaggle returns its whole working folder, so the job results sit one level down (outputs/outputs).
+
+    Return the folder that holds jobs_status.json, wherever it is below root."""
+    for candidate in (root, root / "outputs"):
+        if (candidate / "jobs_status.json").is_file():
+            return candidate
+    found = sorted(root.rglob("jobs_status.json"), key=lambda p: len(p.parts)) if root.is_dir() else []
+    return found[0].parent if found else root
 
 
 def import_outputs(outputs: Path, jobs: list[dict], dst_uri: str, tmp_dir: Path) -> dict:
     """Check the jobs, point the downloaded MLflow store at this folder, copy its runs into the project store."""
     from src.tracking.mlflow_utils import import_runs
+    outputs = resolve_outputs(outputs)
     kr.check_jobs(outputs, jobs)
     db = outputs / "mlflow.db"
     if not db.is_file():
@@ -78,6 +100,7 @@ def find_run_dir(outputs: Path, run_name: str) -> Path:
 
 def evaluation_args(arch: int, seed: int, outputs: Path, tag: str) -> list[str]:
     """Arguments for src.evaluation.evaluate for one architecture and seed (validation split only)."""
+    outputs = resolve_outputs(outputs)
     if arch == 1:
         detector = find_run_dir(outputs, f"arch1_yolo26s_2class_seed{seed}") / "weights" / "best.pt"
         extra = []

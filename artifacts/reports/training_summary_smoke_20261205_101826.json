@@ -1,0 +1,80 @@
+{
+  "tag": "smoke_20261205_101826",
+  "seeds": [
+    42
+  ],
+  "architectures": {
+    "1": {
+      "seeds_done": [
+        42
+      ],
+      "recall": {
+        "mean": 0.4483,
+        "std": 0.0
+      },
+      "precision": {
+        "mean": 0.1733,
+        "std": 0.0
+      },
+      "ap50": {
+        "mean": 0.1463,
+        "std": 0.0
+      },
+      "found": {
+        "mean": 0.2513,
+        "std": 0.0
+      },
+      "class_right_when_found": {
+        "mean": 0.5532,
+        "std": 0.0
+      }
+    },
+    "2": {
+      "seeds_done": [
+        42
+      ],
+      "recall": {
+        "mean": 0.1379,
+        "std": 0.0
+      },
+      "precision": {
+        "mean": 0.2857,
+        "std": 0.0
+      },
+      "ap50": {
+        "mean": 0.1897,
+        "std": 0.0
+      },
+      "found": {
+        "mean": 0.0749,
+        "std": 0.0
+      },
+      "class_right_when_found": {
+        "mean": 0.7857,
+        "std": 0.0
+      }
+    }
+  },
+  "baselines_val": {
+    "majority class": {
+      "balanced_accuracy": 0.5,
+      "recall": 0.0,
+      "precision": null
+    },
+    "source family": {
+      "balanced_accuracy": 0.7552,
+      "recall": 0.6034,
+      "precision": 0.7447
+    },
+    "box area": {
+      "balanced_accuracy": 0.8268,
+      "recall": 0.7931,
+      "precision": 0.7188
+    },
+    "source family + box area": {
+      "balanced_accuracy": 0.8268,
+      "recall": 0.7931,
+      "precision": 0.7188
+    }
+  }
+}

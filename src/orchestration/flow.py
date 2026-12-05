@@ -27,9 +27,17 @@ def preflight_task(need_kaggle: bool) -> None:
         raise RuntimeError("Cannot start: " + "; ".join(problems))
 
 
-@task(name="train on Kaggle", retries=1, retry_delay_seconds=120)
-def train_task(mcfg: dict, jobs: list[dict], work: str, outputs: str) -> dict:
+def retry_only_unexpected_errors(task, task_run, state) -> bool:
+    """A KaggleError is a clear, deliberate failure (bad package, failed job, time limit): retrying only wastes time or GPU hours."""
+    return not isinstance(state.result(raise_on_failure=False), kr.KaggleError)
+
+
+@task(name="train on Kaggle", retries=1, retry_delay_seconds=120, retry_condition_fn=retry_only_unexpected_errors)
+def train_task(mcfg: dict, jobs: list[dict], work: str, outputs: str, resume: bool = False) -> dict:
     api = kr.get_api()
+    if resume:
+        return pl.download_finished_kernel(api, __import__("os").environ["KAGGLE_USERNAME"], mcfg, Path(outputs),
+                                           log=get_run_logger().info)
     return pl.upload_and_train(api, __import__("os").environ["KAGGLE_USERNAME"], mcfg, jobs, Path(work), Path(outputs),
                                log=get_run_logger().info)
 
@@ -59,7 +67,7 @@ def summary_task(tag: str, seeds: list[int], positive: str) -> str:
 
 
 @flow(name="road-sign-training", log_prints=True)
-def training_flow(profile: str = "smoke", outputs_dir: str = "", tag: str = "") -> str:
+def training_flow(profile: str = "smoke", outputs_dir: str = "", tag: str = "", resume: bool = False) -> str:
     """profile: smoke or full. outputs_dir: use finished outputs (Colab or a manual download) instead of Kaggle."""
     mcfg = pl.load_model_config()
     orch = mcfg["orchestration"]
@@ -76,7 +84,7 @@ def training_flow(profile: str = "smoke", outputs_dir: str = "", tag: str = "") 
     if outputs_dir:
         pl.copy_manual_outputs(Path(outputs_dir), outputs)
     else:
-        print(train_task(mcfg, jobs, str(work), str(outputs)))
+        print(train_task(mcfg, jobs, str(work), str(outputs), resume))
     print(import_task(str(outputs), jobs, str(work / tag)))
     for seed in seeds:
         for arch in (1, 2):

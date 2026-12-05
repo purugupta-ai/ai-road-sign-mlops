@@ -46,18 +46,27 @@ def load_ground_truth(labels_dir: Path, images_dir: Path, class_names: dict[int,
     return items
 
 
-def predict_arch1(model, items: dict, imgsz: int, min_conf: float, device: str, class_names: dict[int, str]) -> dict:
+def progress(number: int, total: int, log=print, every: int = 25) -> None:
+    """Say how far along a long prediction loop is, so a slow laptop run is not mistaken for a hang."""
+    if number == 1 or number % every == 0 or number == total:
+        log(f"  predicted {number}/{total} images")
+
+
+def predict_arch1(model, items: dict, imgsz: int, min_conf: float, device: str, class_names: dict[int, str],
+                  max_det: int = 50, log=print) -> dict:
     out = {}
-    for image_id, item in items.items():
-        result = model.predict(str(item["path"]), imgsz=imgsz, conf=min_conf, device=device, verbose=False, max_det=100)[0]
+    for number, (image_id, item) in enumerate(items.items(), start=1):
+        progress(number, len(items), log)
+        result = model.predict(str(item["path"]), imgsz=imgsz, conf=min_conf, device=device, verbose=False, max_det=max_det)[0]
         out[image_id] = [(tuple(b), float(c), class_names[int(k)]) for b, c, k in
                          zip(result.boxes.xyxy.tolist(), result.boxes.conf.tolist(), result.boxes.cls.tolist())]
     return out
 
 
-def predict_arch2(predictor, items: dict) -> tuple[dict, int]:
+def predict_arch2(predictor, items: dict, log=print) -> tuple[dict, int]:
     out, unclassified = {}, 0
-    for image_id, item in items.items():
+    for number, (image_id, item) in enumerate(items.items(), start=1):
+        progress(number, len(items), log)
         with Image.open(item["path"]) as im:
             detections = predictor.predict(im.convert("RGB"))
         kept = []
@@ -111,7 +120,7 @@ def run(args: argparse.Namespace) -> int:
     started = time.time()
     unclassified = 0
     if args.arch == 1:
-        predictions = predict_arch1(detector, items, imgsz, float(ecfg["min_conf"]), device, class_names)
+        predictions = predict_arch1(detector, items, imgsz, float(ecfg["min_conf"]), device, class_names, int(ecfg.get("max_det", 50)))
     else:
         import torch
         from src.models.classifier import build_convnext_tiny, eval_transform
@@ -120,7 +129,7 @@ def run(args: argparse.Namespace) -> int:
         classifier = build_convnext_tiny(len(class_names), pretrained=False)
         classifier.load_state_dict(torch.load(args.classifier, map_location="cpu"))
         torch_device = "cuda" if device != "cpu" else "cpu"
-        predictor = TwoStagePredictor(ultralytics_detect_fn(detector, imgsz, float(ecfg["min_conf"]), device), classifier,
+        predictor = TwoStagePredictor(ultralytics_detect_fn(detector, imgsz, float(ecfg["min_conf"]), device, int(ecfg.get("max_det", 50))), classifier,
                                       eval_transform(int(meta["image_size"])), class_names,
                                       float(cfg["processing"]["crop_margin"]), int(cfg["processing"]["min_crop_side_px"]), torch_device)
         predictions, unclassified = predict_arch2(predictor, items)

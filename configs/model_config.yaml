@@ -42,7 +42,8 @@ training:
 evaluation:
   iou: 0.5                          # a prediction counts when it overlaps a true box this much
   conf: 0.25                        # operating confidence for precision and recall
-  min_conf: 0.01                    # predictions below this are not kept at all
+  min_conf: 0.05                    # predictions below this are not kept at all
+  max_det: 50                       # at most this many predictions per image, the same for both architectures
   split: "val"                      # the test split is only scored once, in the final comparison
 
 mlflow:

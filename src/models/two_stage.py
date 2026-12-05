@@ -18,17 +18,18 @@ def crop_window(box, margin: float, width: int, height: int) -> tuple[int, int, 
     return int(cb[0]), int(cb[1]), int(round(cb[2])), int(round(cb[3]))
 
 
-def ultralytics_detect_fn(model, imgsz: int, conf: float, device: str = "cpu"):
+def ultralytics_detect_fn(model, imgsz: int, conf: float, device: str = "cpu", max_det: int = 100):
     """Wrap an Ultralytics model as a detect_fn."""
     def detect(image: Image.Image):
-        result = model.predict(image, imgsz=imgsz, conf=conf, device=device, verbose=False)[0]
+        result = model.predict(image, imgsz=imgsz, conf=conf, device=device, verbose=False, max_det=max_det)[0]
         return [tuple(map(float, b[:4])) + (float(c),) for b, c in zip(result.boxes.xyxy.tolist(), result.boxes.conf.tolist())]
     return detect
 
 
 class TwoStagePredictor:
     def __init__(self, detect_fn, classifier: torch.nn.Module, transform, class_names: dict[int, str],
-                 margin: float, min_crop_side: int = 24, device: str = "cpu"):
+                 margin: float, min_crop_side: int = 24, device: str = "cpu", chunk: int = 16):
+        self.chunk = chunk                                   # crops classified per forward pass: bounds memory on a small laptop
         self.detect_fn, self.classifier, self.transform = detect_fn, classifier.eval().to(device), transform
         self.class_names, self.margin, self.min_crop_side, self.device = class_names, margin, min_crop_side, device
 
@@ -42,8 +43,9 @@ class TwoStagePredictor:
             detections.append({"box": (x0, y0, x1, y1), "det_conf": conf, "window": window, "too_small": small})
             tensors.append(None if small else self.transform(image.crop(window)))
         batch = [t for t in tensors if t is not None]
-        probabilities = (torch.softmax(self.classifier(torch.stack(batch).to(self.device)), dim=1).cpu()
-                         if batch else torch.empty(0, len(self.class_names)))
+        parts = [torch.softmax(self.classifier(torch.stack(batch[i:i + self.chunk]).to(self.device)), dim=1).cpu()
+                 for i in range(0, len(batch), self.chunk)]
+        probabilities = torch.cat(parts) if parts else torch.empty(0, len(self.class_names))
         index = 0
         for det, tensor in zip(detections, tensors):
             if tensor is None:                              # too small to classify: reported, never guessed

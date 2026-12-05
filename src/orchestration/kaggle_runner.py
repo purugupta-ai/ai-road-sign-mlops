@@ -24,11 +24,11 @@ from pathlib import Path
 
 from src.validation.common import PROJECT_ROOT, resolve
 
-CODE_ITEMS = ["src", "configs", "pytest.ini"]
+CODE_ITEMS = ["src", "configs"]
 CODE_SKIP_DIRS = {"__pycache__", ".pytest_cache"}
 DATA_ITEMS = ["data/processed/yolo", "data/processed/crops", "data/processed/crops.csv",
               "data/processed/processed_images.csv", "data/splits/split_summary.json"]
-OPTIONAL_CODE_FILES = ["yolo26s.pt"]          # saves a download inside the Kaggle session when it is present
+OPTIONAL_CODE_FILES = ["yolo26s.pt", "pytest.ini"]          # included when present (the weights save a download inside the Kaggle session)
 
 
 class KaggleError(RuntimeError):
@@ -238,12 +238,18 @@ def wait_for_kernel(api, ref: str, timeout_hours: float, poll_seconds: float = 6
         sleep(poll_seconds)
 
 
-def download_outputs(api, ref: str, target: Path) -> list[str]:
+def download_outputs(api, ref: str, target: Path, page_size: int = 5, log=print) -> list[str]:
+    """Download the kernel's output a few files at a time, so progress is visible and one slow file shows up by name.
+
+    An empty page token asks for the first page and keeps the Kaggle client from looping over all pages itself."""
     target.mkdir(parents=True, exist_ok=True)
-    files, token = [], None
+    files, token, page = [], "", 0
     while True:
-        names, token = api.kernels_output(ref, str(target), force=True, quiet=True, page_token=token)
+        names, token = api.kernels_output(ref, str(target), force=True, quiet=True, page_token=token, page_size=page_size)
+        page += 1
         files += list(names or [])
+        size = sum(f.stat().st_size for f in target.rglob("*") if f.is_file()) / 1e6
+        log(f"Downloaded page {page}: {len(files)} files, {size:.0f} MB so far")
         if not token:
             return files
 

@@ -121,25 +121,63 @@ def test_kernel_folder_has_valid_metadata_and_a_script_that_carries_the_jobs(tmp
     assert "__JOBS__" not in script and "arch2_convnext_tiny_seed43" in script
 
 
-def test_kernel_script_unpacks_a_zip_or_an_extracted_dataset(tmp_path, monkeypatch):
+def load_kernel(tmp_path, monkeypatch):
     template = Path(kr.__file__).with_name("kaggle_kernel.py").read_text(encoding="utf-8").replace("__JOBS__", '{"jobs": [], "git": {}}')
-    inputs, work = tmp_path / "input", tmp_path / "work"
-    monkeypatch.setenv("KERNEL_INPUT", str(inputs))
-    monkeypatch.setenv("KERNEL_WORKING", str(work))
+    monkeypatch.setenv("KERNEL_INPUT", str(tmp_path / "input"))
+    monkeypatch.setenv("KERNEL_WORKING", str(tmp_path / "work"))
     namespace = {"__name__": "kernel_under_test"}
     exec(compile(template, "kernel", "exec"), namespace)
+    return namespace
+
+
+def make_data_tree(base: Path):
+    (base / "processed" / "yolo").mkdir(parents=True)
+    (base / "processed" / "yolo" / "data.yaml").write_text("names: {}\n", encoding="utf-8")
+    (base / "splits").mkdir()
+    (base / "splits" / "split_summary.json").write_text("{}", encoding="utf-8")
+
+
+@pytest.mark.parametrize("layout", ["zip", "extracted_into_folder_named_data", "extracted_flat"])
+def test_kernel_finds_the_data_however_kaggle_presents_the_dataset(tmp_path, monkeypatch, layout):
+    ns = load_kernel(tmp_path, monkeypatch)
+    dataset = tmp_path / "input" / "road-sign-data"
+    dataset.mkdir(parents=True)
+    if layout == "zip":
+        make_data_tree(tmp_path / "stage" / "data")
+        with zipfile.ZipFile(dataset / "data.zip", "w") as zf:
+            for p in (tmp_path / "stage").rglob("*"):
+                if p.is_file():
+                    zf.write(p, p.relative_to(tmp_path / "stage").as_posix())
+    elif layout == "extracted_into_folder_named_data":          # what Kaggle did: data/data/processed
+        make_data_tree(dataset / "data" / "data")
+    else:
+        make_data_tree(dataset)
+    project = tmp_path / "project"
+    project.mkdir()
+    ns["unpack_data"](project)
+    assert (project / "data" / "processed" / "yolo" / "data.yaml").is_file()
+    assert (project / "data" / "splits" / "split_summary.json").is_file()
+
+
+def test_kernel_stops_at_once_when_the_data_is_missing(tmp_path, monkeypatch):
+    ns = load_kernel(tmp_path, monkeypatch)
+    (tmp_path / "input" / "other").mkdir(parents=True)
+    with pytest.raises(SystemExit, match="not found"):
+        ns["unpack_data"](tmp_path)
+
+
+def test_kernel_script_unpacks_the_code_from_a_zip_or_an_extracted_dataset(tmp_path, monkeypatch):
+    ns = load_kernel(tmp_path, monkeypatch)
+    inputs = tmp_path / "input"
     (inputs / "ds1").mkdir(parents=True)
     with zipfile.ZipFile(inputs / "ds1" / "code.zip", "w") as zf:
         zf.writestr("src/x.py", "1")
-    (inputs / "ds2" / "data" / "processed").mkdir(parents=True)
-    (inputs / "ds2" / "data" / "processed" / "crops.csv").write_text("file\n", encoding="utf-8")
     target = tmp_path / "project"
     target.mkdir()
-    namespace["unpack"]("code.zip", ["src", "configs"], target)
-    namespace["unpack"]("data.zip", ["data"], target)
-    assert (target / "src" / "x.py").is_file() and (target / "data" / "processed" / "crops.csv").is_file()
+    ns["unpack"]("code.zip", ["src", "configs"], target)
+    assert (target / "src" / "x.py").is_file()
     with pytest.raises(SystemExit):
-        namespace["unpack"]("nothing.zip", ["nothing"], target)
+        ns["unpack"]("nothing.zip", ["nothing"], target)
 
 
 # ----------------------------------------------------------------------- waiting, downloading
@@ -254,3 +292,47 @@ def test_dashboard_commands_use_the_configured_ports_and_the_project_store():
 def test_dashboards_report_not_running_when_nothing_listens(monkeypatch):
     monkeypatch.setattr(dashboards, "ports", lambda: {"mlflow_port": 59998, "prefect_port": 59999})
     assert not dashboards.mlflow_up() and not dashboards.prefect_server_up()
+
+
+def test_packaging_does_not_need_pytest_ini_and_includes_it_when_present(tmp_path):
+    make_tree(tmp_path)
+    (tmp_path / "pytest.ini").unlink()
+    code = kr.package_code(tmp_path / "work", tmp_path)
+    assert "pytest.ini" not in zipfile.ZipFile(code["folder"] / "code.zip").namelist()
+    (tmp_path / "pytest.ini").write_text("[pytest]\n", encoding="utf-8")
+    assert "pytest.ini" in zipfile.ZipFile(kr.package_code(tmp_path / "work", tmp_path)["folder"] / "code.zip").namelist()
+
+
+def test_deliberate_kaggle_errors_are_not_retried():
+    prefect = pytest.importorskip("prefect")
+    from src.orchestration import flow
+    failed = lambda exc: SimpleNamespace(result=lambda raise_on_failure=True: exc)          # noqa: E731
+    assert flow.retry_only_unexpected_errors(None, None, failed(kr.KaggleError("bad"))) is False
+    assert flow.retry_only_unexpected_errors(None, None, failed(ConnectionError("network"))) is True
+
+
+def test_download_reports_progress_page_by_page(tmp_path):
+    messages = []
+    kr.download_outputs(FakeKernelApi(["COMPLETE"]), "me/k", tmp_path / "out", log=messages.append)
+    assert len(messages) == 2 and "page 2" in messages[1] and "2 files" in messages[1]
+
+
+def test_resume_downloads_a_finished_kernel_and_refuses_an_unfinished_one(tmp_path):
+    mcfg = {"orchestration": {"kaggle": {"kernel": "k"}}}
+    done = pl.download_finished_kernel(FakeKernelApi(["COMPLETE"]), "me", mcfg, tmp_path / "o", log=lambda m: None)
+    assert done == {"kernel": "me/k", "downloaded_files": 2, "resumed": True}
+    with pytest.raises(kr.KaggleError, match="cannot resume"):
+        pl.download_finished_kernel(FakeKernelApi(["RUNNING"]), "me", mcfg, tmp_path / "o", log=lambda m: None)
+
+
+def test_outputs_are_found_whether_or_not_kaggle_nested_them(tmp_path):
+    flat = tmp_path / "flat"
+    flat.mkdir()
+    (flat / "jobs_status.json").write_text("{}", encoding="utf-8")
+    assert pl.resolve_outputs(flat) == flat
+    nested = tmp_path / "nested"                       # what Kaggle returns: its whole working folder
+    (nested / "outputs" / "runs").mkdir(parents=True)
+    (nested / "project" / "data" / "outputs").mkdir(parents=True)
+    (nested / "outputs" / "jobs_status.json").write_text("{}", encoding="utf-8")
+    assert pl.resolve_outputs(nested) == nested / "outputs"
+    assert pl.resolve_outputs(tmp_path / "missing") == tmp_path / "missing"

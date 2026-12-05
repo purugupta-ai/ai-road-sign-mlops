@@ -1,0 +1,238 @@
+{
+  "generated_utc": "2026-12-05T15:37:30+00:00",
+  "git_commit": "2c5ab1f09721352e32552d52f861fe01eac09e11",
+  "git_dirty": true,
+  "architecture": 2,
+  "split": "val",
+  "weights": "D:\\AI_Road_Sign_MLOps_Fresh\\runs\\kaggle\\full_20261205_125817\\outputs\\outputs\\runs\\arch2_yolo26s_1class_seed43\\weights\\best.pt + D:\\AI_Road_Sign_MLOps_Fresh\\runs\\kaggle\\full_20261205_125817\\outputs\\outputs\\runs\\arch2_convnext_tiny_seed43\\best.pt",
+  "images": 153,
+  "seconds_per_image": 0.6723,
+  "unclassified": 30,
+  "positive_class": "Non-Reflective",
+  "metrics": {
+    "iou_threshold": 0.5,
+    "conf_threshold": 0.25,
+    "per_class": {
+      "Reflective": {
+        "objects": 129,
+        "predicted": 134,
+        "tp": 100,
+        "recall": 0.7752,
+        "recall_ci": [
+          0.6958,
+          0.8387
+        ],
+        "precision": 0.7463,
+        "precision_ci": [
+          0.6664,
+          0.8124
+        ],
+        "ap50": 0.7012
+      },
+      "Non-Reflective": {
+        "objects": 58,
+        "predicted": 68,
+        "tp": 43,
+        "recall": 0.7414,
+        "recall_ci": [
+          0.6162,
+          0.8365
+        ],
+        "precision": 0.6324,
+        "precision_ci": [
+          0.5136,
+          0.737
+        ],
+        "ap50": 0.6862
+      }
+    },
+    "class_agnostic": {
+      "objects": 187,
+      "predicted": 202,
+      "tp": 167,
+      "recall": 0.893,
+      "recall_ci": [
+        0.8406,
+        0.9297
+      ],
+      "precision": 0.8267,
+      "precision_ci": [
+        0.7686,
+        0.8727
+      ],
+      "ap50": 0.87
+    },
+    "classification_of_found": {
+      "found": 167,
+      "correct": 143,
+      "accuracy": 0.8563,
+      "accuracy_ci": [
+        0.7951,
+        0.9015
+      ]
+    },
+    "map50": 0.6937,
+    "positive": {
+      "objects": 58,
+      "predicted": 68,
+      "tp": 43,
+      "recall": 0.7414,
+      "recall_ci": [
+        0.6162,
+        0.8365
+      ],
+      "precision": 0.6324,
+      "precision_ci": [
+        0.5136,
+        0.737
+      ],
+      "ap50": 0.6862
+    }
+  },
+  "by_family": {
+    "converted_name": {
+      "objects": 2,
+      "predicted": 2,
+      "tp": 0,
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.6576
+      ],
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.6576
+      ],
+      "ap50": 0.0
+    },
+    "d_digits": {
+      "objects": 35,
+      "predicted": 46,
+      "tp": 34,
+      "recall": 0.9714,
+      "recall_ci": [
+        0.8547,
+        0.9949
+      ],
+      "precision": 0.7391,
+      "precision_ci": [
+        0.5974,
+        0.844
+      ],
+      "ap50": 0.9224
+    },
+    "datacluster": {
+      "objects": 1,
+      "predicted": 1,
+      "tp": 1,
+      "recall": 1.0,
+      "recall_ci": [
+        0.2065,
+        1.0
+      ],
+      "precision": 1.0,
+      "precision_ci": [
+        0.2065,
+        1.0
+      ],
+      "ap50": 1.0
+    },
+    "digits_only": {
+      "objects": 3,
+      "predicted": 4,
+      "tp": 0,
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.5615
+      ],
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.4899
+      ],
+      "ap50": 0.0
+    },
+    "dscf_camera": {
+      "objects": 1,
+      "predicted": 0,
+      "tp": 0,
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.7935
+      ],
+      "precision": null,
+      "precision_ci": [
+        null,
+        null
+      ],
+      "ap50": 0.0
+    },
+    "img_camera": {
+      "objects": 12,
+      "predicted": 12,
+      "tp": 8,
+      "recall": 0.6667,
+      "recall_ci": [
+        0.3906,
+        0.8619
+      ],
+      "precision": 0.6667,
+      "precision_ci": [
+        0.3906,
+        0.8619
+      ],
+      "ap50": 0.6093
+    },
+    "other": {
+      "objects": 3,
+      "predicted": 2,
+      "tp": 0,
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.5615
+      ],
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.6576
+      ],
+      "ap50": 0.0
+    },
+    "video_frame": {
+      "objects": 0,
+      "predicted": 0,
+      "tp": 0,
+      "recall": null,
+      "recall_ci": [
+        null,
+        null
+      ],
+      "precision": null,
+      "precision_ci": [
+        null,
+        null
+      ],
+      "ap50": null
+    },
+    "whatsapp": {
+      "objects": 1,
+      "predicted": 1,
+      "tp": 0,
+      "recall": 0.0,
+      "recall_ci": [
+        0.0,
+        0.7935
+      ],
+      "precision": 0.0,
+      "precision_ci": [
+        0.0,
+        0.7935
+      ],
+      "ap50": 0.0
+    }
+  }
+}

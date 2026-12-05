@@ -50,8 +50,15 @@ def upload_and_train(api, username: str, mcfg: dict, jobs: list[dict], work: Pat
     log(f"Kaggle datasets: code {code_result}, data {data_result}")
     git = {k: str(v) for k, v in git_info().items() if k in ("git_commit", "git_dirty")}
     folder = kr.write_kernel_folder(work, username, kcfg, jobs, git)
-    kr.push_kernel(api, folder, kcfg.get("accelerator", ""))
     ref = f"{username}/{kcfg['kernel']}"
+    try:
+        active, _ = kr.kernel_status(api, ref)
+    except Exception:                                          # the kernel does not exist yet on the first run
+        active = "unknown"
+    if active in ("queued", "running"):
+        raise kr.KaggleError(f"{ref} is still {active} on Kaggle from an earlier run. Wait for it, then run with --resume to "
+                             f"fetch its results, or stop it on Kaggle (notebook page, 'View Active Events') and run again.")
+    kr.push_kernel(api, folder, kcfg.get("accelerator", ""))
     log(f"Kernel {ref} started with {len(jobs)} jobs")
     kr.wait_for_kernel(api, ref, float(kcfg["timeout_hours"]), float(kcfg["poll_seconds"]), sleep=sleep, log=log)
     files = kr.download_outputs(api, ref, outputs, log=log)

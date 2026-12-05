@@ -210,7 +210,11 @@ def push_kernel(api, folder: Path, accelerator: str = "") -> None:
     response = api.kernels_push(str(folder), **kwargs)
     error = getattr(response, "error", None)
     if error:
-        raise KaggleError(f"Kaggle refused the kernel: {error}")
+        hint = ""
+        if "session count" in str(error).lower():
+            hint = (" Kaggle allows 2 GPU sessions at once and earlier ones are still queued or running. Open "
+                    "https://www.kaggle.com/code, your notebook, 'View Active Events', and stop them, then run again.")
+        raise KaggleError(f"Kaggle refused the kernel: {error}.{hint}")
 
 
 def kernel_status(api, ref: str) -> tuple[str, str]:

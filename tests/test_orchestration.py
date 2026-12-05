@@ -336,3 +336,27 @@ def test_outputs_are_found_whether_or_not_kaggle_nested_them(tmp_path):
     (nested / "outputs" / "jobs_status.json").write_text("{}", encoding="utf-8")
     assert pl.resolve_outputs(nested) == nested / "outputs"
     assert pl.resolve_outputs(tmp_path / "missing") == tmp_path / "missing"
+
+
+def test_a_kernel_still_active_on_kaggle_stops_the_run_before_anything_is_pushed(tmp_path):
+    make_tree(tmp_path)
+    api = FakeKernelApi(["RUNNING"])
+    api.dataset_status = lambda ref: "ready"
+    mcfg = {"orchestration": {"kaggle": {"code_dataset": "c", "data_dataset": "d", "kernel": "k", "upload_wait_minutes": 0,
+                                         "poll_seconds": 0, "timeout_hours": 1, "accelerator": ""}}}
+    import src.orchestration.pipeline as pipeline
+    original = (kr.package_code, kr.package_data, kr.ensure_dataset)
+    kr.package_code = kr.package_data = lambda work: {"folder": work, "sha256": "x", "bytes": 1}
+    kr.ensure_dataset = lambda *a, **k: "unchanged"
+    try:
+        with pytest.raises(kr.KaggleError, match="still running"):
+            pipeline.upload_and_train(api, "me", mcfg, [], tmp_path / "w", tmp_path / "o", log=lambda m: None)
+    finally:
+        kr.package_code, kr.package_data, kr.ensure_dataset = original
+    assert api.pushed is None
+
+
+def test_the_session_limit_error_tells_the_person_what_to_do(tmp_path):
+    refusing = SimpleNamespace(kernels_push=lambda folder, **kw: SimpleNamespace(error="Maximum batch GPU session count of 2 reached."))
+    with pytest.raises(kr.KaggleError, match="View Active Events"):
+        kr.push_kernel(refusing, tmp_path)

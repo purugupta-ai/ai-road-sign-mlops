@@ -1,0 +1,86 @@
+{
+  "tag": "full_20261205_125817",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "architectures": {
+    "1": {
+      "seeds_done": [
+        42,
+        43,
+        44
+      ],
+      "recall": {
+        "mean": 0.7356,
+        "std": 0.0554
+      },
+      "precision": {
+        "mean": 0.7188,
+        "std": 0.0163
+      },
+      "ap50": {
+        "mean": 0.7033,
+        "std": 0.0375
+      },
+      "found": {
+        "mean": 0.9037,
+        "std": 0.0092
+      },
+      "class_right_when_found": {
+        "mean": 0.8797,
+        "std": 0.0063
+      }
+    },
+    "2": {
+      "seeds_done": [
+        42,
+        43,
+        44
+      ],
+      "recall": {
+        "mean": 0.6954,
+        "std": 0.0398
+      },
+      "precision": {
+        "mean": 0.6811,
+        "std": 0.0613
+      },
+      "ap50": {
+        "mean": 0.6608,
+        "std": 0.023
+      },
+      "found": {
+        "mean": 0.8788,
+        "std": 0.0134
+      },
+      "class_right_when_found": {
+        "mean": 0.8621,
+        "std": 0.0051
+      }
+    }
+  },
+  "baselines_val": {
+    "majority class": {
+      "balanced_accuracy": 0.5,
+      "recall": 0.0,
+      "precision": null
+    },
+    "source family": {
+      "balanced_accuracy": 0.7552,
+      "recall": 0.6034,
+      "precision": 0.7447
+    },
+    "box area": {
+      "balanced_accuracy": 0.8268,
+      "recall": 0.7931,
+      "precision": 0.7188
+    },
+    "source family + box area": {
+      "balanced_accuracy": 0.8268,
+      "recall": 0.7931,
+      "precision": 0.7188
+    }
+  }
+}

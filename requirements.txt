@@ -1,6 +1,7 @@
-pillow==13.0.0
-pytest==9.2.0
-python-dotenv==1.2.4
-PyYAML==6.0.4
-requests==2.34.2
-tqdm==4.70.1
+# Everything needed to work on the whole project (laptop). One command rebuilds the environment:
+#   python -m pip install -r requirements.txt
+# The exact versions of every package (including indirect ones) are frozen in requirements-lock.txt:
+#   python -m pip freeze > requirements-lock.txt
+-r requirements-base.txt      # data, validation, splitting, DVC (Phases 1 to 5)
+-r requirements-model.txt     # torch, torchvision, ultralytics (Phase 6)
+-r requirements-mlops.txt     # MLflow, Prefect, Kaggle API (Phase 7)

@@ -53,3 +53,20 @@ mlflow:
     architecture_2_detector: "arch2_yolo26s_1class"
     architecture_2_classifier: "arch2_convnext_tiny"
     evaluation: "evaluation"
+
+orchestration:
+  work_dir: "runs/kaggle"           # packages, downloaded outputs and the upload state (ignored by Git)
+  kaggle:
+    code_dataset: "road-sign-code"  # private Kaggle datasets holding the code and the processed data
+    data_dataset: "road-sign-data"
+    kernel: "road-sign-training"    # private Kaggle script that trains on a GPU
+    accelerator: ""                 # empty = Kaggle's default GPU; e.g. NvidiaTeslaT4
+    poll_seconds: 60
+    timeout_hours: 11               # Kaggle stops a session after 12 hours
+    upload_wait_minutes: 30
+  profiles:
+    smoke: {seeds: [42], detector_epochs: 2, classifier_epochs: 2, fraction: 0.2}   # proves the whole chain in minutes
+    full:  {seeds: [42, 43, 44], detector_epochs: null, classifier_epochs: null, fraction: 1.0}   # null = value from detector.train / training.classifier
+  dashboards:
+    mlflow_port: 5000
+    prefect_port: 4200

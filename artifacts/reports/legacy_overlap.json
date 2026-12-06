@@ -1,0 +1,1866 @@
+{
+  "generated_utc": "2026-12-06T05:27:29+00:00",
+  "git_commit": "1cc41ecf7925080709414499ce32d37c003a3367",
+  "git_dirty": true,
+  "legacy_roots": [
+    "E:\\DataScience Course\\Project_338\\legacy_dataset"
+  ],
+  "legacy_images": 2260,
+  "max_bits": 32,
+  "summary": {
+    "test": {
+      "images": 153,
+      "seen": 133,
+      "exact": 0,
+      "name": 113,
+      "look": 133,
+      "clean": 20
+    },
+    "val": {
+      "images": 153,
+      "seen": 131,
+      "exact": 0,
+      "name": 104,
+      "look": 128,
+      "clean": 22
+    }
+  },
+  "per_image": {
+    "0APQrzyCRev4zWmHQ96P": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "0FDCZ0YIlDtVc9nZzO5V": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "0UiCjKiLV0YjEVUODLvi": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "0aJZPTsGXEf4t2mcPZ6d": {
+      "exact": false,
+      "name": true,
+      "look": 10,
+      "closest_bits": 10
+    },
+    "0erhgHdlRTHkaLoU0WbI": {
+      "exact": false,
+      "name": false,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "0yTOUINa8LFDZMMUiG0d": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "2WH24SQhv7rAuLTDFLYV": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "30Lfs65ph1R6ho9NoANq": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "31diIR0S4HYi4dkAIhFd": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "31nIZBdvcAS3GwSWdn5s": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "36ZOLY9aJRFBA5eFmeY2": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "3BYw8KvQxQoIjPXQTolB": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "3QTwPpQW0CfgtjWnx0gA": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "3pzCc0rqfruxJa6Mk4vE": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "3xMgiRcp7jXcqeWA70PS": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "49kkjW5UwMt6XIA5pQx6": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "4BukBawCkVRtqTCmzYlO": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "4DOK35H9JQqYhKVxIHgE": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "4Pa2GdE59h3e4iXuhsnG": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "4imLu5PmXyCXp1RUbSYe": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "4q8Ea3Xe8gMf6PFZQaRq": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "4xPEXXjitJwNYXOIxKRt": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "54h8lDXown0fIMJMyb4O": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "54pZ6EHfL55KEFdpLvS2": {
+      "exact": false,
+      "name": false,
+      "look": 5,
+      "closest_bits": 5
+    },
+    "55ZppMxo8v6sZaKoiuLi": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "5EtTD9kPi9Mv2uJVWb2s": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "5JjCbI5fQtr1KipckZhG": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "5L2MMPTFBSiHmz6l632b": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "5NEops9hXq3yRFipnXzR": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "5SpAWCKoOAJuPI7F83vB": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "5thmkYqRUz4vvNFihPok": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "6On1QxneXZZMPEgHvo7j": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "6QlfxEU8bIP8Mc1Zcsq1": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "75FBUO8DNkXtjZZWFWSO": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "7QAwH7Lr7FZMNK22t6gl": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "7hJQ5A6f8zRIuDXtzIop": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "7vOaal8K40R5V9ii2hBU": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "7zvjxXEvaiXCzX9Nm4Ss": {
+      "exact": false,
+      "name": false,
+      "look": 9,
+      "closest_bits": 9
+    },
+    "85pgQROJLSeWbuzUn8Qg": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "8LojqLHZAOScJHAENuBG": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "8eIwSC5zR2Ezll39SRZM": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "8ehoHcfbIuVhgH1NICbx": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "8nprpnFDd3jz3Z16GICy": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "8rjjtv7rhgwGZr0LARQw": {
+      "exact": false,
+      "name": true,
+      "look": null,
+      "closest_bits": 57
+    },
+    "91HOCQvW7OTqJrQbrR5e": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 90
+    },
+    "9GILESoidEs11LhZR4sj": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 97
+    },
+    "9GcQHugH0d0H2jK7xI6c": {
+      "exact": false,
+      "name": true,
+      "look": null,
+      "closest_bits": 58
+    },
+    "9JGKB8xClHTdwcGwkLTJ": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 92
+    },
+    "9MXLFAlPBWrIEmgwm2sR": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 96
+    },
+    "9uldBnOfuZtIcqUvfTPC": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 60
+    },
+    "9xa2ji1jSh1c0eiMi0nC": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 84
+    },
+    "9yyx8ohCp2xOidKAJdq3": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 92
+    },
+    "A3ggcdu7aVihPrlGKLbQ": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 89
+    },
+    "AFVr72wK92MMoDBxTCvD": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 85
+    },
+    "AYcab5GcQ9ISwqphTBzc": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 91
+    },
+    "AbOAydhmowYMF6ATItTB": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 92
+    },
+    "Ao33vrvol0ApnkV0m5o0": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 86
+    },
+    "B8PUs2q48EnSBuRcMwcD": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 86
+    },
+    "Bk0kl10hJsB1A10t8lqh": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 94
+    },
+    "C8YyVf5qfAdPtewV1ep4": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 93
+    },
+    "CEDeOCRU6Sxn9gyGZ1S6": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 85
+    },
+    "CkjouemxGTW2CgNqk1Y7": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 79
+    },
+    "Cn3PcspJDS9lZX9laNjK": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 89
+    },
+    "Cv0OLBtleZRkpkksyteQ": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 92
+    },
+    "CwiQv4GYQ7bSfFOUZU8M": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 72
+    },
+    "Cxt6mpswNm7eKs5vUYxs": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 85
+    },
+    "D0VfTdUTeAW1CQ5Ofhif": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 91
+    },
+    "D1ZqOtPOezaXAvZqCmNW": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 93
+    },
+    "DkchyZqlpk4JEfI5Y1Rp": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 75
+    },
+    "DklI1rqEUlm0MoUTbxxT": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 87
+    },
+    "Dq8umozjnnP15HY7du6D": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 93
+    },
+    "DxQIlS0jIzk2YTIyzvyi": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 88
+    },
+    "EWTeF35C5cGKBxQkW9GE": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 98
+    },
+    "EquSAyuq73VpdDCJdMTv": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 95
+    },
+    "F0LCCu9i3FIbIcDWob8j": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 91
+    },
+    "F4QWnlTR9FMp1ZVZeVnF": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 90
+    },
+    "F6dwHExKmviRGn82fFnn": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 93
+    },
+    "FEL48jcndJKaPe1CAPQT": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 63
+    },
+    "FKBzxfMzffG6eOTJVkTZ": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 86
+    },
+    "FwlAyynVH5vuimCRdIe1": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 69
+    },
+    "G06OH51Zcw8DCx7u2eoe": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 87
+    },
+    "GHbzRvxNXMRHv9uit6QI": {
+      "exact": false,
+      "name": true,
+      "look": null,
+      "closest_bits": 59
+    },
+    "GUa8eu4X5bkEUrYpNRwM": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 92
+    },
+    "Ge3IVaJwaKajiRqP5VEx": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 92
+    },
+    "GhAgBQO8ChvOMSi0MgrH": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 70
+    },
+    "Gkkl8ayQxteVXY1h9CHY": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 95
+    },
+    "GmUjRKsqQMTZ489gPNq3": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 93
+    },
+    "GycaTKvs4vsJh6zhRVTl": {
+      "exact": false,
+      "name": false,
+      "look": null,
+      "closest_bits": 94
+    },
+    "HQquTQZ4RfUrkLgvikL0": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "Hu5G7BEJQxk5xLlpgqrt": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "I9MVDJLfD29LREq8MM1w": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "IgIdE1SGwtxOgBrmzL4v": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "JCnMhDltsQNGCm05vF2H": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "JHYCZt6ynEPHXUhZBk8G": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "JIEGQ8JZHlb2tU7hAwwq": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "JMt5bwWNr3nHUg7dsQh5": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "JSGaEWU2Chf55JK0pOKR": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "JeD8WOoF3pmUDisLgU5N": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "Jof0y46vMGxrQgNHgNHA": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "JvUaehMc5ZAJfimtV1RQ": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "KF9nwSZ96uSEnGyj1clT": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "KGIXl7x92XGNxCTo97KI": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "KLiFsAxMRc3XQNPJrDl8": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "KV8HSEm35TCnKJ0qhvps": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "KVG6OWb0xgGfw5hnnn35": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "KZc6fitn0eMznJKbi5yZ": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "Kck2TbtqNpnofolqEavx": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "LMTKHPiC3wumsaXuh3A4": {
+      "exact": false,
+      "name": true,
+      "look": 5,
+      "closest_bits": 5
+    },
+    "LRK6uNpzGZPSTmTvPEnj": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "LelU2KNY9GXg8uo5gv6s": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "LmxhUdYXH8GUGa7dpmna": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "MH3N35nQZnonakLQcw24": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "MSxVTKcVSHRuIWa1wwOD": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "N5f5AZV8ye2rE2hLrwWc": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "NHc8UQ3XtUBPmaJh0eDf": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "O43W4kY1mz9HcAQLMalL": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "O5zu28mARRz9eS0wOzZl": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "O9d5hz0elwSKgJaJ3slf": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "O9kEYhPI5pcdRibVr9cE": {
+      "exact": false,
+      "name": false,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "OBMvv0PYVe6idouEmCnp": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "OO7S37pqn42pF8P0y9qA": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "OZjaMSmdQd9nHzG2xfq9": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "OooJHhyVw4p1LfpbW4Az": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "PDq3icGfoV9UHGq1L68k": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "PI2ui6kMP7T7zuvONZih": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "PZKwhK2yZIV8MYscPo2k": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "PerTSwdwNYNva1xwYiex": {
+      "exact": false,
+      "name": true,
+      "look": 5,
+      "closest_bits": 5
+    },
+    "Q4UAtEvFuYHxDRClsF2L": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "QHD7HO6bXWlllV9TrMfL": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "QXhKIYFKsuFYUQkKVabY": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "QZNDhEO1M928HaLNM8h6": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "QgIR0eVPap007D1uW5jX": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "QuDWt9TYcuQLHpE1WUFY": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "REDjDa0BVazw3MX8Igzh": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "RuE9kmVBEQcXmt0vcIYb": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "S2QXO9qeUJfDLbpoL5dZ": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "SCd5EfD0NEw2x7gd7s9l": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "SIVCXLKJaSRhq7AwFVZP": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "SIhuipcNck3m3mu5GsNc": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "SRB1mkU8WVx92XZX2ea2": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "T09stMFDtUt7z0oshur4": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "T3QO8JqWJV03SojozhXC": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "T5ept53ShTBixlStIrLO": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "TAbHbdyo7KRlBNFKsg7I": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "TAf59uHCZepwkRVPejhj": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "TUNrEeWK5ig3h0EN0PQl": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "TUtHetkA417CYUXBOMTy": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "ThgmhZTmjV3GkceWDP60": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "U6CgefPRA8DSh4zHualt": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "UC7dZtg40yzEzHUNImsd": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "UMmWYehlpbgmS0Hj6WYO": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "V0MLZfyO7mY74Cbo2oTV": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "VCbqmomiEIHEXeEvThXY": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "VShcWrPmMnqyM1lWt5K5": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "VUezJyvo0LsTxHiWBdq8": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "W9q8SSoN0PwYJdW5HH3q": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "WBqgli6O3hiYSw4sZ4XJ": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "Wc3GrbUGKb6HKF1IDJtj": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "WumbEhCsqxswL2tsqZxB": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "WxiNspzmC9JJeBbRsIpY": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "WzD8y3WSKOkkLlk9zj84": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "X64YLRTFDHUGrD8u6AnH": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "XjmAX6Rm46sFovepuIPA": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "Y2cVj1wzj5QJa9mpXHJz": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "Y6SOBtvNvBR3iY0haqQ6": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "YNDQraDNCy58kmkKAlgT": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "YPVILOgMU4ge7nC2wHyf": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "YXrsQwvBr2jRCw5mAbsQ": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "YaIYmTcmHammyZOLPapI": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "ZAHcz1xYSNTQAOIrPH3y": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "ZBLfPxKMtBo3dREgsObW": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "ZOYlO6oNV4QDNZpXgU2T": {
+      "exact": false,
+      "name": false,
+      "look": 6,
+      "closest_bits": 6
+    },
+    "ZRNSlqVGTsiC8p9I3jVJ": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "ZXSXUHBYDW3VYq3lTd54": {
+      "exact": false,
+      "name": true,
+      "look": 5,
+      "closest_bits": 5
+    },
+    "ZYFd6uDyvIpAxjPopwJz": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "ZvOsN6SAhUs8nNXhaA1v": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "a61NwSqrDdwhgfzSZXRi": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "aHpEboTZL3ZMUsSLeHIb": {
+      "exact": false,
+      "name": false,
+      "look": 11,
+      "closest_bits": 11
+    },
+    "aLAPjL3tgIHmzH1a1ajF": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "aMg4jY5baknk19dJ53UI": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "aSZl5iTpj5R2ucnx493Q": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "akoR0j3x8sEE3US57H3E": {
+      "exact": false,
+      "name": false,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "auXhGsJOpaYIzfK2CVao": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "aw6qH5jKZsbMW1tu3IoL": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "b5nGx4M5NJS92AfSGw3O": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "b6s0eV9pErNCJysjq5gB": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "b7YBUOpINCqvZwkN88hw": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "bfX6JkAWMYcBPafbSDsD": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "box129UGz5TQuBpGHNLW": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "bqG5bynXKPmP4JZ7OhxW": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "bsHrTpWMk45UgIv3l8LU": {
+      "exact": false,
+      "name": false,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "btymB7aRLMh8Udfjne5E": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "c1GK9DZEtkQZp833DMr1": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "c2O3D1sh9Hp3b6epOv4v": {
+      "exact": false,
+      "name": false,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "c7lXvsK8VDkp5hIldAIF": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "cAe3MZ9deSBOB99hZcMU": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "cDSh2q9Rw3NGwg6fbxEq": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "cG15NntuARu84Clu5pUD": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "cpZxoTFJppvXpJEWwv0y": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "dR1NTN5Owjp2rLwJCNqX": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "dkYxEBuZoVh0GPn7kqNB": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "dqwN3TiH0GqSTKzWMPTD": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "dste0o8hVlDsE2pSrkhs": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "e1YWCcynZEOrzzG0QQ73": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "ekK2TH3jq1vW7UWWVA3I": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "enMb1hSbcZa6JAB1ggKX": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "fAo9bfUJOIBJbyi6pX7M": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "fcFMuhRLwFUvcBLTvo8T": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "gBOHYji3BkYFDkmk5F05": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "gIZaeQnWiLWV9N5jRBwA": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "gOhDgMVQRi5pKVu4OBJx": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "gPGbul3ruxG9xkrRjdE0": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "gZ5NpUdSJNwRCgxNYLRY": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "gZQGr1uNrFOpniH3Qn01": {
+      "exact": false,
+      "name": false,
+      "look": 10,
+      "closest_bits": 10
+    },
+    "gciLITpZmvp0ZsvNptdF": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "gf9fPkN2CGPPbnC1PwqH": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "gfAtIQmB5GKMBDylVIPV": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "go0gmQ5eUrXkzwr1wi6l": {
+      "exact": false,
+      "name": false,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "gteL8Uh5lDioft2Bj33k": {
+      "exact": false,
+      "name": false,
+      "look": 13,
+      "closest_bits": 13
+    },
+    "hIRzapt1OfuH7SWDYjkE": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "hdFw35tn6YUTycMqE22P": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "hgpIQ1ElfRT5PSrSs8X2": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "hno3AnlMrVBj2GTlC5RV": {
+      "exact": false,
+      "name": true,
+      "look": 5,
+      "closest_bits": 5
+    },
+    "hoTitWZFgxbm8YLegAqb": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "i5KNtljK4GHpr4Iju5h8": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "iGBO2Hlca3jGLzJISnpe": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "ip2ogtGqdSogj8QhxPtr": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "iuGIZLK2U31yGsOjY47m": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "j4mlmc6SxYXZNPM6Btng": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "j6jZGQ2gheQSVwPrAr5o": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "jCHkUNkJG1pwX43Pz03b": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "jVNUOCs3fjLGuDPzgwjG": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "kxfawFS3IXYipGfZevzN": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "l1ccfXWR1A4nCcZymCHg": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "l5NoK4p29tKgXJbMNIFe": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "lN5Me7zSiLPvwlBzwEXD": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "lPzldYanqlZiwgLMkzeB": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "lR62j3UKKE0MLPlVZAmK": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "lUDU1uR9IbsacbdOi64I": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "lfHnrCS6Zp98wLtUZym9": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "lmy1bmmj4NxD43v22uA4": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "lpKPsSJjvpdk466AMvF7": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "lxE5mQtPeTz1l9wZxUSE": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "mUa6sgZbvf9lDeucjrg8": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "mf1hAK2vqtoPMurBgt5b": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "mglfu2rXUBWNi4eQjTdb": {
+      "exact": false,
+      "name": true,
+      "look": 5,
+      "closest_bits": 5
+    },
+    "mrQcQ91PYXUBFdi0wY8w": {
+      "exact": false,
+      "name": false,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "nFBUsNapfQcmumRCbzoa": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "nHuYzR5pCjYK8KuGFqKX": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "nIJReWpqvJL40ojD2FAc": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "nYvNCAUEfNUBv68U3XzJ": {
+      "exact": false,
+      "name": true,
+      "look": 7,
+      "closest_bits": 7
+    },
+    "niqJWsqHxDlODUq67yVE": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "nkOhIhrwLHWpsYTAkkCO": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "oLRTi45lOl6EU55WRR8C": {
+      "exact": false,
+      "name": true,
+      "look": 7,
+      "closest_bits": 7
+    },
+    "oqig7hXa8ROHX5IP5crw": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "ozERw4G3wg2FwU4Ezz8P": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "p0MfSSLW4zrQ5tR5ghmV": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "pG7Vjot0Ra5s1ggxILvM": {
+      "exact": false,
+      "name": false,
+      "look": 6,
+      "closest_bits": 6
+    },
+    "pI6wm9mqZak8OMqC3YoX": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "pM7gm8fKDhF9gHkeso57": {
+      "exact": false,
+      "name": false,
+      "look": 6,
+      "closest_bits": 6
+    },
+    "pZd9kobHoRagjzLH56fp": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "ptvz1KATUBQ758LnkM1o": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "q0sLRYQqN24olk6NbGPX": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "q45QBN6HCR3T6E84EhZD": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "qUnNS39tUhfpJIAJWvyZ": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "qUvO5oG5GnMcFaaqSHd8": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "rR7goLekx1MwTa67Vsm4": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "rm12smFYhFE1mk2GFAZa": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "rqGc706nQ2nBq2YmDEfn": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "rsCDewmx1dCPeuieNEkQ": {
+      "exact": false,
+      "name": false,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "rxNpA0VL0Q8cunQIF6Lc": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "s0hRDJRzgBfCnYvHN9Lg": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "s8ZFhCSmmrvidfLyyvDP": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "sFlfHBlJimI781N6rhPA": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "sNgFIcIDUjD9Mc65HPcP": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "sSCPij6KQTSPyb26x3LF": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "tgRgk4nk2WcILtx4rjTg": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "uELz19vP1VuEfbuBPlYH": {
+      "exact": false,
+      "name": true,
+      "look": 6,
+      "closest_bits": 6
+    },
+    "uTmdDV7eqkIFWHrxRTHw": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "ujRhgsl0zHHojyUpz9gW": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "v1yHg5bOYqSCNSHwiANs": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "vO4A7WV94gCKNFXc2k2K": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "vaufJp3Ca9O2FEmxdP26": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "vlvrjJWzk9WS6P48dCM7": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "vpedU8iIAwSPXaIzno8v": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "w61CPzSfBfeTKsZDzpDA": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "w6CztG110hmmhSUxVGe4": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "w7Gj1LAwIkBxF7xrMDlo": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "whNGtou9LeKgiUTKRpej": {
+      "exact": false,
+      "name": false,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "x5c95nqT7tqoEhwshvyY": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "xYFpHHoRZDgezXBxKXU3": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "xj75XZlmHzayzZurvrdR": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "yBEEYiDIcUxsnWb6EGlO": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "yBRIQsD2WmqlvqzMIQ0O": {
+      "exact": false,
+      "name": true,
+      "look": 3,
+      "closest_bits": 3
+    },
+    "yN9F3xWNr41sRBlJwIHE": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    },
+    "yQ79xM6xBxviU3DDHwgd": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "yhSGZZLKpvXd3L9Fg0ko": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "z3YkUNsDJb68d8cETZTi": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "zEyA30ZjGst6qCP0fYSV": {
+      "exact": false,
+      "name": true,
+      "look": 7,
+      "closest_bits": 7
+    },
+    "zJn8QVRd2rVIhzcb8sAJ": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "zLUHUza3aBCoffJRY4Ac": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "zLn5rlXALtUckJ1JCu8h": {
+      "exact": false,
+      "name": false,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "zO6PPdDctLLeum2cZVUh": {
+      "exact": false,
+      "name": true,
+      "look": 0,
+      "closest_bits": 0
+    },
+    "zlh6VzO1Zwq0TFHwRjZ1": {
+      "exact": false,
+      "name": true,
+      "look": 1,
+      "closest_bits": 1
+    },
+    "zvDYc4YETKf19bxBjk7M": {
+      "exact": false,
+      "name": true,
+      "look": 4,
+      "closest_bits": 4
+    },
+    "zw5ZJTslzOpluxObmGlD": {
+      "exact": false,
+      "name": true,
+      "look": 2,
+      "closest_bits": 2
+    }
+  }
+}

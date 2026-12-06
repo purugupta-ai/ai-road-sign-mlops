@@ -20,7 +20,7 @@ ALL_STAGES = ("data", "train", "compare")
 @flow(name="road-sign-mlops-pipeline", log_prints=True)
 def pipeline_flow(stages: list[str] | None = None, profile: str = "full", skip_ingest: bool = False, force_data: bool = False,
                   only_if_data_changed: bool = False, outputs_dir: str = "", allow_test: bool = False,
-                  legacy_args: list[str] | None = None) -> dict:
+                  legacy_args: list[str] | None = None, only_ids: str = "") -> dict:
     stages = list(stages or ALL_STAGES)
     unknown = [s for s in stages if s not in ALL_STAGES]
     if unknown:
@@ -36,5 +36,5 @@ def pipeline_flow(stages: list[str] | None = None, profile: str = "full", skip_i
         result["training_report"] = training_flow(profile=profile, outputs_dir=outputs_dir, tag=tag)
         result["tag"] = tag
     if "compare" in stages:
-        result["comparison_report"] = comparison_flow(tag=result.get("tag", ""), allow_test=allow_test, legacy_args=legacy_args)
+        result["comparison_report"] = comparison_flow(tag=result.get("tag", ""), allow_test=allow_test, legacy_args=legacy_args, only_ids=only_ids)
     return result

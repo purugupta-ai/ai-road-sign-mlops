@@ -25,6 +25,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--only-if-data-changed", action="store_true", help="stop after the data stage when there is no new data")
     p.add_argument("--outputs-dir", default="", help="finished training outputs (Colab) instead of Kaggle")
     p.add_argument("--allow-test", action="store_true", help="also score the test split (once per set of weights)")
+    p.add_argument("--only-ids", default="", help="score only the images in this file (e.g. artifacts/reports/legacy_clean_ids.json)")
     legacy.add_arguments(p)
     return p.parse_args(argv)
 
@@ -40,7 +41,7 @@ def main(argv=None) -> int:
     from src.orchestration.pipeline_flow import pipeline_flow
     pipeline_flow(stages=[s.strip() for s in args.stages.split(",") if s.strip()], profile=args.profile,
                   skip_ingest=args.skip_ingest, force_data=args.force_data, only_if_data_changed=args.only_if_data_changed,
-                  outputs_dir=args.outputs_dir, allow_test=args.allow_test, legacy_args=legacy_argv(args))
+                  outputs_dir=args.outputs_dir, allow_test=args.allow_test, legacy_args=legacy_argv(args), only_ids=args.only_ids)
     return 0
 
 

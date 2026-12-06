@@ -69,7 +69,7 @@ def test_task(argv: list[str]) -> None:
 
 @flow(name="road-sign-comparison", log_prints=True)
 def comparison_flow(tag: str = "", allow_test: bool = False, force_rescore: bool = False, bootstrap: int = 2000,
-                    legacy_args: list[str] | None = None) -> str:
+                    legacy_args: list[str] | None = None, only_ids: str = "") -> str:
     mcfg = pl.load_model_config()
     work = resolve(mcfg["orchestration"]["work_dir"])
     tag = tag or newest_full_tag(work) or ""
@@ -80,11 +80,11 @@ def comparison_flow(tag: str = "", allow_test: bool = False, force_rescore: bool
     legacy_paths = [legacy_args[i + 1] for i, a in enumerate(legacy_args[:-1]) if a in ("--legacy-single", "--legacy-stage1", "--legacy-stage2")]
     get_run_logger().info(f"comparing run {tag}")
     check_task(tag, seeds, legacy_paths)
-    base = ["--tag", tag, "--bootstrap", str(bootstrap)] + legacy_args
+    base = ["--tag", tag, "--bootstrap", str(bootstrap)] + legacy_args + (["--only-ids", only_ids] if only_ids else [])
     validation_task(base)
     if allow_test:
         test_task(base + (["--force-rescore"] if force_rescore else []))
-    name = f"phase8_comparison_{tag}" + ("" if allow_test else "_val_only")
+    name = f"phase8_comparison_{tag}" + ("_clean" if only_ids else "") + ("" if allow_test else "_val_only")
     report = resolve("artifacts/reports/comparison") / f"{name}.md"
     print(f"Report: {report}")
     return str(report)

@@ -316,6 +316,13 @@ def strip_counts(scores: dict) -> dict:
     return {k: {kk: vv for kk, vv in v.items() if kk != "counts"} for k, v in scores.items()}
 
 
+def load_only_ids(path: str | None) -> dict[str, set] | None:
+    """{"val": [...], "test": [...]} written by src.evaluation.legacy_overlap, or None for every image."""
+    if not path:
+        return None
+    return {split: set(ids) for split, ids in json.loads(Path(path).read_text(encoding="utf-8")).items()}
+
+
 def run(args: argparse.Namespace) -> int:
     cfg = load_config(args.config)
     mcfg = yaml.safe_load(resolve(args.model_config).read_text(encoding="utf-8"))
@@ -337,13 +344,19 @@ def run(args: argparse.Namespace) -> int:
 
     val_items = load_ground_truth(yolo / "labels" / "val", yolo / "images" / "val", class_names)
     val_scores = score_split(groups, "val", val_items, ctx, None, False, False, print)
-    thresholds = {m: s["threshold"] for m, s in val_scores.items()}
+    thresholds = {m: s["threshold"] for m, s in val_scores.items()}          # always chosen on the whole validation split
+    only = load_only_ids(args.only_ids)
+    if only is not None:                                                     # report on the clean images only, same thresholds
+        val_items = {i: v for i, v in val_items.items() if i in only.get("val", set())}
+        val_scores = score_split(groups, "val", val_items, ctx, thresholds, False, False, print)
     report = {"generated_utc": utc_now(), **git_info(), "tag": args.tag, "seeds": seeds, "positive_class": positive,
               "size_edges": ctx["edges"], "thresholds": thresholds,
               "val": {"summary": summarise_groups(val_scores), "scores": strip_counts(val_scores),
                       "bootstrap": pairwise(val_scores, "1", "2", args.bootstrap)}}
     if args.allow_test:
         test_items = load_ground_truth(yolo / "labels" / "test", yolo / "images" / "test", class_names)
+        if only is not None:
+            test_items = {i: v for i, v in test_items.items() if i in only.get("test", set())}
         test_scores = score_split(groups, "test", test_items, ctx, thresholds, True, args.force_rescore, print)
         report["test"] = {"summary": summarise_groups(test_scores), "scores": strip_counts(test_scores),
                           "bootstrap": pairwise(test_scores, "1", "2", args.bootstrap)}
@@ -354,7 +367,7 @@ def run(args: argparse.Namespace) -> int:
         report["baselines"] = {n: {"balanced_accuracy": s[split_key]["balanced_accuracy"], "recall": s[split_key]["positive"]["recall"],
                                    "precision": s[split_key]["positive"]["precision"]} for n, s in data.items()}
     out_dir = resolve("artifacts/reports/comparison")
-    name = f"phase8_comparison_{args.tag}" + ("" if args.allow_test else "_val_only")
+    name = f"phase8_comparison_{args.tag}" + ("_clean" if only is not None else "") + ("" if args.allow_test else "_val_only")
     write_text_atomic(out_dir / f"{name}.json", json.dumps(report, indent=2))
     write_text_atomic(out_dir / f"{name}.md", report_markdown(report))
     log_to_mlflow(report, mcfg, out_dir / f"{name}.md", out_dir / f"{name}.json", args)
@@ -391,6 +404,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--allow-test", action="store_true", help="also score the test split (once per set of weights)")
     p.add_argument("--force-rescore", action="store_true", help="re-score the test split for weights that already saw it")
     p.add_argument("--bootstrap", type=int, default=2000)
+    p.add_argument("--only-ids", help="score only the images listed in this file (from src.evaluation.legacy_overlap); thresholds stay as chosen on all validation images")
     p.add_argument("--device", default="auto")
     p.add_argument("--tracking-uri")
     p.add_argument("--config", default="configs/data_config.yaml")

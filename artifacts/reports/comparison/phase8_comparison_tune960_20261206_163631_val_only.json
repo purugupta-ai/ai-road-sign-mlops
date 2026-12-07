@@ -1,0 +1,1990 @@
+{
+  "generated_utc": "2026-12-06T18:25:26+00:00",
+  "git_commit": "22e32a005c88cb562567c6fcda594aa29df1db28",
+  "git_dirty": true,
+  "tag": "tune960_20261206_163631",
+  "seeds": [
+    42
+  ],
+  "positive_class": "Non-Reflective",
+  "detector_imgsz": 960,
+  "baseline_tag": "full_20261205_125817",
+  "size_edges": [
+    0.00674489343,
+    0.057592605324
+  ],
+  "thresholds": {
+    "arch1_imgsz960_seed42": {
+      "conf": 0.73,
+      "f1": 0.7961
+    },
+    "arch2_imgsz960_seed42": {
+      "conf": 0.83,
+      "f1": 0.7475
+    },
+    "arch1_seed42": {
+      "conf": 0.68,
+      "f1": 0.7647
+    },
+    "arch2_seed42": {
+      "conf": 0.76,
+      "f1": 0.75
+    }
+  },
+  "val": {
+    "summary": {
+      "1": {
+        "models": 1,
+        "recall": {
+          "mean": 0.7069,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.9111,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.7961,
+          "std": 0.0
+        },
+        "ap50": {
+          "mean": 0.7328,
+          "std": 0.0
+        },
+        "signs_found": {
+          "mean": 0.7166,
+          "std": 0.0
+        },
+        "class_right_when_found": {
+          "mean": 0.9254,
+          "std": 0.0
+        },
+        "threshold": {
+          "mean": 0.73,
+          "std": 0.0
+        },
+        "unclassified": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_default": {
+          "mean": 0.7586,
+          "std": 0.0
+        },
+        "precision_at_default": {
+          "mean": 0.7097,
+          "std": 0.0
+        },
+        "by_size": {
+          "small": {
+            "found_rate": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.9697,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.5714,
+              "std": 0.0
+            },
+            "objects": 66,
+            "positive_objects": 7
+          },
+          "medium": {
+            "found_rate": {
+              "mean": 0.8269,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.9302,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "objects": 52,
+            "positive_objects": 4
+          },
+          "large": {
+            "found_rate": {
+              "mean": 0.8406,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.8966,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.7872,
+              "std": 0.0
+            },
+            "objects": 69,
+            "positive_objects": 47
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "recall": {
+              "mean": 0.5,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "d_digits": {
+            "objects": 35,
+            "recall": {
+              "mean": 0.8857,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.9688,
+              "std": 0.0
+            }
+          },
+          "datacluster": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "digits_only": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "img_camera": {
+            "objects": 12,
+            "recall": {
+              "mean": 0.75,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.9,
+              "std": 0.0
+            }
+          },
+          "other": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "video_frame": {
+            "objects": 0,
+            "recall": {
+              "mean": null,
+              "std": null
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "whatsapp": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "2": {
+        "models": 1,
+        "recall": {
+          "mean": 0.6379,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.9024,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.7475,
+          "std": 0.0
+        },
+        "ap50": {
+          "mean": 0.6611,
+          "std": 0.0
+        },
+        "signs_found": {
+          "mean": 0.6898,
+          "std": 0.0
+        },
+        "class_right_when_found": {
+          "mean": 0.8682,
+          "std": 0.0
+        },
+        "threshold": {
+          "mean": 0.83,
+          "std": 0.0
+        },
+        "unclassified": {
+          "mean": 25.0,
+          "std": 0.0
+        },
+        "recall_at_default": {
+          "mean": 0.6897,
+          "std": 0.0
+        },
+        "precision_at_default": {
+          "mean": 0.7018,
+          "std": 0.0
+        },
+        "by_size": {
+          "small": {
+            "found_rate": {
+              "mean": 0.4394,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.8966,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.2857,
+              "std": 0.0
+            },
+            "objects": 66,
+            "positive_objects": 7
+          },
+          "medium": {
+            "found_rate": {
+              "mean": 0.7885,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.9024,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "objects": 52,
+            "positive_objects": 4
+          },
+          "large": {
+            "found_rate": {
+              "mean": 0.8551,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.8305,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.7447,
+              "std": 0.0
+            },
+            "objects": 69,
+            "positive_objects": 47
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "d_digits": {
+            "objects": 35,
+            "recall": {
+              "mean": 0.8286,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "datacluster": {
+            "objects": 1,
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "digits_only": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "img_camera": {
+            "objects": 12,
+            "recall": {
+              "mean": 0.5833,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.875,
+              "std": 0.0
+            }
+          },
+          "other": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "video_frame": {
+            "objects": 0,
+            "recall": {
+              "mean": null,
+              "std": null
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "whatsapp": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      },
+      "arch1_seed42": {
+        "models": 1,
+        "recall": {
+          "mean": 0.6724,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.8864,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.7647,
+          "std": 0.0
+        },
+        "ap50": {
+          "mean": 0.66,
+          "std": 0.0
+        },
+        "signs_found": {
+          "mean": 0.8235,
+          "std": 0.0
+        },
+        "class_right_when_found": {
+          "mean": 0.8701,
+          "std": 0.0
+        },
+        "threshold": {
+          "mean": 0.68,
+          "std": 0.0
+        },
+        "unclassified": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "recall_at_default": {
+          "mean": 0.6724,
+          "std": 0.0
+        },
+        "precision_at_default": {
+          "mean": 0.7091,
+          "std": 0.0
+        },
+        "by_size": {
+          "small": {
+            "found_rate": {
+              "mean": 0.6212,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.9268,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.4286,
+              "std": 0.0
+            },
+            "objects": 66,
+            "positive_objects": 7
+          },
+          "medium": {
+            "found_rate": {
+              "mean": 0.9038,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.9149,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "objects": 52,
+            "positive_objects": 4
+          },
+          "large": {
+            "found_rate": {
+              "mean": 0.9565,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.803,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.766,
+              "std": 0.0
+            },
+            "objects": 69,
+            "positive_objects": 47
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "d_digits": {
+            "objects": 35,
+            "recall": {
+              "mean": 0.8571,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.9091,
+              "std": 0.0
+            }
+          },
+          "datacluster": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "digits_only": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "img_camera": {
+            "objects": 12,
+            "recall": {
+              "mean": 0.75,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.9,
+              "std": 0.0
+            }
+          },
+          "other": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "video_frame": {
+            "objects": 0,
+            "recall": {
+              "mean": null,
+              "std": null
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "whatsapp": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          }
+        }
+      },
+      "arch2_seed42": {
+        "models": 1,
+        "recall": {
+          "mean": 0.6724,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.8478,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.75,
+          "std": 0.0
+        },
+        "ap50": {
+          "mean": 0.6412,
+          "std": 0.0
+        },
+        "signs_found": {
+          "mean": 0.7754,
+          "std": 0.0
+        },
+        "class_right_when_found": {
+          "mean": 0.8759,
+          "std": 0.0
+        },
+        "threshold": {
+          "mean": 0.76,
+          "std": 0.0
+        },
+        "unclassified": {
+          "mean": 33.0,
+          "std": 0.0
+        },
+        "recall_at_default": {
+          "mean": 0.6724,
+          "std": 0.0
+        },
+        "precision_at_default": {
+          "mean": 0.661,
+          "std": 0.0
+        },
+        "by_size": {
+          "small": {
+            "found_rate": {
+              "mean": 0.5303,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.9143,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.2857,
+              "std": 0.0
+            },
+            "objects": 66,
+            "positive_objects": 7
+          },
+          "medium": {
+            "found_rate": {
+              "mean": 0.8846,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.913,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "objects": 52,
+            "positive_objects": 4
+          },
+          "large": {
+            "found_rate": {
+              "mean": 0.9275,
+              "std": 0.0
+            },
+            "class_right_when_found": {
+              "mean": 0.8281,
+              "std": 0.0
+            },
+            "positive_recall": {
+              "mean": 0.7872,
+              "std": 0.0
+            },
+            "objects": 69,
+            "positive_objects": 47
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "d_digits": {
+            "objects": 35,
+            "recall": {
+              "mean": 0.8571,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.9091,
+              "std": 0.0
+            }
+          },
+          "datacluster": {
+            "objects": 1,
+            "recall": {
+              "mean": 1.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 1.0,
+              "std": 0.0
+            }
+          },
+          "digits_only": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "img_camera": {
+            "objects": 12,
+            "recall": {
+              "mean": 0.6667,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.8889,
+              "std": 0.0
+            }
+          },
+          "other": {
+            "objects": 3,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "video_frame": {
+            "objects": 0,
+            "recall": {
+              "mean": null,
+              "std": null
+            },
+            "precision": {
+              "mean": null,
+              "std": null
+            }
+          },
+          "whatsapp": {
+            "objects": 1,
+            "recall": {
+              "mean": 0.0,
+              "std": 0.0
+            },
+            "precision": {
+              "mean": 0.0,
+              "std": 0.0
+            }
+          }
+        }
+      }
+    },
+    "scores": {
+      "arch1_imgsz960_seed42": {
+        "group": "1",
+        "threshold": {
+          "conf": 0.73,
+          "f1": 0.7961
+        },
+        "metrics": {
+          "iou_threshold": 0.5,
+          "conf_threshold": 0.73,
+          "per_class": {
+            "Reflective": {
+              "objects": 129,
+              "predicted": 103,
+              "tp": 83,
+              "recall": 0.6434,
+              "recall_ci": [
+                0.5577,
+                0.7208
+              ],
+              "precision": 0.8058,
+              "precision_ci": [
+                0.719,
+                0.8706
+              ],
+              "ap50": 0.7449
+            },
+            "Non-Reflective": {
+              "objects": 58,
+              "predicted": 45,
+              "tp": 41,
+              "recall": 0.7069,
+              "recall_ci": [
+                0.5799,
+                0.8082
+              ],
+              "precision": 0.9111,
+              "precision_ci": [
+                0.7927,
+                0.9649
+              ],
+              "ap50": 0.7328
+            }
+          },
+          "class_agnostic": {
+            "objects": 187,
+            "predicted": 148,
+            "tp": 134,
+            "recall": 0.7166,
+            "recall_ci": [
+              0.6481,
+              0.7763
+            ],
+            "precision": 0.9054,
+            "precision_ci": [
+              0.8475,
+              0.9428
+            ],
+            "ap50": 0.8619
+          },
+          "classification_of_found": {
+            "found": 134,
+            "correct": 124,
+            "accuracy": 0.9254,
+            "accuracy_ci": [
+              0.8681,
+              0.959
+            ]
+          },
+          "map50": 0.7389,
+          "positive": {
+            "objects": 58,
+            "predicted": 45,
+            "tp": 41,
+            "recall": 0.7069,
+            "recall_ci": [
+              0.5799,
+              0.8082
+            ],
+            "precision": 0.9111,
+            "precision_ci": [
+              0.7927,
+              0.9649
+            ],
+            "ap50": 0.7328
+          }
+        },
+        "at_default": {
+          "objects": 58,
+          "predicted": 62,
+          "tp": 44,
+          "recall": 0.7586,
+          "recall_ci": [
+            0.6347,
+            0.8504
+          ],
+          "precision": 0.7097,
+          "precision_ci": [
+            0.5871,
+            0.8078
+          ],
+          "ap50": 0.7328
+        },
+        "by_size": {
+          "large": {
+            "objects": 69,
+            "found": 58,
+            "right": 52,
+            "positive_objects": 47,
+            "positive_tp": 37,
+            "found_rate": 0.8406,
+            "class_right_when_found": 0.8966,
+            "positive_recall": 0.7872
+          },
+          "medium": {
+            "objects": 52,
+            "found": 43,
+            "right": 40,
+            "positive_objects": 4,
+            "positive_tp": 0,
+            "found_rate": 0.8269,
+            "class_right_when_found": 0.9302,
+            "positive_recall": 0.0
+          },
+          "small": {
+            "objects": 66,
+            "found": 33,
+            "right": 32,
+            "positive_objects": 7,
+            "positive_tp": 4,
+            "found_rate": 0.5,
+            "class_right_when_found": 0.9697,
+            "positive_recall": 0.5714
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "predicted": 1,
+            "tp": 1,
+            "recall": 0.5,
+            "recall_ci": [
+              0.0945,
+              0.9055
+            ],
+            "precision": 1.0,
+            "precision_ci": [
+              0.2065,
+              1.0
+            ],
+            "ap50": 0.5
+          },
+          "d_digits": {
+            "objects": 35,
+            "predicted": 32,
+            "tp": 31,
+            "recall": 0.8857,
+            "recall_ci": [
+              0.7405,
+              0.9546
+            ],
+            "precision": 0.9688,
+            "precision_ci": [
+              0.8426,
+              0.9945
+            ],
+            "ap50": 0.8768
+          },
+          "datacluster": {
+            "objects": 1,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "digits_only": {
+            "objects": 3,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "predicted": 1,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": 0.0,
+            "precision_ci": [
+              0.0,
+              0.7935
+            ],
+            "ap50": 0.0
+          },
+          "img_camera": {
+            "objects": 12,
+            "predicted": 10,
+            "tp": 9,
+            "recall": 0.75,
+            "recall_ci": [
+              0.4677,
+              0.9111
+            ],
+            "precision": 0.9,
+            "precision_ci": [
+              0.5958,
+              0.9821
+            ],
+            "ap50": 0.866
+          },
+          "other": {
+            "objects": 3,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.3333
+          },
+          "video_frame": {
+            "objects": 0,
+            "predicted": 0,
+            "tp": 0,
+            "recall": null,
+            "recall_ci": [
+              null,
+              null
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": null
+          },
+          "whatsapp": {
+            "objects": 1,
+            "predicted": 1,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": 0.0,
+            "precision_ci": [
+              0.0,
+              0.7935
+            ],
+            "ap50": 0.0
+          }
+        },
+        "unclassified": 0,
+        "seconds_per_image": 0.9083
+      },
+      "arch2_imgsz960_seed42": {
+        "group": "2",
+        "threshold": {
+          "conf": 0.83,
+          "f1": 0.7475
+        },
+        "metrics": {
+          "iou_threshold": 0.5,
+          "conf_threshold": 0.83,
+          "per_class": {
+            "Reflective": {
+              "objects": 129,
+              "predicted": 95,
+              "tp": 75,
+              "recall": 0.5814,
+              "recall_ci": [
+                0.4951,
+                0.663
+              ],
+              "precision": 0.7895,
+              "precision_ci": [
+                0.6971,
+                0.8594
+              ],
+              "ap50": 0.7017
+            },
+            "Non-Reflective": {
+              "objects": 58,
+              "predicted": 41,
+              "tp": 37,
+              "recall": 0.6379,
+              "recall_ci": [
+                0.5093,
+                0.7495
+              ],
+              "precision": 0.9024,
+              "precision_ci": [
+                0.7745,
+                0.9614
+              ],
+              "ap50": 0.6611
+            }
+          },
+          "class_agnostic": {
+            "objects": 187,
+            "predicted": 136,
+            "tp": 129,
+            "recall": 0.6898,
+            "recall_ci": [
+              0.6203,
+              0.7518
+            ],
+            "precision": 0.9485,
+            "precision_ci": [
+              0.8976,
+              0.9748
+            ],
+            "ap50": 0.8711
+          },
+          "classification_of_found": {
+            "found": 129,
+            "correct": 112,
+            "accuracy": 0.8682,
+            "accuracy_ci": [
+              0.7991,
+              0.9161
+            ]
+          },
+          "map50": 0.6814,
+          "positive": {
+            "objects": 58,
+            "predicted": 41,
+            "tp": 37,
+            "recall": 0.6379,
+            "recall_ci": [
+              0.5093,
+              0.7495
+            ],
+            "precision": 0.9024,
+            "precision_ci": [
+              0.7745,
+              0.9614
+            ],
+            "ap50": 0.6611
+          }
+        },
+        "at_default": {
+          "objects": 58,
+          "predicted": 57,
+          "tp": 40,
+          "recall": 0.6897,
+          "recall_ci": [
+            0.562,
+            0.7938
+          ],
+          "precision": 0.7018,
+          "precision_ci": [
+            0.5734,
+            0.8047
+          ],
+          "ap50": 0.6611
+        },
+        "by_size": {
+          "large": {
+            "objects": 69,
+            "found": 59,
+            "right": 49,
+            "positive_objects": 47,
+            "positive_tp": 35,
+            "found_rate": 0.8551,
+            "class_right_when_found": 0.8305,
+            "positive_recall": 0.7447
+          },
+          "medium": {
+            "objects": 52,
+            "found": 41,
+            "right": 37,
+            "positive_objects": 4,
+            "positive_tp": 0,
+            "found_rate": 0.7885,
+            "class_right_when_found": 0.9024,
+            "positive_recall": 0.0
+          },
+          "small": {
+            "objects": 66,
+            "found": 29,
+            "right": 26,
+            "positive_objects": 7,
+            "positive_tp": 2,
+            "found_rate": 0.4394,
+            "class_right_when_found": 0.8966,
+            "positive_recall": 0.2857
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.6576
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "d_digits": {
+            "objects": 35,
+            "predicted": 29,
+            "tp": 29,
+            "recall": 0.8286,
+            "recall_ci": [
+              0.6732,
+              0.919
+            ],
+            "precision": 1.0,
+            "precision_ci": [
+              0.883,
+              1.0
+            ],
+            "ap50": 0.8791
+          },
+          "datacluster": {
+            "objects": 1,
+            "predicted": 1,
+            "tp": 1,
+            "recall": 1.0,
+            "recall_ci": [
+              0.2065,
+              1.0
+            ],
+            "precision": 1.0,
+            "precision_ci": [
+              0.2065,
+              1.0
+            ],
+            "ap50": 1.0
+          },
+          "digits_only": {
+            "objects": 3,
+            "predicted": 1,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": 0.0,
+            "precision_ci": [
+              0.0,
+              0.7935
+            ],
+            "ap50": 0.0
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "img_camera": {
+            "objects": 12,
+            "predicted": 8,
+            "tp": 7,
+            "recall": 0.5833,
+            "recall_ci": [
+              0.3195,
+              0.8067
+            ],
+            "precision": 0.875,
+            "precision_ci": [
+              0.5291,
+              0.9776
+            ],
+            "ap50": 0.6188
+          },
+          "other": {
+            "objects": 3,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "video_frame": {
+            "objects": 0,
+            "predicted": 0,
+            "tp": 0,
+            "recall": null,
+            "recall_ci": [
+              null,
+              null
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": null
+          },
+          "whatsapp": {
+            "objects": 1,
+            "predicted": 2,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": 0.0,
+            "precision_ci": [
+              0.0,
+              0.6576
+            ],
+            "ap50": 0.0
+          }
+        },
+        "unclassified": 25,
+        "seconds_per_image": 1.1582
+      },
+      "arch1_seed42": {
+        "group": "arch1_seed42",
+        "threshold": {
+          "conf": 0.68,
+          "f1": 0.7647
+        },
+        "metrics": {
+          "iou_threshold": 0.5,
+          "conf_threshold": 0.68,
+          "per_class": {
+            "Reflective": {
+              "objects": 129,
+              "predicted": 122,
+              "tp": 95,
+              "recall": 0.7364,
+              "recall_ci": [
+                0.6544,
+                0.8048
+              ],
+              "precision": 0.7787,
+              "precision_ci": [
+                0.6972,
+                0.8432
+              ],
+              "ap50": 0.7593
+            },
+            "Non-Reflective": {
+              "objects": 58,
+              "predicted": 44,
+              "tp": 39,
+              "recall": 0.6724,
+              "recall_ci": [
+                0.5442,
+                0.7792
+              ],
+              "precision": 0.8864,
+              "precision_ci": [
+                0.7602,
+                0.9505
+              ],
+              "ap50": 0.66
+            }
+          },
+          "class_agnostic": {
+            "objects": 187,
+            "predicted": 166,
+            "tp": 154,
+            "recall": 0.8235,
+            "recall_ci": [
+              0.7625,
+              0.8715
+            ],
+            "precision": 0.9277,
+            "precision_ci": [
+              0.8779,
+              0.9582
+            ],
+            "ap50": 0.8988
+          },
+          "classification_of_found": {
+            "found": 154,
+            "correct": 134,
+            "accuracy": 0.8701,
+            "accuracy_ci": [
+              0.8079,
+              0.9143
+            ]
+          },
+          "map50": 0.7097,
+          "positive": {
+            "objects": 58,
+            "predicted": 44,
+            "tp": 39,
+            "recall": 0.6724,
+            "recall_ci": [
+              0.5442,
+              0.7792
+            ],
+            "precision": 0.8864,
+            "precision_ci": [
+              0.7602,
+              0.9505
+            ],
+            "ap50": 0.66
+          }
+        },
+        "at_default": {
+          "objects": 58,
+          "predicted": 55,
+          "tp": 39,
+          "recall": 0.6724,
+          "recall_ci": [
+            0.5442,
+            0.7792
+          ],
+          "precision": 0.7091,
+          "precision_ci": [
+            0.5786,
+            0.8123
+          ],
+          "ap50": 0.66
+        },
+        "by_size": {
+          "large": {
+            "objects": 69,
+            "found": 66,
+            "right": 53,
+            "positive_objects": 47,
+            "positive_tp": 36,
+            "found_rate": 0.9565,
+            "class_right_when_found": 0.803,
+            "positive_recall": 0.766
+          },
+          "medium": {
+            "objects": 52,
+            "found": 47,
+            "right": 43,
+            "positive_objects": 4,
+            "positive_tp": 0,
+            "found_rate": 0.9038,
+            "class_right_when_found": 0.9149,
+            "positive_recall": 0.0
+          },
+          "small": {
+            "objects": 66,
+            "found": 41,
+            "right": 38,
+            "positive_objects": 7,
+            "positive_tp": 3,
+            "found_rate": 0.6212,
+            "class_right_when_found": 0.9268,
+            "positive_recall": 0.4286
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.6576
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "d_digits": {
+            "objects": 35,
+            "predicted": 33,
+            "tp": 30,
+            "recall": 0.8571,
+            "recall_ci": [
+              0.7062,
+              0.9374
+            ],
+            "precision": 0.9091,
+            "precision_ci": [
+              0.7643,
+              0.9686
+            ],
+            "ap50": 0.8579
+          },
+          "datacluster": {
+            "objects": 1,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "digits_only": {
+            "objects": 3,
+            "predicted": 1,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": 0.0,
+            "precision_ci": [
+              0.0,
+              0.7935
+            ],
+            "ap50": 0.0
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "img_camera": {
+            "objects": 12,
+            "predicted": 10,
+            "tp": 9,
+            "recall": 0.75,
+            "recall_ci": [
+              0.4677,
+              0.9111
+            ],
+            "precision": 0.9,
+            "precision_ci": [
+              0.5958,
+              0.9821
+            ],
+            "ap50": 0.725
+          },
+          "other": {
+            "objects": 3,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "video_frame": {
+            "objects": 0,
+            "predicted": 0,
+            "tp": 0,
+            "recall": null,
+            "recall_ci": [
+              null,
+              null
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": null
+          },
+          "whatsapp": {
+            "objects": 1,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          }
+        },
+        "unclassified": 0,
+        "seconds_per_image": 0.4872
+      },
+      "arch2_seed42": {
+        "group": "arch2_seed42",
+        "threshold": {
+          "conf": 0.76,
+          "f1": 0.75
+        },
+        "metrics": {
+          "iou_threshold": 0.5,
+          "conf_threshold": 0.76,
+          "per_class": {
+            "Reflective": {
+              "objects": 129,
+              "predicted": 109,
+              "tp": 88,
+              "recall": 0.6822,
+              "recall_ci": [
+                0.5975,
+                0.7563
+              ],
+              "precision": 0.8073,
+              "precision_ci": [
+                0.7234,
+                0.8704
+              ],
+              "ap50": 0.7044
+            },
+            "Non-Reflective": {
+              "objects": 58,
+              "predicted": 46,
+              "tp": 39,
+              "recall": 0.6724,
+              "recall_ci": [
+                0.5442,
+                0.7792
+              ],
+              "precision": 0.8478,
+              "precision_ci": [
+                0.7178,
+                0.9243
+              ],
+              "ap50": 0.6412
+            }
+          },
+          "class_agnostic": {
+            "objects": 187,
+            "predicted": 155,
+            "tp": 145,
+            "recall": 0.7754,
+            "recall_ci": [
+              0.7104,
+              0.8293
+            ],
+            "precision": 0.9355,
+            "precision_ci": [
+              0.8853,
+              0.9646
+            ],
+            "ap50": 0.8621
+          },
+          "classification_of_found": {
+            "found": 145,
+            "correct": 127,
+            "accuracy": 0.8759,
+            "accuracy_ci": [
+              0.8123,
+              0.92
+            ]
+          },
+          "map50": 0.6728,
+          "positive": {
+            "objects": 58,
+            "predicted": 46,
+            "tp": 39,
+            "recall": 0.6724,
+            "recall_ci": [
+              0.5442,
+              0.7792
+            ],
+            "precision": 0.8478,
+            "precision_ci": [
+              0.7178,
+              0.9243
+            ],
+            "ap50": 0.6412
+          }
+        },
+        "at_default": {
+          "objects": 58,
+          "predicted": 59,
+          "tp": 39,
+          "recall": 0.6724,
+          "recall_ci": [
+            0.5442,
+            0.7792
+          ],
+          "precision": 0.661,
+          "precision_ci": [
+            0.5337,
+            0.7686
+          ],
+          "ap50": 0.6412
+        },
+        "by_size": {
+          "large": {
+            "objects": 69,
+            "found": 64,
+            "right": 53,
+            "positive_objects": 47,
+            "positive_tp": 37,
+            "found_rate": 0.9275,
+            "class_right_when_found": 0.8281,
+            "positive_recall": 0.7872
+          },
+          "medium": {
+            "objects": 52,
+            "found": 46,
+            "right": 42,
+            "positive_objects": 4,
+            "positive_tp": 0,
+            "found_rate": 0.8846,
+            "class_right_when_found": 0.913,
+            "positive_recall": 0.0
+          },
+          "small": {
+            "objects": 66,
+            "found": 35,
+            "right": 32,
+            "positive_objects": 7,
+            "positive_tp": 2,
+            "found_rate": 0.5303,
+            "class_right_when_found": 0.9143,
+            "positive_recall": 0.2857
+          }
+        },
+        "by_family": {
+          "converted_name": {
+            "objects": 2,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.6576
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "d_digits": {
+            "objects": 35,
+            "predicted": 33,
+            "tp": 30,
+            "recall": 0.8571,
+            "recall_ci": [
+              0.7062,
+              0.9374
+            ],
+            "precision": 0.9091,
+            "precision_ci": [
+              0.7643,
+              0.9686
+            ],
+            "ap50": 0.8545
+          },
+          "datacluster": {
+            "objects": 1,
+            "predicted": 1,
+            "tp": 1,
+            "recall": 1.0,
+            "recall_ci": [
+              0.2065,
+              1.0
+            ],
+            "precision": 1.0,
+            "precision_ci": [
+              0.2065,
+              1.0
+            ],
+            "ap50": 1.0
+          },
+          "digits_only": {
+            "objects": 3,
+            "predicted": 1,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": 0.0,
+            "precision_ci": [
+              0.0,
+              0.7935
+            ],
+            "ap50": 0.0
+          },
+          "dscf_camera": {
+            "objects": 1,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "img_camera": {
+            "objects": 12,
+            "predicted": 9,
+            "tp": 8,
+            "recall": 0.6667,
+            "recall_ci": [
+              0.3906,
+              0.8619
+            ],
+            "precision": 0.8889,
+            "precision_ci": [
+              0.565,
+              0.9801
+            ],
+            "ap50": 0.6111
+          },
+          "other": {
+            "objects": 3,
+            "predicted": 0,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.5615
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": 0.0
+          },
+          "video_frame": {
+            "objects": 0,
+            "predicted": 0,
+            "tp": 0,
+            "recall": null,
+            "recall_ci": [
+              null,
+              null
+            ],
+            "precision": null,
+            "precision_ci": [
+              null,
+              null
+            ],
+            "ap50": null
+          },
+          "whatsapp": {
+            "objects": 1,
+            "predicted": 2,
+            "tp": 0,
+            "recall": 0.0,
+            "recall_ci": [
+              0.0,
+              0.7935
+            ],
+            "precision": 0.0,
+            "precision_ci": [
+              0.0,
+              0.6576
+            ],
+            "ap50": 0.0
+          }
+        },
+        "unclassified": 33,
+        "seconds_per_image": 0.7302
+      }
+    },
+    "bootstrap": {
+      "recall": {
+        "difference": 0.0693,
+        "low": -0.0345,
+        "high": 0.1765,
+        "a_better_in": 0.877
+      },
+      "precision": {
+        "difference": 0.0108,
+        "low": -0.0892,
+        "high": 0.1237,
+        "a_better_in": 0.577
+      },
+      "f1": {
+        "difference": 0.0498,
+        "low": -0.0326,
+        "high": 0.1343,
+        "a_better_in": 0.878
+      }
+    }
+  },
+  "baselines": {
+    "majority class": {
+      "balanced_accuracy": 0.5,
+      "recall": 0.0,
+      "precision": null
+    },
+    "source family": {
+      "balanced_accuracy": 0.7552,
+      "recall": 0.6034,
+      "precision": 0.7447
+    },
+    "box area": {
+      "balanced_accuracy": 0.8268,
+      "recall": 0.7931,
+      "precision": 0.7188
+    },
+    "source family + box area": {
+      "balanced_accuracy": 0.8268,
+      "recall": 0.7931,
+      "precision": 0.7188
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# Dashboard settings (Phase 11). The dashboard only talks to the prediction API; it never loads a model itself.
+api:
+  url: "http://127.0.0.1:8000"     # override with the environment variable ROAD_SIGN_API_URL (Docker: http://api:8000)
+  key_env: "ROAD_SIGN_API_KEY"     # sent as X-API-Key when this variable is set
+  timeout_seconds: 120
+batch:
+  pictures_per_request: 8          # a big upload is sent in several requests so the progress bar moves
+  max_pictures: 60                 # per run
+  max_zip_mb: 200                  # uncompressed size of an uploaded zip
+review:
+  default_threshold: 0.60          # detections scoring below this are flagged "review" in tables and reports
+monitoring:
+  dir: "artifacts/monitoring"      # written by the monitoring check (Phase 13)
+links:                             # shown on the Service and Monitoring pages
+  grafana: "http://127.0.0.1:3000"
+  prometheus: "http://127.0.0.1:9090"
+  alertmanager: "http://127.0.0.1:9094"
+  api_docs: "http://127.0.0.1:8000/docs"
+  mlflow: "http://127.0.0.1:5000"
+  prefect: "http://127.0.0.1:4200"
+server:
+  port: 8501

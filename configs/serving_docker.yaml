@@ -1,0 +1,28 @@
+# Serving settings inside Docker (chosen with ROAD_SIGN_SERVING_CONFIG). Same as serving_config.yaml except where noted.
+registry:
+  source: "bundle"                 # no MLflow in the container: it reads the exported folder (python -m src.serving.run --export-bundle)
+  tracking_uri: ""
+  models:
+    arch1: "road-sign-arch1-yolo26s"
+    arch2: "road-sign-arch2-two-stage"
+  default_alias: "production"
+  other_aliases: ["challenger"]
+  cache_dir: "/models"             # the bundle, mounted read-only
+server:
+  host: "0.0.0.0"                  # reachable from outside the container (compose publishes it on 127.0.0.1 only)
+  port: 8000
+device: "cpu"
+warmup: true
+limits:
+  max_upload_mb: 15
+  max_batch_files: 30
+  max_megapixels: 40
+  min_side_px: 32
+  allowed_types: ["image/jpeg", "image/png", "image/webp", "image/bmp"]
+cors_origins:
+  - "http://localhost:8501"
+  - "http://127.0.0.1:8501"
+api_key_env: "ROAD_SIGN_API_KEY"
+prediction_log:
+  dir: "/logs/predictions"         # a mounted folder, so the logs survive the container (read by the Phase 13 monitoring)
+  save_images: false

@@ -1,7 +1,7 @@
 # Processed dataset
 
-- Generated (UTC): 2026-12-04T09:47:04+00:00
-- Code commit: `508048155cefb3d1d48a5f891c848b511a037ce5` (code changed since commit: True)
+- Generated (UTC): 2026-12-07T04:13:52+00:00
+- Code commit: `22e32a005c88cb562567c6fcda594aa29df1db28` (code changed since commit: True)
 - Parameters: {'out_dir': 'data/processed', 'jpeg_quality': 95, 'max_side': 2048, 'crop_bars': True, 'min_content_fraction': 0.3, 'min_object_retention': 0.5, 'crop_margin': 0.1, 'bar_threshold': 24, 'min_crop_side_px': 24, 'min_box_side_px': 2.0}
 - **Verdict: PASS**
 

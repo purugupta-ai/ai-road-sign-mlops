@@ -1,0 +1,7 @@
+# Serving layer (Phase 10): the prediction API. Install in the project venv:
+#   python -m pip install -r requirements-serve.txt
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34        # file uploads
+prometheus-client==0.26.0       # /metrics for Prometheus and Grafana (Phase 13)
+httpx==0.29.0                   # used by the API tests (FastAPI TestClient)

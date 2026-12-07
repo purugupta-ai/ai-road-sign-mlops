@@ -1,0 +1,151 @@
+# Everything runs from this one file, in groups ("profiles") so an 8 GB laptop never has to run it all at once.
+#   core        (no flag)              the prediction API and the dashboard
+#   monitoring  --profile monitoring   Prometheus, Alertmanager, Pushgateway and Grafana
+#   mlops       --profile mlops        MLflow and Prefect (instead of starting them as programs on the laptop)
+#
+#   python -m src.serving.run --export-bundle              (once, and after every promotion)
+#   docker compose up --build -d                           core:        API http://localhost:8000/docs   Dashboard http://localhost:8501
+#   docker compose --profile monitoring up -d              monitoring:  Grafana http://localhost:3000  Prometheus :9090  Alertmanager :9094
+#   python -m src.tracking.docker_store                    (once, and after new runs) copy of the MLflow store for the container
+#   docker compose --profile mlops up -d                   mlops:       MLflow http://localhost:5000  Prefect http://localhost:4200
+#   docker compose --profile monitoring --profile mlops down
+name: road-sign
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.api
+    image: road-sign-api:local
+    ports:
+      - "127.0.0.1:8000:8000"            # only this computer can reach it
+    environment:
+      ROAD_SIGN_API_KEY: "${ROAD_SIGN_API_KEY:-}"     # set it in a .env file to require the X-API-Key header
+    volumes:
+      - ./runs/serving_cache:/models:ro  # the exported model bundle, read-only
+      - ./logs:/logs                     # prediction logs survive the container (Phase 13 reads them)
+    mem_limit: 2g
+    cpus: 2
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dashboard
+    image: road-sign-dashboard:local
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      ROAD_SIGN_API_URL: "http://api:8000"
+      ROAD_SIGN_API_KEY: "${ROAD_SIGN_API_KEY:-}"
+    volumes:
+      - ./artifacts/monitoring:/app/artifacts/monitoring:ro     # the Monitoring page reads the latest drift report
+    depends_on:
+      api:
+        condition: service_healthy       # waits until the model is loaded and warmed up
+    mem_limit: 768m
+    cpus: 1
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ monitoring
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=15d"]
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - ./docker/monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docker/monitoring/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus_data:/prometheus
+    mem_limit: 384m
+    cpus: 0.5
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  alertmanager:
+    image: prom/alertmanager:v0.28.1
+    profiles: [monitoring]
+    ports:
+      - "127.0.0.1:9094:9093"
+    volumes:
+      - ./docker/monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager_data:/alertmanager
+    mem_limit: 96m
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  pushgateway:
+    image: prom/pushgateway:v1.11.1
+    profiles: [monitoring]
+    ports:
+      - "127.0.0.1:9091:9091"          # the monitoring check pushes its drift numbers here
+    mem_limit: 64m
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:12.0.2
+    profiles: [monitoring]
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_PASSWORD:-admin}"     # set GRAFANA_PASSWORD in a .env file; the default is only for this laptop
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./docker/monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
+    depends_on: [prometheus]
+    mem_limit: 384m
+    cpus: 0.5
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  # ------------------------------------------------------------------ mlops tools
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.0
+    profiles: [mlops]
+    command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "5000", "--backend-store-uri", "sqlite:////state/mlflow.db",
+              "--default-artifact-root", "/mlflow/artifacts", "--workers", "1"]   # one worker: the default several each hold a copy in memory
+    environment:
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"   # the background job runner starts 9 extra processes (~400 MB) that this project never uses
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./docker/state/mlflow:/state       # a copy of the store (python -m src.tracking.docker_store); the original is never touched
+      - ./mlflow:/mlflow:ro                # the store folder
+      - ./mlruns:/mlruns:ro                # the artifacts of runs and models (weights, plots)
+    mem_limit: 1024m
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+  prefect:
+    image: prefecthq/prefect:3.9.6-python3.12
+    profiles: [mlops]
+    command: ["prefect", "server", "start", "--host", "0.0.0.0", "--port", "4200"]
+    environment:
+      PREFECT_UI_API_URL: "http://localhost:4200/api"
+    ports:
+      - "127.0.0.1:4200:4200"
+    volumes:
+      - prefect_data:/root/.prefect
+    mem_limit: 384m
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  prometheus_data:
+  alertmanager_data:
+  grafana_data:
+  prefect_data:

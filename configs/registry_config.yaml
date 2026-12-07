@@ -1,0 +1,20 @@
+# Model registry settings (Phase 9). Quality gates decide whether a trained architecture may be registered at all.
+experiment: "model_registry"          # MLflow experiment that holds the packaging runs
+models:
+  arch1: "road-sign-arch1-yolo26s"            # Architecture 1: YOLO26s alone, 2 classes
+  arch2: "road-sign-arch2-two-stage"          # Architecture 2: YOLO26s one-class detector + ConvNeXt-Tiny
+  legacy_single: "legacy-yolo26s-single"      # reference only, never served by default
+  legacy_two_stage: "legacy-yolo26s-convnext"
+
+gates:                                # all measured on the VALIDATION split (mean over seeds); the test split only confirms
+  min_recall: 0.60                    # Non-Reflective recall
+  min_precision: 0.70
+  min_f1: 0.70
+  max_recall_std: 0.12                # seeds must agree: a model that swings more than this is not stable
+  max_test_drop: 0.15                 # test recall may be at most this far below validation recall (overfitting check)
+  require_test: false                 # true = refuse to register until the test split has been scored once
+
+promotion:
+  auto_first: true                    # the first passing model becomes "production" without approval
+  margin: 0.02                        # a new model must beat the current production model's validation F1 by this much
+  tie_prefers: "arch1"                # when the paired bootstrap cannot tell the architectures apart: the simpler one (one model, no crop step)

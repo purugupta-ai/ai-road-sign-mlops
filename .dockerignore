@@ -1,0 +1,26 @@
+# Nothing outside src/, configs/, .streamlit and the requirement files should ever reach an image.
+.git
+.github
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.mypy_cache
+.env
+.env.*
+kaggle.json
+*.zip
+data
+runs
+mlruns
+mlflow
+artifacts
+logs
+docs
+tests
+scripts
+notebooks
+*.pt
+*.pth
+*.onnx

@@ -1,0 +1,28 @@
+# Alertmanager groups and routes the alerts of alerts.yml. Alerts are always visible at http://localhost:9093 and in Grafana.
+# To get them by email too, fill in the 'email' receiver below (use an app password, never your normal one) and make it the default route.
+route:
+  receiver: dashboard-only
+  group_by: [alertname]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 12h
+  routes:
+    - matchers: ['severity="critical"']
+      receiver: dashboard-only
+      repeat_interval: 3h
+
+receivers:
+  - name: dashboard-only
+  # - name: email
+  #   email_configs:
+  #     - to: "you@example.com"
+  #       from: "alerts@example.com"
+  #       smarthost: "smtp.gmail.com:587"
+  #       auth_username: "alerts@example.com"
+  #       auth_password_file: /etc/alertmanager/smtp_password      # mount a file; do not write the password here
+  #       send_resolved: true
+
+inhibit_rules:
+  - source_matchers: ['alertname="ApiDown"']
+    target_matchers: ['alertname=~"SlowPredictions|ApiErrors|ManyPicturesWithoutSigns|LowConfidence"']
+    equal: []

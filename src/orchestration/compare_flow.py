@@ -13,6 +13,7 @@ from pathlib import Path
 from prefect import flow, get_run_logger, task
 
 from src.evaluation import compare
+from src.orchestration import reports
 from src.orchestration import pipeline as pl
 from src.validation.common import resolve
 
@@ -31,16 +32,25 @@ def problems_before_starting(tag: str, seeds: list[int], legacy_paths: list[str]
     if outputs is None:
         return [f"no outputs for run '{tag}' under {work}; run the training first (python -m src.orchestration.run)"]
     from src.orchestration import kaggle_runner as kr
+    info = pl.read_run_info(work / tag)                                    # a tuning run: other image size, classifier from the base run
+    seeds = list(info.get("seeds") or seeds)
+    classifier_outputs = outputs
+    if info.get("classifier_from"):
+        base = work / info["classifier_from"]
+        classifier_outputs = pl.resolve_outputs(base / "outputs") if base.is_dir() else None
+        if classifier_outputs is None:
+            return [f"the base run '{info['classifier_from']}' (source of the classifier) was not found under {work}"]
     wanted = []
     for seed in seeds:
-        wanted += [(f"architecture 1, seed {seed}", f"arch1_yolo26s_2class_seed{seed}", "weights/best.pt"),
-                   (f"architecture 2 detector, seed {seed}", f"arch2_yolo26s_1class_seed{seed}", "weights/best.pt"),
-                   (f"architecture 2 classifier, seed {seed}", f"arch2_convnext_tiny_seed{seed}", "best.pt")]
-    for label, run_name, weights in wanted:
+        names = pl.run_names(seed, info.get("imgsz"))
+        wanted += [(f"architecture 1, seed {seed}", names["arch1"], "weights/best.pt", outputs),
+                   (f"architecture 2 detector, seed {seed}", names["arch2"], "weights/best.pt", outputs),
+                   (f"architecture 2 classifier, seed {seed}", names["classifier"], "best.pt", classifier_outputs)]
+    for label, run_name, weights, root in wanted:
         try:
-            run_dir = pl.find_run_dir(outputs, run_name)
+            run_dir = pl.find_run_dir(root, run_name)
         except kr.KaggleError:
-            problems.append(f"{label}: no run folder '{run_name}' under {outputs / 'runs'}")
+            problems.append(f"{label}: no run folder '{run_name}' under {root / 'runs'}")
             continue
         if not (run_dir / weights).is_file():
             problems.append(f"{label}: weights file missing: {run_dir / weights}")
@@ -87,4 +97,5 @@ def comparison_flow(tag: str = "", allow_test: bool = False, force_rescore: bool
     name = f"phase8_comparison_{tag}" + ("_clean" if only_ids else "") + ("" if allow_test else "_val_only")
     report = resolve("artifacts/reports/comparison") / f"{name}.md"
     print(f"Report: {report}")
+    reports.publish(report, "comparison", "architecture comparison")
     return str(report)

@@ -1,0 +1,66 @@
+groups:
+  - name: road-sign-service
+    rules:
+      - alert: ApiDown
+        expr: up{job="road-sign-api"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations:
+          summary: "The prediction API is not answering"
+          description: "Prometheus could not scrape the API for 2 minutes. Check: docker compose ps, docker compose logs api."
+      - alert: ApiErrors
+        expr: sum(rate(roadsign_requests_total{status=~"5.."}[5m])) > 0
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "The API is answering with server errors"
+          description: "5xx answers for 5 minutes. Look at the API log."
+      - alert: SlowPredictions
+        expr: histogram_quantile(0.95, sum by (le) (rate(roadsign_predict_seconds_bucket[15m]))) > 3
+        for: 15m
+        labels: {severity: warning}
+        annotations:
+          summary: "95% of predictions take longer than 3 seconds"
+          description: "The laptop may be short of memory or CPU, or pictures are unusually large."
+  - name: road-sign-model
+    rules:
+      - alert: ManyPicturesWithoutSigns
+        expr: |
+          sum(rate(roadsign_pictures_without_signs_total[1h])) / sum(rate(roadsign_predict_seconds_count[1h])) > 0.6
+          and sum(increase(roadsign_predict_seconds_count[1h])) > 20
+        for: 30m
+        labels: {severity: warning}
+        annotations:
+          summary: "More than 60% of recent pictures got no sign"
+          description: "Either the pictures changed (far-away signs, other camera) or the model stopped seeing signs. Run the monitoring check."
+      - alert: LowConfidence
+        expr: |
+          histogram_quantile(0.5, sum by (le) (rate(roadsign_detection_confidence_bucket[1h]))) < 0.5
+          and sum(increase(roadsign_detection_confidence_count[1h])) > 20
+        for: 1h
+        labels: {severity: warning}
+        annotations:
+          summary: "The typical detection score fell below 0.5"
+          description: "The model is less sure than usual: a sign of drift."
+  - name: road-sign-monitoring
+    rules:
+      - alert: DriftDetected
+        expr: roadsign_drift_status == 2
+        for: 0m
+        labels: {severity: critical}
+        annotations:
+          summary: "Data drift: production pictures differ from the validation data"
+          description: "Open the monitoring report (Prefect, Artifacts) and the Evidently report."
+      - alert: RetrainingWaitingForApproval
+        expr: roadsign_retrain_pending_approval > 0
+        for: 12h
+        labels: {severity: warning}
+        annotations:
+          summary: "A retraining recommendation has waited 12 hours for an answer"
+          description: "Open the paused monitoring run in Prefect and approve or reject it."
+      - alert: MonitoringNotRunning
+        expr: time() - roadsign_monitor_last_run_timestamp > 172800
+        labels: {severity: warning}
+        annotations:
+          summary: "No monitoring check for 2 days"
+          description: "The scheduled monitoring-check did not run: is the deployments process (python -m src.orchestration.dashboards) running?"

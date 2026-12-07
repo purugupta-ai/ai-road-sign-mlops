@@ -1,0 +1,10 @@
+# What the API container installs on top of CPU-only torch/torchvision (installed separately in the Dockerfile).
+# No MLflow, no Prefect, no Kaggle: the container reads an exported model folder.
+ultralytics==8.4.226
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
+prometheus-client==0.26.0
+pyyaml
+pillow
+tqdm

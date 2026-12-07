@@ -1,0 +1,68 @@
+﻿Docker feasibility check  -  2026-12-07 10:02
+----------------------------------------------------------------
+Windows : Microsoft Windows 10 Home Single Language  (version 10.0.19045, build 19045, 64-bit)
+[OK] Windows build 19045 supports WSL 2 (needs 19041 or newer).
+[INFO] Windows Home: Docker must use the WSL 2 engine (this is the normal route anyway).
+Memory  : 7.9 GB installed, 0.9 GB free right now
+[BLOCK] Less than 8 GB RAM: Docker Desktop is not realistic.
+CPU     : Intel(R) Core(TM) i5-5200U CPU @ 2.20GHz
+Virtualisation enabled in firmware: True   SLAT: True
+[OK] Virtualisation is available (firmware flag or a hypervisor is already running).
+
+Disks:
+  C:  118.6 GB total, 23.6 GB free
+  D:  316.4 GB total, 270.6 GB free
+  E:  605.5 GB total, 66.7 GB free
+[WARN] C: has 23.6 GB free. Possible but tight; the plan moves Docker's data to D: to protect C:.
+
+Windows features: skipped (open PowerShell as Administrator to list them; not required).
+
+WSL:
+  version : |  |  | Copyright (c) Microsoft Corporation. All rights reserved. |  |  |  |  |  | Usage: wsl.exe [Argument] |  |  |  |  |  | Arguments: |  |  |  |  |  |     --install <Options> |  |  |         Install Windows Subsystem for Linux features. If no options are specified, |  |  |         the recommended features will be installed along with the default distribution. |  |  |  |  |  |         To view the default distribution as well as a list of other valid distributions, |  |  |         use 'wsl --list --online'. |  |  |  |  |  |         Options: |  |  |             --distribution, -d [Argument] |  |  |                 Specifies the distribution to be downloaded and installed by name. |  |  |  |  |  |                 Arguments: |  |  |                     A valid distribution name (not case sensitive). |  |  |  |  |  |                 Examples: |  |  |                     wsl --install -d Ubuntu |  |  |                     wsl --install --distribution Debian |  |  |  |  |  |             --inbox |  |  |                 Install the optional Windows feature instead of the version available via the Microsoft Store. |  |  |  |  |  |             --no-distribution |  |  |                 Do not install a distribution (cannot be used with --distribution). |  |  |  |  |  |             --no-launch, -n |  |  |                 Do not launch the distribution after install. |  |  |  |  |  |             --web-download |  |  |                 Download the most recent version of WSL from the internet instead of the Microsoft Store. |  |  |  |  |  |     --list, -l [Options] |  |  |         Lists distributions. |  |  |  |  |  |         Options: |  |  |             --online, -o |  |  |                 Displays a list of available distributions for install with 'wsl --install'. |  |  |  |  |  |     --status |  |  |         Show the status of Windows Subsystem for Linux. |  |  |  |  |  |     --help |  |  |         Display usage information. |  |  |
+  Copyright (c) Microsoft Corporation. All rights reserved.
+  Usage: wsl.exe [Argument]
+  Arguments:
+  --install <Options>
+  Install Windows Subsystem for Linux features. If no options are specified,
+  the recommended features will be installed along with the default distribution.
+  To view the default distribution as well as a list of other valid distributions,
+  use 'wsl --list --online'.
+  Options:
+  --distribution, -d [Argument]
+  Specifies the distribution to be downloaded and installed by name.
+  Arguments:
+  A valid distribution name (not case sensitive).
+  Examples:
+  wsl --install -d Ubuntu
+  wsl --install --distribution Debian
+  --inbox
+  Install the optional Windows feature instead of the version available via the Microsoft Store.
+  --no-distribution
+  Do not install a distribution (cannot be used with --distribution).
+  --no-launch, -n
+  Do not launch the distribution after install.
+  --web-download
+  Download the most recent version of WSL from the internet instead of the Microsoft Store.
+  --list, -l [Options]
+  Lists distributions.
+  Options:
+  --online, -o
+  Displays a list of available distributions for install with 'wsl --install'.
+  --status
+  Show the status of Windows Subsystem for Linux.
+  --help
+  Display usage information.
+[INFO] WSL is present.
+
+Docker:
+  not installed.
+
+Project footprint:
+  .venv        1.88 GB
+  runs         2.64 GB
+  artifacts    0 GB
+  mlruns       1.31 GB
+  data         0.8 GB
+  Expected Docker use: about 5-8 GB for the images (CPU-only PyTorch is the big part) plus the model cache.
+
+RESULT: BLOCKED - fix the [BLOCK] lines above first.

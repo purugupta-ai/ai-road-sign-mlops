@@ -5,3 +5,11 @@
 -r requirements-base.txt      # data, validation, splitting, DVC (Phases 1 to 5)
 -r requirements-model.txt     # torch, torchvision, ultralytics (Phase 6)
 -r requirements-mlops.txt     # MLflow, Prefect, Kaggle API (Phase 7)
+
+-r requirements-serve.txt     # FastAPI prediction service (Phase 10)
+
+-r requirements-serve.txt     # FastAPI prediction service (Phase 10)
+
+-r requirements-dashboard.txt
+
+-r requirements-monitoring.txt

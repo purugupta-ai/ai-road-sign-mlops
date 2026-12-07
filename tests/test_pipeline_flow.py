@@ -90,3 +90,11 @@ def test_the_master_flow_runs_the_chosen_stages_in_order_and_can_stop_when_nothi
     assert order == [("compare", "", True)]
     with pytest.raises(Exception, match="unknown stage"):
         pipeline_flow.pipeline_flow(stages=["deploy"])
+
+
+def test_the_register_stage_runs_last_and_receives_the_approval_flag(monkeypatch):
+    order = []
+    monkeypatch.setattr(pipeline_flow, "comparison_flow", lambda **k: order.append("compare") or "cmp")
+    monkeypatch.setattr(pipeline_flow, "registry_flow", lambda **k: order.append(("register", k["tag"], k["approve"])) or "reg")
+    out = pipeline_flow.pipeline_flow(stages=["compare", "register"], approve=True)
+    assert order == ["compare", ("register", "", True)] and out["registry_report"] == "reg"

@@ -1,7 +1,7 @@
 # Shortcut baselines
 
-- Generated (UTC): 2026-12-04T12:28:37+00:00
-- Code commit: `c5780340054cc17cec217c0706889e0b4183aac8` (code changed since commit: True)
+- Generated (UTC): 2026-12-07T04:14:10+00:00
+- Code commit: `22e32a005c88cb562567c6fcda594aa29df1db28` (code changed since commit: True)
 - Positive class: Non-Reflective. Fitted on train objects, scored on val and test objects with the true boxes given.
 
 A trained model must clearly beat these numbers on val and test, otherwise it may only have learned the shortcut.

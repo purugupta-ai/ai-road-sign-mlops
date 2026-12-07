@@ -96,6 +96,8 @@ def main() -> int:
             command = [sys.executable, "-m", "src.training.train_detector", "--arch", str(job["arch"]), "--seed", str(job["seed"]),
                        "--device", "cpu" if cpu else "0", "--out-dir", str(OUT / "runs"), "--run-name", name, "--tracking-uri", store,
                        "--fraction", str(job["fraction"])]
+            if job.get("imgsz"):
+                command += ["--imgsz", str(job["imgsz"])]
             if not status["signs_dataset_ok"] and job["arch"] == 2:
                 status["jobs"].append({**job, "ok": False, "seconds": 0, "note": "one-class dataset could not be built"})
                 continue

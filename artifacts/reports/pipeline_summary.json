@@ -1,6 +1,6 @@
 {
-  "generated_utc": "2026-12-04T09:45:43+00:00",
-  "git_commit": "508048155cefb3d1d48a5f891c848b511a037ce5",
+  "generated_utc": "2026-12-07T04:11:04+00:00",
+  "git_commit": "22e32a005c88cb562567c6fcda594aa29df1db28",
   "git_dirty": true,
   "status": "PASS",
   "fast_mode": false,
@@ -8,19 +8,19 @@
     {
       "stage": "validate",
       "exit_code": 0,
-      "seconds": 5.3,
+      "seconds": 5.5,
       "error": ""
     },
     {
       "stage": "near_duplicates",
       "exit_code": 0,
-      "seconds": 5.1,
+      "seconds": 1.8,
       "error": ""
     },
     {
       "stage": "curate",
       "exit_code": 0,
-      "seconds": 0.3,
+      "seconds": 0.5,
       "error": ""
     },
     {
@@ -38,13 +38,13 @@
     {
       "stage": "letterbox",
       "exit_code": 0,
-      "seconds": 25.3,
+      "seconds": 26.8,
       "error": ""
     },
     {
       "stage": "bias_checks",
       "exit_code": 0,
-      "seconds": 0.3,
+      "seconds": 0.5,
       "error": ""
     }
   ],

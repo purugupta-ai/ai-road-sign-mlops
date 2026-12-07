@@ -1,0 +1,131 @@
+{
+  "generated_utc": "2026-12-06T07:35:24+00:00",
+  "git_commit": "22e32a005c88cb562567c6fcda594aa29df1db28",
+  "git_dirty": true,
+  "tag": "full_20261205_125817",
+  "plan": {
+    "register": [
+      "arch1",
+      "arch2"
+    ],
+    "production": null,
+    "challenger": [
+      "arch1",
+      "arch2"
+    ],
+    "pending": null,
+    "reasons": [
+      "the paired bootstrap cannot tell the architectures apart on validation F1, so the preferred simpler one (arch1) leads",
+      "the leader does not beat the current production model by the required 0.02 (difference 0.000): production stays"
+    ]
+  },
+  "versions": {
+    "arch1": 1,
+    "arch2": 1
+  },
+  "legacy_versions": {},
+  "gates": {
+    "arch1": [
+      {
+        "name": "all seeds trained and evaluated",
+        "ok": true,
+        "value": 3,
+        "limit": 3,
+        "detail": ""
+      },
+      {
+        "name": "evaluated weights are the registered weights",
+        "ok": true,
+        "value": true,
+        "limit": true,
+        "detail": "the saved predictions carry the checksum of the weights that will be registered"
+      },
+      {
+        "name": "validation recall",
+        "ok": true,
+        "value": 0.7184,
+        "limit": 0.6,
+        "detail": ""
+      },
+      {
+        "name": "validation precision",
+        "ok": true,
+        "value": 0.8481,
+        "limit": 0.7,
+        "detail": ""
+      },
+      {
+        "name": "validation F1",
+        "ok": true,
+        "value": 0.7759,
+        "limit": 0.7,
+        "detail": ""
+      },
+      {
+        "name": "seeds agree (recall std)",
+        "ok": true,
+        "value": 0.0527,
+        "limit": 0.12,
+        "detail": ""
+      },
+      {
+        "name": "test recall confirms validation",
+        "ok": true,
+        "value": 0.0,
+        "limit": 0.15,
+        "detail": "validation recall minus test recall"
+      }
+    ],
+    "arch2": [
+      {
+        "name": "all seeds trained and evaluated",
+        "ok": true,
+        "value": 3,
+        "limit": 3,
+        "detail": ""
+      },
+      {
+        "name": "evaluated weights are the registered weights",
+        "ok": true,
+        "value": true,
+        "limit": true,
+        "detail": "the saved predictions carry the checksum of the weights that will be registered"
+      },
+      {
+        "name": "validation recall",
+        "ok": true,
+        "value": 0.6782,
+        "limit": 0.6,
+        "detail": ""
+      },
+      {
+        "name": "validation precision",
+        "ok": true,
+        "value": 0.8296,
+        "limit": 0.7,
+        "detail": ""
+      },
+      {
+        "name": "validation F1",
+        "ok": true,
+        "value": 0.7451,
+        "limit": 0.7,
+        "detail": ""
+      },
+      {
+        "name": "seeds agree (recall std)",
+        "ok": true,
+        "value": 0.01,
+        "limit": 0.12,
+        "detail": ""
+      },
+      {
+        "name": "test recall confirms validation",
+        "ok": true,
+        "value": 0.0288,
+        "limit": 0.15,
+        "detail": "validation recall minus test recall"
+      }
+    ]
+  }
+}

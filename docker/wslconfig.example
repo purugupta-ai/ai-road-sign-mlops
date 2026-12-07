@@ -1,0 +1,6 @@
+# Copy to  %USERPROFILE%\.wslconfig  (then run: wsl --shutdown). It caps what Docker's Linux VM may take from an 8 GB laptop.
+[wsl2]
+memory=3GB
+processors=2
+swap=2GB
+swapFile=D:\\wsl\\swap.vhdx

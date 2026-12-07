@@ -1,0 +1,7 @@
+# Drift detection and monitoring reports (Phase 13). Install:  python -m pip install -r requirements-monitoring.txt
+# Evidently needs plotly 5.x, so the dashboard files pin plotly==5.24.1 to match (one plotly for the whole project).
+evidently==0.7.23
+scipy
+prometheus-client==0.26.0     # pushes the monitoring result to the Prometheus Pushgateway
+
+pandas>=2.2,<3

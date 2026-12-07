@@ -1,0 +1,228 @@
+{
+  "generated_utc": "2026-12-07T04:14:33+00:00",
+  "git_commit": "22e32a005c88cb562567c6fcda594aa29df1db28",
+  "git_dirty": true,
+  "fingerprint": "3ba1b035a1b073cc",
+  "previous_fingerprint": null,
+  "changed": true,
+  "split_fingerprint": "900a9efd5d8b340c690273b1ab75a9ba8804a21d06cded1b92fcf73a152bd951",
+  "dataset_fingerprint": "ac45ead34c2f2067238febfed7ca1d9825d525d11cf3a5c068b394fb58905db1",
+  "split_counts": {
+    "images": {
+      "train": 695,
+      "val": 153,
+      "test": 153
+    },
+    "groups": {
+      "train": 634,
+      "val": 153,
+      "test": 153
+    },
+    "objects": {
+      "train": {
+        "Reflective": 607,
+        "Non-Reflective": 321
+      },
+      "val": {
+        "Reflective": 129,
+        "Non-Reflective": 58
+      },
+      "test": {
+        "Reflective": 130,
+        "Non-Reflective": 58
+      }
+    },
+    "images_with": {
+      "train": {
+        "Reflective": 457,
+        "Non-Reflective": 267
+      },
+      "val": {
+        "Reflective": 95,
+        "Non-Reflective": 58
+      },
+      "test": {
+        "Reflective": 95,
+        "Non-Reflective": 58
+      }
+    },
+    "family_images": {
+      "converted_name": {
+        "train": 60,
+        "val": 14,
+        "test": 13
+      },
+      "d_digits": {
+        "train": 190,
+        "val": 44,
+        "test": 43
+      },
+      "datacluster": {
+        "train": 20,
+        "val": 5,
+        "test": 5
+      },
+      "digits_only": {
+        "train": 167,
+        "val": 37,
+        "test": 37
+      },
+      "dscf_camera": {
+        "train": 13,
+        "val": 4,
+        "test": 3
+      },
+      "gtsrb_like": {
+        "train": 2,
+        "val": 0,
+        "test": 1
+      },
+      "img_camera": {
+        "train": 102,
+        "val": 23,
+        "test": 23
+      },
+      "other": {
+        "train": 60,
+        "val": 14,
+        "test": 15
+      },
+      "video_frame": {
+        "train": 29,
+        "val": 2,
+        "test": 2
+      },
+      "whatsapp": {
+        "train": 52,
+        "val": 10,
+        "test": 11
+      }
+    },
+    "family_objects": {
+      "converted_name": {
+        "Reflective": {
+          "train": 60,
+          "val": 16,
+          "test": 12
+        },
+        "Non-Reflective": {
+          "train": 13,
+          "val": 2,
+          "test": 2
+        }
+      },
+      "d_digits": {
+        "Reflective": {
+          "train": 50,
+          "val": 10,
+          "test": 10
+        },
+        "Non-Reflective": {
+          "train": 176,
+          "val": 35,
+          "test": 36
+        }
+      },
+      "datacluster": {
+        "Reflective": {
+          "train": 17,
+          "val": 4,
+          "test": 4
+        },
+        "Non-Reflective": {
+          "train": 4,
+          "val": 1,
+          "test": 1
+        }
+      },
+      "digits_only": {
+        "Reflective": {
+          "train": 221,
+          "val": 47,
+          "test": 48
+        },
+        "Non-Reflective": {
+          "train": 16,
+          "val": 3,
+          "test": 3
+        }
+      },
+      "dscf_camera": {
+        "Reflective": {
+          "train": 24,
+          "val": 4,
+          "test": 5
+        },
+        "Non-Reflective": {
+          "train": 9,
+          "val": 1,
+          "test": 1
+        }
+      },
+      "gtsrb_like": {
+        "Reflective": {
+          "train": 1,
+          "val": 0,
+          "test": 1
+        },
+        "Non-Reflective": {
+          "train": 1,
+          "val": 0,
+          "test": 0
+        }
+      },
+      "img_camera": {
+        "Reflective": {
+          "train": 72,
+          "val": 15,
+          "test": 15
+        },
+        "Non-Reflective": {
+          "train": 62,
+          "val": 12,
+          "test": 12
+        }
+      },
+      "other": {
+        "Reflective": {
+          "train": 87,
+          "val": 18,
+          "test": 20
+        },
+        "Non-Reflective": {
+          "train": 14,
+          "val": 3,
+          "test": 2
+        }
+      },
+      "video_frame": {
+        "Reflective": {
+          "train": 16,
+          "val": 2,
+          "test": 2
+        },
+        "Non-Reflective": {
+          "train": 22,
+          "val": 0,
+          "test": 0
+        }
+      },
+      "whatsapp": {
+        "Reflective": {
+          "train": 59,
+          "val": 13,
+          "test": 13
+        },
+        "Non-Reflective": {
+          "train": 4,
+          "val": 1,
+          "test": 1
+        }
+      }
+    }
+  },
+  "classes": {
+    "0": "Reflective",
+    "1": "Non-Reflective"
+  }
+}

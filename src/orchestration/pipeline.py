@@ -98,6 +98,28 @@ def import_outputs(outputs: Path, jobs: list[dict], dst_uri: str, tmp_dir: Path)
     return import_runs("sqlite:///" + db.as_posix(), dst_uri, tmp_dir)
 
 
+def run_info_path(run_dir: Path) -> Path:
+    return run_dir / "run_info.json"
+
+
+def write_run_info(run_dir: Path, info: dict) -> None:
+    """What a tuning run changed (e.g. the detector image size) and where its classifier comes from."""
+    run_dir.mkdir(parents=True, exist_ok=True)
+    run_info_path(run_dir).write_text(json.dumps(info, indent=2), encoding="utf-8")
+
+
+def read_run_info(run_dir: Path) -> dict:
+    path = run_info_path(run_dir)
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+
+
+def run_names(seed: int, imgsz: int | None = None) -> dict[str, str]:
+    """Training run names: the detector names carry the image size when it is not the standard one."""
+    tail = f"_imgsz{imgsz}" if imgsz else ""
+    return {"arch1": f"arch1_yolo26s_2class{tail}_seed{seed}", "arch2": f"arch2_yolo26s_1class{tail}_seed{seed}",
+            "classifier": f"arch2_convnext_tiny_seed{seed}"}
+
+
 def find_run_dir(outputs: Path, run_name: str) -> Path:
     found = [p for p in (outputs / "runs").rglob(run_name) if p.is_dir()] if (outputs / "runs").is_dir() else []
     if not found:

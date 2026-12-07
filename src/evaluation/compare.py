@@ -137,16 +137,31 @@ def mean_std(values: list) -> dict:
 
 
 # ----------------------------------------------------------------------- models
-def model_specs(tag: str, seeds: list[int], work_dir: Path, extra: list[ModelSpec]) -> dict[str, list[ModelSpec]]:
-    """Group the trained models of one pipeline run (and optional legacy models) by architecture."""
+def model_specs(tag: str, seeds: list[int], work_dir: Path, extra: list[ModelSpec], baseline_tag: str = "") -> dict[str, list[ModelSpec]]:
+    """Group the trained models of one pipeline run (and optional legacy models) by architecture.
+
+    A tuning run (run_info.json next to its outputs) trained only the detectors, at another image size: its classifier
+    comes from the base run, and its models get their own ids and an imgsz option, so nothing is mixed up in the caches.
+    baseline_tag adds the standard models of that run as extra groups (for a side-by-side reading in the report)."""
     from src.orchestration import pipeline as pl
+    info = pl.read_run_info(work_dir / tag)
     outputs = pl.resolve_outputs(work_dir / tag / "outputs")
+    imgsz = info.get("imgsz")
+    classifier_outputs = pl.resolve_outputs(work_dir / info["classifier_from"] / "outputs") if info.get("classifier_from") else outputs
+    prefix = f"imgsz{imgsz}_" if imgsz else ""
+    options = {"imgsz": int(imgsz)} if imgsz else {}
     groups = {"1": [], "2": []}
     for seed in seeds:
-        groups["1"].append(ModelSpec(f"arch1_seed{seed}", "arch1", {"detector": str(pl.find_run_dir(outputs, f"arch1_yolo26s_2class_seed{seed}") / "weights" / "best.pt")}))
-        groups["2"].append(ModelSpec(f"arch2_seed{seed}", "arch2", {
-            "detector": str(pl.find_run_dir(outputs, f"arch2_yolo26s_1class_seed{seed}") / "weights" / "best.pt"),
-            "classifier": str(pl.find_run_dir(outputs, f"arch2_convnext_tiny_seed{seed}") / "best.pt")}))
+        names = pl.run_names(seed, imgsz)
+        groups["1"].append(ModelSpec(f"arch1_{prefix}seed{seed}", "arch1", {"detector": str(pl.find_run_dir(outputs, names["arch1"]) / "weights" / "best.pt")}, dict(options)))
+        groups["2"].append(ModelSpec(f"arch2_{prefix}seed{seed}", "arch2", {
+            "detector": str(pl.find_run_dir(outputs, names["arch2"]) / "weights" / "best.pt"),
+            "classifier": str(pl.find_run_dir(classifier_outputs, names["classifier"]) / "best.pt")}, dict(options)))
+    if baseline_tag:
+        base = model_specs(baseline_tag, seeds, work_dir, [])
+        for group in ("1", "2"):
+            for spec in base[group]:
+                extra = [*extra, spec]                               # same id, weights and options: its saved predictions are reused
     for spec in extra:
         groups.setdefault(spec.model_id, []).append(spec)
     return groups
@@ -160,8 +175,9 @@ def make_predictor_factory(cfg: dict, mcfg: dict, class_names: dict, device: str
     def factory(spec: ModelSpec):
         def run(items, log):
             from ultralytics import YOLO
+            size = int(spec.options.get("imgsz", imgsz)) if spec.kind in ("arch1", "arch2") else imgsz
             if spec.kind == "arch1":
-                return predict_arch1(YOLO(spec.weights["detector"]), items, imgsz, float(ecfg["min_conf"]), device, class_names,
+                return predict_arch1(YOLO(spec.weights["detector"]), items, size, float(ecfg["min_conf"]), device, class_names,
                                      int(ecfg.get("max_det", 50)), log), 0
             if spec.kind == "arch2":
                 import torch
@@ -171,7 +187,7 @@ def make_predictor_factory(cfg: dict, mcfg: dict, class_names: dict, device: str
                 classifier = build_convnext_tiny(len(class_names), pretrained=False)
                 classifier.load_state_dict(torch.load(spec.weights["classifier"], map_location="cpu"))
                 predictor = TwoStagePredictor(
-                    ultralytics_detect_fn(YOLO(spec.weights["detector"]), imgsz, float(ecfg["min_conf"]), device, int(ecfg.get("max_det", 50))),
+                    ultralytics_detect_fn(YOLO(spec.weights["detector"]), size, float(ecfg["min_conf"]), device, int(ecfg.get("max_det", 50))),
                     classifier, eval_transform(int(meta["image_size"])), class_names, float(cfg["processing"]["crop_margin"]),
                     int(cfg["processing"]["min_crop_side_px"]), "cuda" if device != "cpu" else "cpu")
                 return predict_arch2(predictor, items, log)
@@ -254,7 +270,18 @@ def table(headers: list[str], rows: list[list]) -> list[str]:
     return ["| " + " | ".join(headers) + " |", "|" + "---|" * len(headers)] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
 
 
-NAMES = {"1": "1: YOLO26s alone (2 classes)", "2": "2: YOLO26s detector + ConvNeXt-Tiny"}
+class _Names(dict):
+    """Readable group names; the standard models listed next to a tuning run (ids like arch1_seed42) say what they are."""
+
+    def get(self, key, default=None):
+        import re
+        match = re.fullmatch(r"arch([12])_seed(\d+)", str(key))
+        if key not in self and match:
+            return f"baseline at the standard size: architecture {match[1]}, seed {match[2]}"
+        return super().get(key, default if default is not None else key)
+
+
+NAMES = _Names({"1": "1: YOLO26s alone (2 classes)", "2": "2: YOLO26s detector + ConvNeXt-Tiny"})
 
 
 def split_section(title: str, summary: dict, scores: dict, boot: dict, positive: str) -> list[str]:
@@ -299,7 +326,8 @@ LIMITS = [
 def report_markdown(report: dict) -> str:
     out = ["# Phase 8: comparison of the architectures", "", f"- Generated (UTC): {report['generated_utc']}",
            f"- Code commit: `{report.get('git_commit')}` (changed since commit: {report.get('git_dirty')})",
-           f"- Training run: `{report['tag']}`, seeds {report['seeds']}", f"- Positive class: {report['positive_class']}", "", "## Fairness and limits", ""]
+           f"- Training run: `{report['tag']}`, seeds {report['seeds']}, detector image size {report.get('detector_imgsz', 'standard')} px"
+           + (f", compared with the standard models of `{report['baseline_tag']}`" if report.get("baseline_tag") else ""), f"- Positive class: {report['positive_class']}", "", "## Fairness and limits", ""]
     out += [f"- {line}" for line in LIMITS] + [""]
     out += [f"- Size group edges (share of image area, train terciles): {report['size_edges'][0]:.5f} and {report['size_edges'][1]:.5f}", ""]
     if report.get("test"):
@@ -329,7 +357,9 @@ def run(args: argparse.Namespace) -> int:
     ecfg = mcfg["evaluation"]
     class_names = {int(k): v for k, v in cfg["class_names"].items()}
     labels, positive = [class_names[i] for i in sorted(class_names)], cfg["positive_class"]
-    seeds = args.seeds or mcfg["orchestration"]["profiles"][args.profile]["seeds"]
+    from src.orchestration import pipeline as pl
+    info = pl.read_run_info(resolve(mcfg["orchestration"]["work_dir"]) / args.tag)
+    seeds = args.seeds or info.get("seeds") or mcfg["orchestration"]["profiles"][args.profile]["seeds"]
     yolo = resolve(cfg["processing"]["out_dir"]) / "yolo"
     with open(resolve(cfg["split"]["out_dir"]) / "split_assignments.csv", newline="", encoding="utf-8-sig") as fh:
         family = {r["image_id"]: r["source_family"] for r in csv.DictReader(fh)}
@@ -337,7 +367,7 @@ def run(args: argparse.Namespace) -> int:
     device = pick_device(args.device)
     from src.evaluation import legacy
     extra = legacy.specs_from_args(args)
-    groups = model_specs(args.tag, seeds, resolve(mcfg["orchestration"]["work_dir"]), extra)
+    groups = model_specs(args.tag, seeds, resolve(mcfg["orchestration"]["work_dir"]), extra, args.baseline_tag)
     ctx = {"positive": positive, "labels": labels, "iou": float(ecfg["iou"]), "default_conf": float(ecfg["conf"]),
            "edges": size_edges(yolo / "labels" / "train"), "family": family,
            "factory": make_predictor_factory(cfg, mcfg, class_names, device)}
@@ -350,6 +380,7 @@ def run(args: argparse.Namespace) -> int:
         val_items = {i: v for i, v in val_items.items() if i in only.get("val", set())}
         val_scores = score_split(groups, "val", val_items, ctx, thresholds, False, False, print)
     report = {"generated_utc": utc_now(), **git_info(), "tag": args.tag, "seeds": seeds, "positive_class": positive,
+              "detector_imgsz": info.get("imgsz") or mcfg["detector"]["imgsz"], "baseline_tag": args.baseline_tag or None,
               "size_edges": ctx["edges"], "thresholds": thresholds,
               "val": {"summary": summarise_groups(val_scores), "scores": strip_counts(val_scores),
                       "bootstrap": pairwise(val_scores, "1", "2", args.bootstrap)}}
@@ -404,6 +435,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     p.add_argument("--allow-test", action="store_true", help="also score the test split (once per set of weights)")
     p.add_argument("--force-rescore", action="store_true", help="re-score the test split for weights that already saw it")
     p.add_argument("--bootstrap", type=int, default=2000)
+    p.add_argument("--baseline-tag", default="", help="also list the standard models of this run (for a tuning run: the run it is compared with)")
     p.add_argument("--only-ids", help="score only the images listed in this file (from src.evaluation.legacy_overlap); thresholds stay as chosen on all validation images")
     p.add_argument("--device", default="auto")
     p.add_argument("--tracking-uri")

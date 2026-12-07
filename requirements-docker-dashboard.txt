@@ -1,0 +1,10 @@
+# What the dashboard container installs. No torch: it only talks to the API.
+streamlit==1.68.0
+plotly==5.24.1
+pandas
+requests
+reportlab
+pillow
+pyyaml
+numpy
+tqdm

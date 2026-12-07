@@ -1,0 +1,36 @@
+# Monitoring and retraining decisions (Phase 13).
+logs:
+  dir: "logs/predictions"            # written by the API (one JSON line per picture)
+  window_days: 7                     # recent predictions compared with the reference
+  min_records: 30                    # fewer pictures than this: no drift verdict (too little to say anything)
+reference:
+  split: "val"                       # the reference is the production model's predictions on the validation images
+  predictions_dir: "artifacts/predictions"
+  out_dir: "artifacts/monitoring"
+drift:
+  psi_alert: 0.20                    # population stability index: 0.1-0.2 small shift, above 0.2 large shift
+  psi_warn: 0.10
+  alpha: 0.01                        # significance of the KS / proportion test
+  min_binary_difference: 0.10        # a share (e.g. pictures without signs) must move by at least this much
+  features:                          # name: numeric | binary
+    megapixels: numeric
+    aspect: numeric
+    n_detections: numeric
+    n_non_reflective: numeric
+    share_non_reflective: numeric
+    mean_score: numeric
+    min_score: numeric
+    empty: binary
+service:
+  p95_seconds_max: 3.0               # slower than this on the 8 GB laptop is a warning
+  empty_share_max_increase: 0.15     # more pictures without any sign than in validation by this much
+retraining:
+  drift_share: 0.30                  # this share of the features drifted -> recommend retraining
+  min_new_labelled_images: 100       # labelled fresh photos waiting in the feedback folder
+  max_model_age_days: 90
+  feedback_dir: "data/feedback/labelled"
+evidently:
+  enabled: true                      # also write the Evidently HTML drift report
+pushgateway:
+  enabled: true                      # batch jobs hand their results to Prometheus through the Pushgateway (docker compose --profile monitoring)
+  url: "http://127.0.0.1:9091"

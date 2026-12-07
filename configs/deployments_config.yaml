@@ -1,0 +1,12 @@
+# Prefect deployments: what appears as a "Run" button in the Prefect dashboard, and what runs on a schedule.
+weekly_check:
+  enabled: true
+  cron: "0 21 * * 0"          # UTC. Sunday 21:00 UTC = Monday 02:30 India time
+  timezone: "UTC"
+  # The scheduled run downloads new Roboflow data and does nothing more when there is none. With new data it trains on Kaggle,
+  # compares, and registers the result. A better model never replaces production without your approval ("register" with approve).
+heartbeat_seconds: 20
+monitoring_check:
+  enabled: true
+  cron: "0 22 * * *"          # UTC. Every day 22:00 UTC = 03:30 India time
+  timezone: "UTC"

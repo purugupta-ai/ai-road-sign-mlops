@@ -33,4 +33,6 @@ def test_the_combined_file_includes_every_layer():
         combined = ROOT / "requirements-all.txt"
     text = combined.read_text(encoding="utf-8")
     for layer in FILES:
+        if layer.name.startswith("requirements-docker-"):      # what a container image installs; not part of the laptop environment
+            continue
         assert f"-r {layer.name}" in text or layer.name == "requirements-serve.txt", f"{layer.name} is not included"

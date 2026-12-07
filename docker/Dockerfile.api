@@ -1,0 +1,34 @@
+# Prediction API (Phase 10) as a container. CPU only. Build from the project root:  docker compose build api
+FROM python:3.12-slim
+
+ENV PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    YOLO_CONFIG_DIR=/tmp/ultralytics \
+    MPLCONFIGDIR=/tmp/matplotlib \
+    ROAD_SIGN_SERVING_CONFIG=configs/serving_docker.yaml
+
+# libgl1 / libglib2.0-0: OpenCV (a dependency of ultralytics) needs them even without a screen
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libgl1 libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# the heavy layers first, so a code change does not download PyTorch again
+RUN pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cpu
+COPY requirements-docker-api.txt .
+RUN pip install -r requirements-docker-api.txt
+
+# only what the service needs: no data, no runs, no registry, no secrets
+COPY src ./src
+COPY configs ./configs
+
+RUN useradd --create-home --uid 10001 app && mkdir -p /logs /models && chown app /logs
+USER app
+
+EXPOSE 8000
+HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"
+
+CMD ["python", "-m", "src.serving.run"]

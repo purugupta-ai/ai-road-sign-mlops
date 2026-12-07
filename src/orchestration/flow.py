@@ -17,6 +17,7 @@ from prefect import flow, get_run_logger, task
 from src.orchestration import kaggle_runner as kr
 from src.orchestration import pipeline as pl
 from src.tracking.mlflow_utils import default_uri, load_settings
+from src.orchestration import reports
 from src.validation.common import resolve, write_text_atomic
 
 
@@ -91,4 +92,5 @@ def training_flow(profile: str = "smoke", outputs_dir: str = "", tag: str = "", 
             evaluate_task(arch, seed, str(outputs), tag)
     report = summary_task(tag, seeds, positive)
     print(f"Summary: {report}")
+    reports.publish(report, f"training-{tag}", "training summary")
     return report

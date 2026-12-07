@@ -1,0 +1,29 @@
+# Serving settings (Phase 10). The model itself comes from the MLflow registry, not from a path in this file.
+registry:
+  tracking_uri: ""                 # empty = the project's MLflow store (mlflow/mlflow.db)
+  models:
+    arch1: "road-sign-arch1-yolo26s"
+    arch2: "road-sign-arch2-two-stage"
+  default_alias: "production"      # the version that is served by default
+  other_aliases: ["challenger"]    # versions that can be asked for with ?model=challenger
+  cache_dir: "runs/serving_cache"  # downloaded model versions (a version is fetched once)
+server:
+  host: "127.0.0.1"                # use 0.0.0.0 inside Docker
+  port: 8000
+device: "cpu"                      # "cpu" or "cuda"
+warmup: true                       # one throw-away prediction at start and after a reload, so the first real request is fast
+limits:
+  max_upload_mb: 15
+  max_batch_files: 30              # pictures in one /predict/batch request
+  max_megapixels: 40               # larger pictures are refused (protects memory)
+  min_side_px: 32
+  allowed_types: ["image/jpeg", "image/png", "image/webp", "image/bmp"]
+cors_origins:                      # browsers may call the API from these pages (Streamlit, a React dev server)
+  - "http://localhost:8501"
+  - "http://127.0.0.1:8501"
+  - "http://localhost:5173"
+  - "http://127.0.0.1:5173"
+api_key_env: "ROAD_SIGN_API_KEY"   # when this environment variable is set, /predict and /reload need the header X-API-Key
+prediction_log:
+  dir: "logs/predictions"          # one JSON line per prediction, one file per day (read by the Phase 13 monitoring)
+  save_images: false               # true keeps every uploaded picture next to the log (privacy: off by default)

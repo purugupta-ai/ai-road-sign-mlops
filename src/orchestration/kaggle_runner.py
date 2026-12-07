@@ -177,14 +177,23 @@ def ensure_dataset(api, username: str, slug: str, title: str, package: dict, wor
 
 # ----------------------------------------------------------------------- jobs and kernel
 def build_jobs(profile: dict, mcfg: dict) -> list[dict]:
-    """The training jobs of a profile: for every seed, architecture 1, the architecture 2 detector and the classifier."""
-    jobs = []
+    """The training jobs of a profile: for every seed, architecture 1, the architecture 2 detector and the classifier.
+
+    A profile may set imgsz (detector image size; the run names then carry it) and detectors_only (no classifier job:
+    a tuning run reuses the classifier of the base run, because crops do not depend on the detector's image size)."""
+    from src.orchestration.pipeline import run_names
+    jobs, imgsz = [], profile.get("imgsz")
     for seed in profile["seeds"]:
-        for arch, label in ((1, "arch1_yolo26s_2class"), (2, "arch2_yolo26s_1class")):
-            jobs.append({"kind": "detector", "arch": arch, "seed": seed, "name": f"{label}_seed{seed}",
-                         "epochs": profile.get("detector_epochs"), "fraction": profile.get("fraction", 1.0)})
-        jobs.append({"kind": "classifier", "arch": 2, "seed": seed, "name": f"arch2_convnext_tiny_seed{seed}",
-                     "epochs": profile.get("classifier_epochs")})
+        names = run_names(seed, imgsz)
+        for arch in (1, 2):
+            job = {"kind": "detector", "arch": arch, "seed": seed, "name": names[f"arch{arch}"],
+                   "epochs": profile.get("detector_epochs"), "fraction": profile.get("fraction", 1.0)}
+            if imgsz:
+                job["imgsz"] = int(imgsz)
+            jobs.append(job)
+        if not profile.get("detectors_only"):
+            jobs.append({"kind": "classifier", "arch": 2, "seed": seed, "name": names["classifier"],
+                         "epochs": profile.get("classifier_epochs")})
     return jobs
 
 

@@ -63,3 +63,14 @@ runs/
 
 mlflow/
 runs/
+
+# ---------- Phase 9-13: generated state, never commit ----------
+docker/state/
+artifacts/monitoring/
+kaggle.json
+.kaggle/
+*.db
+*.sqlite
+*.jsonl
+*.vhdx
+.streamlit/secrets.toml

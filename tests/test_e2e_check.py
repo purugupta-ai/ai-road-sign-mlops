@@ -1,0 +1,124 @@
+import json
+
+from scripts import e2e_check as e2e
+
+URLS = e2e.DEFAULT_URLS
+PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 20
+
+
+def fake_stack(down=(), broken=None):
+    """A stand-in for the real services: maps url to an answer, raises Unreachable for services that are 'down'."""
+    broken = broken or {}
+
+    def request(method, url, data=None, headers=None, timeout=0):
+        for service in down:
+            if url.startswith(URLS[service]):
+                raise e2e.Unreachable("connection refused")
+        if url in broken:
+            return broken[url]
+        path = url.split("/", 3)[3]
+        path = "/" + path
+        table = {
+            ("api", "GET", "/health"): (200, {"status": "alive"}),
+            ("api", "GET", "/ready"): (200, {"status": "ready"}),
+            ("api", "GET", "/models"): (200, {"production": {"loaded": True, "registered_model": "m1", "version": "1"},
+                                              "challenger": {"loaded": True, "registered_model": "m2", "version": "1"}}),
+            ("api", "POST", "/predict"): (200, {"detections": [], "count": 0, "seconds": 0.1}),
+            ("api", "POST", "/predict/batch"): (200, {"images": 2, "failed": 0}),
+            ("api", "GET", "/metrics"): (200, "roadsign_predict_seconds_count 3"),
+            ("mlflow", "GET", "/health"): (200, "OK"),
+            ("prefect", "GET", "/api/health"): (200, "true"),
+            ("prometheus", "GET", "/-/ready"): (200, "ready"),
+            ("prometheus", "GET", "/api/v1/targets"): (200, {"data": {"activeTargets": [
+                {"labels": {"job": "road-sign-api"}, "health": "up"}, {"labels": {"job": "pushgateway"}, "health": "up"}]}}),
+            ("prometheus", "GET", "/api/v1/rules"): (200, {"data": {"groups": [{"rules": [1, 2, 3, 4, 5, 6]}]}}),
+            ("alertmanager", "GET", "/-/healthy"): (200, "OK"),
+            ("grafana", "GET", "/api/health"): (200, {"database": "ok"}),
+            ("pushgateway", "GET", "/metrics"): (200, "roadsign_drift_status 2"),
+            ("dashboard", "GET", "/_stcore/health"): (200, "ok"),
+        }
+        service = next(s for s, base in URLS.items() if url.startswith(base))
+        route = path.split("?")[0]
+        if service == "mlflow" and route.endswith("registered-models/get"):
+            name = url.split("name=")[1]
+            alias = "production" if "arch1" in name else "challenger"
+            return 200, json.dumps({"registered_model": {"aliases": [{"alias": alias, "version": "1"}]}}).encode()
+        if service == "api" and route == "/predict/image":
+            return 200, PNG
+        status, body = table[(service, method, route)]
+        return status, (json.dumps(body) if isinstance(body, dict) else body).encode()
+    return request
+
+
+def run(tmp_path, down=(), broken=None, require_all=False):
+    (tmp_path / "runs" / "serving_cache").mkdir(parents=True)
+    (tmp_path / "runs" / "serving_cache" / "aliases.json").write_text("{}")
+    return e2e.Checker(URLS, request=fake_stack(down, broken), picture=b"jpeg", root=tmp_path, require_all=require_all).run()
+
+
+def by_name(results):
+    return {r.name: r for r in results}
+
+
+def test_everything_running_passes(tmp_path):
+    results = run(tmp_path)
+    failed = [r for r in results if r.status == "FAIL"]
+    assert not failed, failed
+    names = by_name(results)
+    assert names["api: /predict/image returns a picture"].status == "PASS"
+    assert names["mlflow: registry has road-sign-arch1-yolo26s with the alias 'production'"].status == "PASS"
+
+
+def test_a_stopped_optional_group_is_skipped_not_failed(tmp_path):
+    results = run(tmp_path, down=("grafana", "prometheus", "alertmanager", "pushgateway"))
+    skipped = {r.name for r in results if r.status == "SKIP"}
+    assert {"grafana: reachable", "prometheus: reachable", "alertmanager: reachable", "pushgateway: reachable"} <= skipped
+    assert not [r for r in results if r.status == "FAIL"]
+    assert "--profile monitoring" in by_name(results)["grafana: reachable"].detail
+
+
+def test_require_all_turns_a_stopped_group_into_a_failure(tmp_path):
+    results = run(tmp_path, down=("mlflow",), require_all=True)
+    assert by_name(results)["mlflow: reachable"].status == "FAIL"
+
+
+def test_a_stopped_api_is_always_a_failure(tmp_path):
+    results = run(tmp_path, down=("api",))
+    assert by_name(results)["api: reachable"].status == "FAIL"
+
+
+def test_a_model_without_its_alias_fails(tmp_path):
+    url = URLS["mlflow"] + "/api/2.0/mlflow/registered-models/get?name=road-sign-arch1-yolo26s"
+    results = run(tmp_path, broken={url: (200, json.dumps({"registered_model": {"aliases": []}}).encode())})
+    assert by_name(results)["mlflow: registry has road-sign-arch1-yolo26s with the alias 'production'"].status == "FAIL"
+
+
+def test_not_ready_api_is_reported_with_the_reason(tmp_path):
+    results = run(tmp_path, broken={URLS["api"] + "/ready": (503, json.dumps({"detail": "export the bundle first"}).encode())})
+    ready = by_name(results)["api: a model is loaded (ready)"]
+    assert ready.status == "FAIL" and "export the bundle" in ready.detail
+
+
+def test_prometheus_target_down_fails(tmp_path):
+    body = {"data": {"activeTargets": [{"labels": {"job": "road-sign-api"}, "health": "down"}, {"labels": {"job": "pushgateway"}, "health": "up"}]}}
+    results = run(tmp_path, broken={URLS["prometheus"] + "/api/v1/targets": (200, json.dumps(body).encode())})
+    assert by_name(results)["prometheus: it collects from the API and the Pushgateway"].status == "FAIL"
+
+
+def test_missing_bundle_fails_and_report_renders(tmp_path):
+    results = e2e.Checker(URLS, request=fake_stack(), picture=None, root=tmp_path).run()
+    assert by_name(results)["the exported model bundle exists"].status == "FAIL"
+    text = e2e.render(results)
+    assert "failed" in text and "passed" in text
+
+
+def test_multipart_body_has_each_file():
+    body, content_type = e2e.multipart([("files", "a.jpg", b"AAA"), ("files", "b.jpg", b"BBB")])
+    boundary = content_type.split("boundary=")[1].encode()
+    assert body.count(b"--" + boundary) == 3 and b"AAA" in body and b"BBB" in body
+
+
+def test_the_sample_picture_is_a_valid_jpeg():
+    from PIL import Image
+    import io
+    assert Image.open(io.BytesIO(e2e.sample_picture())).size == (640, 480)

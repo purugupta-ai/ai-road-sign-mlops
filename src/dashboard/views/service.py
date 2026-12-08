@@ -43,4 +43,12 @@ if st.button("Reload models from the registry", help="Use after a new model is p
             st.success(f"{alias}: loaded {done['architecture']} version {done['version']}")
 st.markdown("#### Tools")
 links = cfg["links"]
-st.markdown(f"- [API documentation]({links['api_docs']})\n- [MLflow: experiments and registry]({links['mlflow']})\n- [Prefect: pipeline runs]({links['prefect']})")
+st.markdown("\n".join([
+    f"- [API documentation]({links['api_docs']}): try the prediction service by hand",
+    f"- [MLflow]({links['mlflow']}): experiments, runs and the model registry",
+    f"- [Prefect]({links['prefect']}): pipeline runs, deployments and retraining approvals",
+    f"- [Grafana]({links['grafana']}): live charts of the service and the model (user admin)",
+    f"- [Prometheus]({links['prometheus']}): collected numbers and alert rules",
+    f"- [Alertmanager]({links['alertmanager']}): alerts that are firing",
+]))
+st.caption("Grafana, Prometheus and Alertmanager run only when the monitoring group is started (scripts/start_all.ps1).")

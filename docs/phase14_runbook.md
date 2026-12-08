@@ -1,0 +1,42 @@
+# Phase 14 - CI/CD and the final end-to-end check
+
+## What runs on GitHub (nothing on your laptop)
+| Workflow | When | What it does |
+|---|---|---|
+| **CI** (`.github/workflows/ci.yml`) | every push to `main`, every pull request | installs the project on a clean Linux machine (CPU PyTorch), checks the syntax, runs the whole test suite; a second job scans the code *and its history* for passwords and API keys |
+| **Docker** (`.github/workflows/docker.yml`) | pushes to `main`, pull requests that touch Docker files, tags `v*` | checks the compose file, Prometheus rules and Alertmanager settings; builds the API and dashboard images and starts each one as a smoke test; **a tag like `v1.0.0` also publishes both images** to GitHub's container registry (`ghcr.io/<you>/<repo>/api` and `/dashboard`) |
+| **Dependabot** (`.github/dependabot.yml`) | weekly | opens pull requests that update the GitHub Actions and the Docker base images; nothing changes until you merge them |
+
+The clean machine has **no data, no model files and no keys**. That is on purpose: it proves the project can be rebuilt from the repository alone. The images contain only code; the model bundle stays on your laptop (`runs/serving_cache`) and is mounted into the API container.
+
+## Install
+```powershell
+cd D:\AI_Road_Sign_MLOps_Fresh
+.\.venv\Scripts\Activate.ps1
+Expand-Archive -Path "$env:USERPROFILE\Downloads\phase14_cicd.zip" -DestinationPath . -Force
+python -m pytest -q tests/test_cicd.py tests/test_e2e_check.py tests/test_dashboard.py tests/test_docker.py
+git add .
+git commit -m "Phase 14: GitHub Actions (CI, Docker build and smoke test, secret scan), start/stop scripts, end-to-end check"
+git push
+```
+Open `https://github.com/<you>/ai-road-sign-mlops/actions`. A yellow dot means running, a green tick passed, a red cross failed (click it, then the red step, to read why). The first run takes 10 to 20 minutes because it downloads PyTorch; later runs reuse a cache.
+
+## Publish the images (a release)
+```powershell
+git tag v1.0.0
+git push origin v1.0.0
+```
+When the Docker workflow turns green the images are under your repository's **Packages**. Pull one with `docker pull ghcr.io/<you>/ai-road-sign-mlops/api:v1.0.0`.
+
+## Start, stop, check (on your laptop)
+```powershell
+.\scripts\start_all.ps1            # starts everything, waits until healthy, opens all the pages
+python scripts\e2e_check.py        # one line per part: PASS, FAIL or SKIP
+.\scripts\stop_all.ps1             # stop (data kept); add -Down to remove the containers too
+```
+`e2e_check.py` sends test pictures through the production and challenger models (one picture as JSON, one as an annotated image, and a batch of two), reads the MLflow registry aliases, asks Prometheus whether it collects from the API, whether the alert rules are loaded, whether Grafana, Alertmanager, Prefect and the dashboard are healthy, and whether the monitoring result reached the Pushgateway. A stopped group is shown as SKIP, or FAIL with `--require-all`.
+
+## Things to know
+- The secret scan reads the whole history. If it flags something that is not a secret (a sample string in a test, say), open the failed step; it names the file and commit. Tell me before changing anything.
+- Pull requests from other people never get access to your secrets; this project uses none (the Kaggle and Roboflow keys stay in your local `.env`). Training on Kaggle and the daily monitoring check run from your laptop through Prefect, not from GitHub.
+- The CI machine cannot run the heavy parts (training, the 153-picture reference); those are covered by the unit tests with small fake data.

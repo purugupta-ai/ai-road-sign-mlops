@@ -1,0 +1,135 @@
+# Docker: check the compose file and the monitoring settings, build both images and start them as a smoke test.
+# A tag that starts with "v" (for example v1.0.0) also publishes the images to GitHub's container registry (CD).
+name: Docker
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - "docker/**"
+      - "docker-compose.yml"
+      - "requirements-docker-*.txt"
+      - "src/**"
+      - "configs/**"
+      - ".github/workflows/docker.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Check compose and monitoring settings
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: docker compose file is valid (all groups)
+        run: docker compose --profile monitoring --profile mlops config --quiet
+
+      - name: Prometheus configuration and alert rules
+        run: |
+          docker run --rm --entrypoint promtool -v "$PWD/docker/monitoring:/etc/prometheus:ro" \
+            prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
+          docker run --rm --entrypoint promtool -v "$PWD/docker/monitoring:/etc/prometheus:ro" \
+            prom/prometheus:v3.5.0 check rules /etc/prometheus/alerts.yml
+
+      - name: Alertmanager configuration
+        run: |
+          docker run --rm --entrypoint amtool -v "$PWD/docker/monitoring:/cfg:ro" \
+            prom/alertmanager:v0.28.1 check-config /cfg/alertmanager.yml
+
+  build:
+    name: Build and start ${{ matrix.service }}
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - service: api
+            dockerfile: docker/Dockerfile.api
+          - service: dashboard
+            dockerfile: docker/Dockerfile.dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build the image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          load: true
+          tags: road-sign-${{ matrix.service }}:ci
+          cache-from: type=gha,scope=${{ matrix.service }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.service }}
+
+      - name: Smoke test, API (starts without a model and says so)
+        if: matrix.service == 'api'
+        run: |
+          docker run -d --name smoke -p 8000:8000 road-sign-api:ci
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:8000/health && break; sleep 3; done
+          curl -fsS http://127.0.0.1:8000/health | grep -q alive
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/ready)" = "503"
+          curl -fsS http://127.0.0.1:8000/metrics | grep -q roadsign_
+          curl -fsS http://127.0.0.1:8000/openapi.json | grep -q '/predict'
+
+      - name: Smoke test, dashboard
+        if: matrix.service == 'dashboard'
+        run: |
+          docker run -d --name smoke -p 8501:8501 road-sign-dashboard:ci
+          for i in $(seq 1 40); do curl -fsS http://127.0.0.1:8501/_stcore/health && break; sleep 3; done
+          curl -fsS http://127.0.0.1:8501/_stcore/health | grep -q ok
+
+      - name: Container log (if something failed)
+        if: failure()
+        run: docker logs smoke || true
+
+  publish:
+    name: Publish images (tags only)
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      matrix:
+        include:
+          - service: api
+            dockerfile: docker/Dockerfile.api
+          - service: dashboard
+            dockerfile: docker/Dockerfile.dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}/${{ matrix.service }}
+          tags: |
+            type=ref,event=tag
+            type=raw,value=latest
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ${{ matrix.dockerfile }}
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha,scope=${{ matrix.service }}

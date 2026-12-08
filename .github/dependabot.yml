@@ -1,0 +1,11 @@
+# Weekly pull requests that update the tools this project depends on. Nothing changes until you merge them.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: "/docker"
+    schedule:
+      interval: weekly

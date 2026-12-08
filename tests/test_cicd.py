@@ -83,3 +83,13 @@ def test_helper_scripts_exist_and_never_delete_volumes():
 def test_dependabot_is_valid():
     config = yaml.safe_load((ROOT / ".github" / "dependabot.yml").read_text())
     assert {u["package-ecosystem"] for u in config["updates"]} == {"github-actions", "docker"}
+
+
+def test_the_scripts_start_and_stop_the_pipeline_worker_and_the_autostart_is_optional():
+    start = (ROOT / "scripts" / "start_all.ps1").read_text(encoding="utf-8")
+    stop = (ROOT / "scripts" / "stop_all.ps1").read_text(encoding="utf-8")
+    assert "src.orchestration.worker start" in start and "-NoPipeline" in start and "-WaitForDocker" in start
+    assert "src.orchestration.worker stop" in stop
+    install = (ROOT / "scripts" / "install_autostart.ps1").read_text(encoding="utf-8")
+    assert "Register-ScheduledTask" in install and "-WaitForDocker" in install and "RoadSignMLOps" in install
+    assert "Unregister-ScheduledTask" in (ROOT / "scripts" / "uninstall_autostart.ps1").read_text(encoding="utf-8")

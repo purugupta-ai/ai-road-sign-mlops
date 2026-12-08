@@ -1,17 +1,27 @@
 # Starts the whole stack (API, dashboard, MLflow, Prefect, Prometheus, Grafana, Alertmanager, Pushgateway),
-# waits until the API and the dashboard are healthy and opens the pages in your browser.
+# waits until the API and the dashboard are healthy, starts the pipeline worker (what runs the Prefect "Run" buttons and
+# the schedules) in the background and opens the pages in your browser.
 #
-#   .\scripts\start_all.ps1              everything
-#   .\scripts\start_all.ps1 -CoreOnly    only the API and the dashboard
-#   .\scripts\start_all.ps1 -NoBrowser   do not open the pages
-param([switch]$CoreOnly, [switch]$NoBrowser)
+#   .\scripts\start_all.ps1                everything
+#   .\scripts\start_all.ps1 -CoreOnly      only the API and the dashboard
+#   .\scripts\start_all.ps1 -NoPipeline    everything except the pipeline worker
+#   .\scripts\start_all.ps1 -NoBrowser     do not open the pages
+#   .\scripts\start_all.ps1 -WaitForDocker wait (up to 5 minutes) for Docker Desktop to be ready instead of stopping (used at login)
+param([switch]$CoreOnly, [switch]$NoBrowser, [switch]$NoPipeline, [switch]$WaitForDocker)
 
 Set-Location (Split-Path -Parent $PSScriptRoot)
+$python = Join-Path (Get-Location) ".venv\Scripts\python.exe"
+if (-not (Test-Path $python)) { $python = "python" }
 
-docker info *> $null
-if ($LASTEXITCODE -ne 0) {
-    Write-Host "Docker is not running. Open Docker Desktop, wait for the green 'Engine running', then run this again." -ForegroundColor Yellow
-    exit 1
+$dockerDeadline = (Get-Date).AddMinutes(5)
+while ($true) {
+    docker info *> $null
+    if ($LASTEXITCODE -eq 0) { break }
+    if (-not $WaitForDocker -or (Get-Date) -gt $dockerDeadline) {
+        Write-Host "Docker is not running. Open Docker Desktop, wait for the green 'Engine running', then run this again." -ForegroundColor Yellow
+        exit 1
+    }
+    Start-Sleep -Seconds 10
 }
 if (-not (Test-Path "runs\serving_cache\aliases.json")) {
     Write-Host "The model bundle is missing, so the API will start without a model." -ForegroundColor Yellow
@@ -36,6 +46,12 @@ docker compose @groups ps
 if (-not $healthy) {
     Write-Host "The API or the dashboard is not healthy yet. Check:  docker compose logs api dashboard" -ForegroundColor Yellow
     exit 1
+}
+
+if (-not $CoreOnly -and -not $NoPipeline) {
+    Write-Host ""
+    Write-Host "Starting the pipeline worker (Prefect Run buttons and schedules)..."
+    & $python -m src.orchestration.worker start
 }
 
 $pages = [ordered]@{

@@ -27,6 +27,7 @@ DEFAULT_URLS = {
     "prefect": "http://127.0.0.1:4200", "prometheus": "http://127.0.0.1:9090", "alertmanager": "http://127.0.0.1:9094",
     "grafana": "http://127.0.0.1:3000", "pushgateway": "http://127.0.0.1:9091",
 }
+EXPECTED_DEPLOYMENTS = {"full-pipeline", "weekly-check", "data", "compare", "tune-imgsz", "monitoring-check", "register"}
 MODEL_NAMES = {"production": "road-sign-arch1-yolo26s", "challenger": "road-sign-arch2-two-stage"}
 GROUP = {"api": "core", "dashboard": "core", "mlflow": "mlops", "prefect": "mlops",
          "prometheus": "monitoring", "alertmanager": "monitoring", "grafana": "monitoring", "pushgateway": "monitoring"}
@@ -101,9 +102,14 @@ class Checker:
         except Unreachable as error:
             self.down.add(service)
             state = "FAIL" if (self.require_all or GROUP[service] == "core") else "SKIP"
-            hint = f"cannot be reached ({error}); start it with: docker compose " + ("" if GROUP[service] == "core" else f"--profile {GROUP[service]} ") + "up -d"
+            hint = f"did not answer ({error}); if it is still starting, wait a minute and run the check again; otherwise start it with: docker compose " + ("" if GROUP[service] == "core" else f"--profile {GROUP[service]} ") + "up -d"
             self.results.append(Result(GROUP[service], f"{service}: reachable", state, hint))
             return None
+
+    def call_pair(self, service: str, method: str, path: str, **kwargs):
+        """Like call, but always returns (status, body): (None, b"") when the service did not answer, so a slow answer cannot crash the check."""
+        answer = self.call(service, method, path, **kwargs)
+        return answer if answer is not None else (None, b"")
 
     def get_json(self, service: str, path: str):
         answer = self.call(service, "GET", path)
@@ -133,7 +139,7 @@ class Checker:
             if alias not in loaded:
                 continue
             payload, content_type = multipart([("file", "check.jpg", self.picture)])
-            status, raw = self.call("api", "POST", f"/predict?model={alias}", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"})
+            status, raw = self.call_pair("api", "POST", f"/predict?model={alias}", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"}, timeout=300)
             try:
                 answer = json_of(raw)
             except (ValueError, UnicodeDecodeError):
@@ -141,16 +147,16 @@ class Checker:
             self.add("api", f"{alias}: /predict answers", status == 200 and isinstance(answer.get("detections"), list),
                      f"{answer.get('count', '?')} signs in {answer.get('seconds', '?')} s" if status == 200 else f"HTTP {status}: {answer.get('detail', '')}")
         payload, content_type = multipart([("file", "check.jpg", self.picture)])
-        status, raw = self.call("api", "POST", "/predict/image", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"})
+        status, raw = self.call_pair("api", "POST", "/predict/image", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"}, timeout=300)
         self.add("api", "/predict/image returns a picture", status == 200 and raw[:8] == b"\x89PNG\r\n\x1a\n", f"HTTP {status}")
         payload, content_type = multipart([("files", "a.jpg", self.picture), ("files", "b.jpg", self.picture)])
-        status, raw = self.call("api", "POST", "/predict/batch", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"})
+        status, raw = self.call_pair("api", "POST", "/predict/batch", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"}, timeout=300)
         try:
             batch = json_of(raw)
         except (ValueError, UnicodeDecodeError):
             batch = {}
         self.add("api", "/predict/batch handles two pictures", status == 200 and batch.get("images") == 2 and batch.get("failed") == 0, f"HTTP {status}")
-        status, raw = self.call("api", "GET", "/metrics")
+        status, raw = self.call_pair("api", "GET", "/metrics")
         self.add("api", "/metrics is served", status == 200 and (b"roadsign_detections_total" in raw or b"roadsign_predict_seconds" in raw), f"HTTP {status}")
 
     def dashboard(self) -> None:
@@ -172,8 +178,27 @@ class Checker:
 
     def prefect(self) -> None:
         answer = self.call("prefect", "GET", "/api/health")
-        if answer:
-            self.add("prefect", "health", answer[0] == 200 and answer[1].strip() == b"true", f"HTTP {answer[0]}")
+        if not answer:
+            return
+        self.add("prefect", "health", answer[0] == 200 and answer[1].strip() == b"true", f"HTTP {answer[0]}")
+        status, raw = self.call("prefect", "POST", "/api/deployments/filter", data=b"{}", headers={"Content-Type": "application/json"})
+        try:
+            names = {d["name"] for d in json_of(raw)}
+        except (ValueError, UnicodeDecodeError, TypeError, KeyError):
+            names = set()
+        missing = sorted(EXPECTED_DEPLOYMENTS - names)
+        if not missing:
+            self.add("prefect", "the Run buttons (deployments) are published", True, f"{len(EXPECTED_DEPLOYMENTS)} deployments")
+        else:
+            state = "FAIL" if self.require_all else "SKIP"
+            self.results.append(Result("mlops", "prefect: the Run buttons (deployments) are published", state,
+                                       f"missing: {', '.join(missing)}; start the pipeline worker: python -m src.orchestration.worker start"))
+        try:
+            fresh = time.time() - float((self.root / "runs" / "deployments_heartbeat.txt").read_text(encoding="utf-8")) < 90
+        except (OSError, ValueError):
+            fresh = False
+        state = "PASS" if fresh else ("FAIL" if self.require_all else "SKIP")
+        self.results.append(Result("mlops", "pipeline worker: running (it runs the buttons and the schedules)", state, "" if fresh else "python -m src.orchestration.worker start"))
 
     def prometheus(self) -> None:
         answer = self.call("prometheus", "GET", "/-/ready")

@@ -36,6 +36,24 @@ python scripts\e2e_check.py        # one line per part: PASS, FAIL or SKIP
 ```
 `e2e_check.py` sends test pictures through the production and challenger models (one picture as JSON, one as an annotated image, and a batch of two), reads the MLflow registry aliases, asks Prometheus whether it collects from the API, whether the alert rules are loaded, whether Grafana, Alertmanager, Prefect and the dashboard are healthy, and whether the monitoring result reached the Pushgateway. A stopped group is shown as SKIP, or FAIL with `--require-all`.
 
+## The pipeline worker (Prefect Run buttons and schedules)
+The Prefect in Docker is the control board (history, Run buttons, approvals). The program that does the work when a button is pressed, and that
+carries the weekly data check and the daily monitoring check, runs **on the laptop** because the flows need your Kaggle key, the data and the MLflow store.
+`start_all.ps1` starts it in the background (no window) once Prefect answers; `stop_all.ps1` stops it.
+```powershell
+python -m src.orchestration.worker status      # running or not
+python -m src.orchestration.worker start       # start it by hand (does nothing if it already runs)
+python -m src.orchestration.worker stop
+```
+Its output is in `logs\deployments.out.log` and `logs\deployments.err.log`. Schedules only run while the laptop is on and the worker is running.
+Do not run the old laptop Prefect (`python -m src.orchestration.dashboards`) at the same time: it uses the same port 4200.
+
+### Start everything by itself at sign-in (optional)
+```powershell
+.\scripts\install_autostart.ps1        # one minute after you sign in: Docker stack + worker (also turn on "Start Docker Desktop when you sign in")
+.\scripts\uninstall_autostart.ps1      # switch it off again
+```
+
 ## Things to know
 - The secret scan reads the whole history. If it flags something that is not a secret (a sample string in a test, say), open the failed step; it names the file and commit. Tell me before changing anything.
 - Pull requests from other people never get access to your secrets; this project uses none (the Kaggle and Roboflow keys stay in your local `.env`). Training on Kaggle and the daily monitoring check run from your laptop through Prefect, not from GitHub.

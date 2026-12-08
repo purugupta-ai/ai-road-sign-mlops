@@ -23,8 +23,8 @@ Write-Host "Starting the containers..."
 docker compose @groups up -d
 if ($LASTEXITCODE -ne 0) { Write-Host "docker compose failed, see the message above." -ForegroundColor Red; exit 1 }
 
-Write-Host "Waiting for the API and the dashboard (up to 3 minutes)..."
-$deadline = (Get-Date).AddMinutes(3)
+Write-Host "Waiting for the API and the dashboard (up to 6 minutes; the models load slowly after a restart)..."
+$deadline = (Get-Date).AddMinutes(6)
 $healthy = $false
 while ((Get-Date) -lt $deadline) {
     $api = docker inspect -f "{{.State.Health.Status}}" road-sign-api-1 2>$null

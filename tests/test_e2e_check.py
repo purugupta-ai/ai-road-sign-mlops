@@ -122,3 +122,16 @@ def test_the_sample_picture_is_a_valid_jpeg():
     from PIL import Image
     import io
     assert Image.open(io.BytesIO(e2e.sample_picture())).size == (640, 480)
+
+
+def test_every_prediction_the_check_sends_is_marked_as_test_traffic(tmp_path):
+    seen = []
+    stack = fake_stack()
+
+    def recording(method, url, data=None, headers=None, timeout=0):
+        if method == "POST":
+            seen.append((url, (headers or {}).get("X-Test-Traffic")))
+        return stack(method, url, data=data, headers=headers, timeout=timeout)
+    (tmp_path / "runs" / "serving_cache").mkdir(parents=True)
+    e2e.Checker(URLS, request=recording, picture=b"jpeg", root=tmp_path).run()
+    assert len(seen) == 4 and all(flag == "1" for _, flag in seen), seen

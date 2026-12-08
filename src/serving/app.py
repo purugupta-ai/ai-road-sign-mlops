@@ -165,8 +165,13 @@ def create_app(settings: dict | None = None, data_cfg: dict | None = None, loade
                 out[alias] = {"loaded": False, "reason": error.detail}
         return out
 
-    async def run_prediction(file: UploadFile, model: str | None, conf: float | None):
-        """Shared by /predict and /predict/image: validate, prepare, predict, log. Returns (body, upload bytes)."""
+    def is_test(value: str | None) -> bool:
+        return (value or "").strip().lower() in ("1", "true", "yes")
+
+    async def run_prediction(file: UploadFile, model: str | None, conf: float | None, test: bool = False):
+        """Shared by /predict and /predict/image: validate, prepare, predict, log. Returns (body, upload bytes).
+        Test traffic (header X-Test-Traffic: 1, sent by scripts/e2e_check.py) is answered normally but is not logged and not
+        counted in the detection metrics, so it never shows up as drift."""
         request_id = uuid.uuid4().hex[:12]
         if file.content_type not in limits["allowed_types"]:
             service.metrics.rejected.labels("type").inc()
@@ -187,9 +192,10 @@ def create_app(settings: dict | None = None, data_cfg: dict | None = None, loade
         seconds = time.time() - started
         dx, dy = prepared.offset
         detections = [{**d, "box": [d["box"][0] + dx, d["box"][1] + dy, d["box"][2] + dx, d["box"][3] + dy]} for d in result["detections"]]
-        service.metrics.observe(loaded.arch, seconds, detections)
         used_conf = loaded.operating_confidence if conf is None else conf
-        service.prediction_log.write({
+        if not test:
+            service.metrics.observe(loaded.arch, seconds, detections)
+        (service.prediction_log.write if not test else lambda *_: None)({
             "request_id": request_id, "model": loaded.name, "version": loaded.version, "alias": loaded.alias, "architecture": loaded.arch,
             "confidence_used": used_conf, "image_sha256": PredictionLog.digest(data), "image_size": list(prepared.upright_size),
             "bars_cut": prepared.bars_cut, "seconds": round(seconds, 3), "unclassified_small": result["unclassified_small"],
@@ -200,15 +206,18 @@ def create_app(settings: dict | None = None, data_cfg: dict | None = None, loade
                                                         "black_bars_cut": prepared.bars_cut, "note": prepared.note},
                 "seconds": round(seconds, 3), "count": len(detections), "unclassified_small": result["unclassified_small"],
                 "detections": detections}
+        if test:
+            body["test_traffic"] = True
         return body, data
 
     @app.post("/predict", tags=["predict"], dependencies=[Depends(require_key)])
     async def predict(file: UploadFile = File(..., description="a JPEG, PNG, WEBP or BMP picture"),
                       model: str = Query(default=None, description="production (default) or challenger"),
                       conf: float = Query(default=None, ge=0.01, le=0.99, description="override the model's operating confidence"),
-                      draw: bool = Query(default=False, description="also return the picture with the boxes drawn (base64 PNG, for programs)")):
+                      draw: bool = Query(default=False, description="also return the picture with the boxes drawn (base64 PNG, for programs)"),
+                      x_test_traffic: str | None = Header(default=None, description="1 = a test picture: answered normally, but not logged and not counted by monitoring")):
         """JSON result. To look at the picture with boxes, use POST /predict/image."""
-        body, data = await run_prediction(file, model, conf)
+        body, data = await run_prediction(file, model, conf, is_test(x_test_traffic))
         if draw:
             upright = preprocess.load_upright_rgb(io.BytesIO(data))
             body["annotated_png_base64"] = base64.b64encode(draw_boxes(upright, body["detections"])).decode()
@@ -218,9 +227,10 @@ def create_app(settings: dict | None = None, data_cfg: dict | None = None, loade
               responses={200: {"content": {"image/png": {}}, "description": "the picture with the signs boxed and labelled"}})
     async def predict_image(file: UploadFile = File(..., description="a JPEG, PNG, WEBP or BMP picture"),
                             model: str = Query(default=None, description="production (default) or challenger"),
-                            conf: float = Query(default=None, ge=0.01, le=0.99, description="override the model's operating confidence")):
+                            conf: float = Query(default=None, ge=0.01, le=0.99, description="override the model's operating confidence"),
+                            x_test_traffic: str | None = Header(default=None, description="1 = a test picture: not logged, not counted by monitoring")):
         """The uploaded picture with a box and label on every sign (Reflective teal-green, Non-Reflective orange-red). Shows as an image."""
-        body, data = await run_prediction(file, model, conf)
+        body, data = await run_prediction(file, model, conf, is_test(x_test_traffic))
         upright = preprocess.load_upright_rgb(io.BytesIO(data))
         headers = {"X-Request-Id": body["request_id"], "X-Sign-Count": str(body["count"]), "X-Seconds": str(body["seconds"])}
         return Response(draw_boxes(upright, body["detections"]), media_type="image/png", headers=headers)
@@ -228,7 +238,8 @@ def create_app(settings: dict | None = None, data_cfg: dict | None = None, loade
     @app.post("/predict/batch", tags=["predict"], dependencies=[Depends(require_key)])
     async def predict_batch(files: list[UploadFile] = File(..., description="several JPEG, PNG, WEBP or BMP pictures"),
                             model: str = Query(default=None, description="production (default) or challenger"),
-                            conf: float = Query(default=None, ge=0.01, le=0.99, description="override the model's operating confidence")):
+                            conf: float = Query(default=None, ge=0.01, le=0.99, description="override the model's operating confidence"),
+                            x_test_traffic: str | None = Header(default=None, description="1 = test pictures: not logged, not counted by monitoring")):
         """One result per picture, in the order sent. A picture that cannot be used gets an error entry; the others are still predicted.
         The pictures are predicted one after the other, so keep batches modest (the limit is in configs/serving_config.yaml)."""
         biggest = int(limits.get("max_batch_files", 30))
@@ -237,7 +248,7 @@ def create_app(settings: dict | None = None, data_cfg: dict | None = None, loade
         batch_id, started, results = uuid.uuid4().hex[:12], time.time(), []
         for upload in files:
             try:
-                body, _ = await run_prediction(upload, model, conf)
+                body, _ = await run_prediction(upload, model, conf, is_test(x_test_traffic))
                 body.pop("model", None)
                 results.append({"filename": upload.filename, "ok": True, **body})
             except HTTPException as error:

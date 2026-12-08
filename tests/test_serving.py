@@ -250,3 +250,25 @@ def test_predict_image_answers_with_the_picture_itself(settings):
         assert picture.size == (200, 120)
         assert picture.getpixel((30, 20)) == (216, 90, 48)                  # the Non-Reflective box edge is orange-red
         assert c.post("/predict/image", files={"file": ("a.txt", b"x", "text/plain")}).status_code == 415
+
+
+def test_test_traffic_is_answered_but_not_logged_or_counted(settings, tmp_path):
+    with client_for(settings) as c:
+        real = post(c).json()
+        test = c.post("/predict", files={"file": ("a.jpg", jpeg(), "image/jpeg")}, headers={"X-Test-Traffic": "1"}).json()
+        batch = c.post("/predict/batch", files=[("files", ("a.jpg", jpeg(), "image/jpeg"))], headers={"X-Test-Traffic": "true"}).json()
+        image = c.post("/predict/image", files={"file": ("a.jpg", jpeg(), "image/jpeg")}, headers={"X-Test-Traffic": "yes"})
+        text = c.get("/metrics").text
+    assert test["count"] == 1 and test["test_traffic"] is True and "test_traffic" not in real
+    assert batch["images"] == 1 and batch["results"][0]["test_traffic"] is True and image.status_code == 200
+    lines = [json.loads(line) for f in (tmp_path / "log").glob("predictions_*.jsonl") for line in f.read_text(encoding="utf-8").splitlines()]
+    assert [r["request_id"] for r in lines] == [real["request_id"]]                  # only the real picture was logged
+    assert 'roadsign_detections_total{architecture="arch1",label="Non-Reflective"} 1.0' in text    # and counted once
+    assert 'roadsign_requests_total{endpoint="/predict",status="200"} 2.0' in text    # requests are still counted for service health
+
+
+def test_any_other_header_value_counts_as_real_traffic(settings, tmp_path):
+    with client_for(settings) as c:
+        body = c.post("/predict", files={"file": ("a.jpg", jpeg(), "image/jpeg")}, headers={"X-Test-Traffic": "0"}).json()
+    assert "test_traffic" not in body
+    assert len(list((tmp_path / "log").glob("predictions_*.jsonl"))) == 1

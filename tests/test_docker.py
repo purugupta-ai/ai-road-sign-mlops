@@ -152,6 +152,8 @@ def test_compose_is_sized_and_locked_down_for_a_small_laptop():
     api = compose["services"]["api"]
     assert "./runs/serving_cache:/models:ro" in api["volumes"] and api["read_only"] is True
     assert compose["services"]["dashboard"]["depends_on"]["api"]["condition"] == "service_healthy"
+    health = compose["services"]["api"]["healthcheck"]
+    assert int(health["start_period"].rstrip("s")) >= 300 and int(health["timeout"].rstrip("s")) >= 10
     assert compose["services"]["dashboard"]["environment"]["ROAD_SIGN_API_URL"] == "http://api:8000"
 
 

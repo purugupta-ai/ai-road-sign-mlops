@@ -4,8 +4,8 @@
     python scripts/e2e_check.py --require-all        # a stopped group counts as a failure, not as "skipped"
     python scripts/e2e_check.py --image some.jpg     # use your own picture for the prediction tests
 
-It only talks to the services over HTTP (and reads a few files), so it changes nothing except that the test
-pictures leave a few lines in the prediction log. The exit code is 0 when nothing failed.
+It only talks to the services over HTTP (and reads a few files). The test pictures carry the header X-Test-Traffic: 1,
+so the API answers them but does not log them or count them in the metrics: they never show up as drift. The exit code is 0 when nothing failed.
 """
 from __future__ import annotations
 
@@ -133,7 +133,7 @@ class Checker:
             if alias not in loaded:
                 continue
             payload, content_type = multipart([("file", "check.jpg", self.picture)])
-            status, raw = self.call("api", "POST", f"/predict?model={alias}", data=payload, headers={"Content-Type": content_type})
+            status, raw = self.call("api", "POST", f"/predict?model={alias}", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"})
             try:
                 answer = json_of(raw)
             except (ValueError, UnicodeDecodeError):
@@ -141,17 +141,17 @@ class Checker:
             self.add("api", f"{alias}: /predict answers", status == 200 and isinstance(answer.get("detections"), list),
                      f"{answer.get('count', '?')} signs in {answer.get('seconds', '?')} s" if status == 200 else f"HTTP {status}: {answer.get('detail', '')}")
         payload, content_type = multipart([("file", "check.jpg", self.picture)])
-        status, raw = self.call("api", "POST", "/predict/image", data=payload, headers={"Content-Type": content_type})
+        status, raw = self.call("api", "POST", "/predict/image", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"})
         self.add("api", "/predict/image returns a picture", status == 200 and raw[:8] == b"\x89PNG\r\n\x1a\n", f"HTTP {status}")
         payload, content_type = multipart([("files", "a.jpg", self.picture), ("files", "b.jpg", self.picture)])
-        status, raw = self.call("api", "POST", "/predict/batch", data=payload, headers={"Content-Type": content_type})
+        status, raw = self.call("api", "POST", "/predict/batch", data=payload, headers={"Content-Type": content_type, "X-Test-Traffic": "1"})
         try:
             batch = json_of(raw)
         except (ValueError, UnicodeDecodeError):
             batch = {}
         self.add("api", "/predict/batch handles two pictures", status == 200 and batch.get("images") == 2 and batch.get("failed") == 0, f"HTTP {status}")
         status, raw = self.call("api", "GET", "/metrics")
-        self.add("api", "/metrics counts the predictions", status == 200 and (b"roadsign_detections_total" in raw or b"roadsign_predict_seconds" in raw), f"HTTP {status}")
+        self.add("api", "/metrics is served", status == 200 and (b"roadsign_detections_total" in raw or b"roadsign_predict_seconds" in raw), f"HTTP {status}")
 
     def dashboard(self) -> None:
         answer = self.call("dashboard", "GET", "/_stcore/health")

@@ -177,3 +177,16 @@ def test_predictions_are_given_five_minutes_to_answer(tmp_path):
     (tmp_path / "runs" / "serving_cache").mkdir(parents=True)
     e2e.Checker(URLS, request=recording, picture=b"jpeg", root=tmp_path).run()
     assert timeouts and all(t >= 300 for t in timeouts)
+
+
+def test_a_recent_backup_passes_and_a_missing_one_is_only_skipped(tmp_path):
+    names = by_name(run(tmp_path))
+    assert names["a backup was made in the last 14 days"].status == "SKIP" and "backup.ps1" in names["a backup was made in the last 14 days"].detail
+    drive = tmp_path / "drive"
+    drive.mkdir()
+    (drive / "last_backup.json").write_text("{}")
+    again = tmp_path / "again"
+    again.mkdir()
+    (again / "configs").mkdir()
+    (again / "configs" / "backup_config.yaml").write_text(f"destination: \"{drive.as_posix()}\"\n")
+    assert by_name(run(again))["a backup was made in the last 14 days"].status == "PASS"

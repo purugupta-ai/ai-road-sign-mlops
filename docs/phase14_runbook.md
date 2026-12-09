@@ -54,6 +54,31 @@ Do not run the old laptop Prefect (`python -m src.orchestration.dashboards`) at 
 .\scripts\uninstall_autostart.ps1      # switch it off again
 ```
 
+## After a promotion: deploy, roll back, back up
+**Automatic deployment.** When the registry step changes which version serves (production or challenger), it now continues by itself:
+1. a dated copy of the MLflow database (a backup that exists before anything changes),
+2. the model bundle is exported (`python -m src.serving.run --export-bundle`, in its own process),
+3. the MLflow copy that Docker shows is refreshed (`python -m src.tracking.docker_store`),
+4. the running API is told to reload (`POST /reload`) and asked which versions it serves; they must match the registry.
+The result is a table in `artifacts\reports\deploy_<time>.md` and in Prefect under Artifacts. A failing step never undoes the promotion; the previous model keeps serving until it is fixed. If the API is not running the last step is skipped (it reads the bundle when it starts). If the API needs a key, set `ROAD_SIGN_API_KEY` in the environment of the pipeline worker. Settings and the off switch: `configs\deploy_config.yaml`.
+
+**Rollback (one command).**
+```powershell
+python -m src.registry.rollback --list                         # every version and which alias it holds
+python -m src.registry.rollback --model arch1 --to 1           # shows the plan only
+python -m src.registry.rollback --model arch1 --to 1 --yes     # moves the alias, then deploys it
+```
+Every rollback is recorded in `artifacts\registry\rollbacks.jsonl`. `--no-deploy` moves the alias only.
+
+**Backup.** `configs\backup_config.yaml` names the destination (set to a folder on `E:`) and what to copy: the MLflow database (dated copies, the last 10 kept), `mlruns`, the model bundle, the reports and the settings. Only new or changed files are copied and nothing is deleted from the backup. It finishes with `dvc push` (the data).
+```powershell
+.\scripts\backup.ps1            # run it after every training or promotion, and before a demo
+.\scripts\backup.ps1 -Status    # when was the last one
+```
+Restore (everything stopped): copy a `databases\mlflow_<time>.db` over `mlflow\mlflow.db`, copy `files\mlruns` back to `mlruns`, then `dvc pull`.
+
+**Recording the data state in DVC.** When `dvc status` shows only description files changed (check with `dvc diff`; the split must still read 695 / 153 / 153), record it without re-running anything: `dvc commit -f`, then `dvc push`, then `git add dvc.lock` and commit.
+
 ## Things to know
 - The secret scan reads the whole history. If it flags something that is not a secret (a sample string in a test, say), open the failed step; it names the file and commit. Tell me before changing anything.
 - Pull requests from other people never get access to your secrets; this project uses none (the Kaggle and Roboflow keys stay in your local `.env`). Training on Kaggle and the daily monitoring check run from your laptop through Prefect, not from GitHub.

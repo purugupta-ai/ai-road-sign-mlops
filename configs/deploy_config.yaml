@@ -1,0 +1,7 @@
+# What happens right after a promotion changed which version serves (production or challenger). Read by the registry flow and by the rollback command.
+enabled: true                       # false = promotion only moves the alias; export, refresh and reload stay manual
+bundle: true                        # export the model folder the API container reads (python -m src.serving.run --export-bundle)
+docker_copy: true                   # refresh the MLflow copy that the MLflow container shows (python -m src.tracking.docker_store)
+reload_url: "http://127.0.0.1:8000" # the running API; asked to load the new version, then asked which version it serves
+backup: true                        # a snapshot of the MLflow database first (see configs/backup_config.yaml)
+timeout_seconds: 900                # per step

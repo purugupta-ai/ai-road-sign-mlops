@@ -26,7 +26,7 @@ stages:
     outs:
     - path: data/raw
       hash: md5
-      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      md5: f0cef546a5abefcefec29c2504d34e03.dir
       size: 407744623
       nfiles: 2009
   validate:
@@ -42,7 +42,7 @@ stages:
       size: 686
     - path: data/raw
       hash: md5
-      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      md5: f0cef546a5abefcefec29c2504d34e03.dir
       size: 407744623
       nfiles: 2009
     - path: src/validation
@@ -202,7 +202,7 @@ stages:
     outs:
     - path: data/splits
       hash: md5
-      md5: 6a62319bf9717d3f8f05107867b153cc.dir
+      md5: bd543f9059d6d020f089b4b568f26c29.dir
       size: 159110
       nfiles: 2
   process:
@@ -210,12 +210,12 @@ stages:
     deps:
     - path: data/raw
       hash: md5
-      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      md5: f0cef546a5abefcefec29c2504d34e03.dir
       size: 407744623
       nfiles: 2009
     - path: data/splits
       hash: md5
-      md5: 6a62319bf9717d3f8f05107867b153cc.dir
+      md5: bd543f9059d6d020f089b4b568f26c29.dir
       size: 159110
       nfiles: 2
     - path: data/validated
@@ -267,12 +267,12 @@ stages:
     deps:
     - path: data/raw
       hash: md5
-      md5: 2dd3a4e318139b1d1bb622dca9b602d6.dir
+      md5: f0cef546a5abefcefec29c2504d34e03.dir
       size: 407744623
       nfiles: 2009
     - path: data/splits
       hash: md5
-      md5: 6a62319bf9717d3f8f05107867b153cc.dir
+      md5: bd543f9059d6d020f089b4b568f26c29.dir
       size: 159110
       nfiles: 2
     - path: data/validated

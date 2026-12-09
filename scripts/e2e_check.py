@@ -243,6 +243,13 @@ class Checker:
         recent = bool(logs) and time.time() - logs[-1].stat().st_mtime < 3600
         result("the API writes prediction logs", bool(logs), logs[-1].name if logs else "no log file yet", optional=True)
         result("the prediction log is being updated (last hour)", recent, "", optional=True)
+        try:
+            import yaml
+            dest = Path(yaml.safe_load((self.root / "configs" / "backup_config.yaml").read_text(encoding="utf-8"))["destination"])
+            age = (time.time() - (dest / "last_backup.json").stat().st_mtime) / 86400
+            result("a backup was made in the last 14 days", age < 14, f"{age:.1f} days ago" if age < 14 else f"{age:.0f} days ago: run .\\scripts\\backup.ps1", optional=True)
+        except (OSError, ValueError, KeyError, ImportError):
+            result("a backup was made in the last 14 days", False, "no backup yet (or its drive is not connected): run .\\scripts\\backup.ps1", optional=True)
         reports = sorted((self.root / "artifacts" / "monitoring" / "reports").glob("*/monitoring_report.md")) if (self.root / "artifacts" / "monitoring" / "reports").is_dir() else []
         result("a monitoring report exists", bool(reports), reports[-1].parent.name if reports else "run: python -m src.monitoring.run", optional=True)
 

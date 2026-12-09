@@ -1,0 +1,12 @@
+# Backup of what Git and DVC do not hold: the MLflow database, the model files, the registry bundle and the reports.
+# The data itself is backed up by DVC (dvc push), which this command runs as its last step.
+destination: "E:/Backups/AI_Road_Sign_MLOps_Fresh/mlops_backup"   # a different drive than the project
+keep_databases: 10                    # how many dated copies of mlflow.db to keep (older ones are removed)
+folders:                              # copied as they are; only new or changed files are copied; nothing is ever deleted from the backup
+  - "mlruns"
+  - "runs/serving_cache"
+  - "artifacts/reports"
+  - "artifacts/monitoring/decisions"
+  - "configs"
+include_env: false                    # true = also copy .env (it holds your Kaggle and Roboflow keys: keep the destination private)
+dvc_push: true

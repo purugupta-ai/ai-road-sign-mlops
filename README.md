@@ -50,7 +50,8 @@ flowchart LR
 | Monitoring | per-picture features, drift tests, Evidently report, retraining recommendation that waits for approval, alert rules, Grafana dashboard | `src/monitoring`, `docker/monitoring` |
 | Docker | API, dashboard, MLflow, Prefect, Prometheus, Grafana, Alertmanager, Pushgateway in one compose file, run in groups that fit a small laptop | `docker/`, `docker-compose.yml` |
 | CI/CD | GitHub Actions: tests, secret scan, compose and monitoring-config checks, image build and smoke test, image publishing on version tags | `.github/` |
-| Tests | about 380 unit tests that need no data, models or keys | `tests/` |
+| Operations | automatic deployment after a promotion (bundle export, API reload, version check), one-command rollback, backup of MLflow, models, reports and DVC data | `src/registry/deploy.py`, `src/registry/rollback.py`, `src/ops`, `scripts/` |
+| Tests | about 420 unit tests that need no data, models or keys | `tests/` |
 
 ## Quick start
 
@@ -62,6 +63,15 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python -m pytest -q                   # the whole test suite, no data needed
 ```
+
+### Setting the project up on a new machine
+
+1. Install Python 3.12, Git and Docker Desktop (WSL2 backend; give it 3 GB in `.wslconfig`, see `docker/wslconfig.example`).
+2. Clone the repository, create the environment and install (commands above).
+3. Copy `.env.example` to `.env` and fill in the Roboflow and Kaggle values. The file is ignored by Git; never commit it.
+4. Get the data: `dvc pull` (needs the DVC remote, a local folder by default; see `.dvc/config`), or press **data** in Prefect to download it from Roboflow again.
+5. Get a model: either train (Prefect **full-pipeline**), or restore the MLflow database and `mlruns` folder from a backup (`docs/phase14_runbook.md`, section Backup).
+6. Export the model bundle and start everything, as below.
 
 On the project's own machine, with the data and a trained model in place:
 
@@ -82,6 +92,16 @@ python scripts\e2e_check.py                   # one line per part of the pipelin
 | Prometheus | http://localhost:9090 |
 | Alertmanager | http://localhost:9094 |
 
+Every day of use: **Docker Desktop first, then `.\scripts\start_all.ps1`**. Day-to-day commands:
+
+| What | Command |
+|---|---|
+| Check the whole pipeline | `python scripts\e2e_check.py` |
+| Back up MLflow, models, reports and data | `.\scripts\backup.ps1` (weekly automatically: `.\scripts\schedule_backup.ps1`) |
+| Go back to an earlier model version | `python -m src.registry.rollback --list`, then `--model arch1 --to 1 --yes` |
+| Is the pipeline worker (schedules, Run buttons) alive | `python -m src.orchestration.worker status` |
+| Start everything at sign-in (optional) | `.\scripts\install_autostart.ps1` |
+
 Everything is bound to `127.0.0.1`, runs as a non-root user and has a memory limit. The full stack needs about 1.8 GB of memory in Docker.
 
 Step-by-step guides for each phase are in [`docs/`](docs/): [Docker](docs/phase12_runbook.md), [monitoring and retraining](docs/phase13_runbook.md), [CI/CD and the end-to-end check](docs/phase14_runbook.md).
@@ -101,6 +121,11 @@ Step-by-step guides for each phase are in [`docs/`](docs/): [Docker](docs/phase1
 - The classes describe **visible** appearance. Real retroreflectivity needs a retroreflectometer.
 - The validation set (153 pictures) is small, so small differences between models are not statistically meaningful, and the drift reference is correspondingly coarse.
 - Monitoring thresholds are starting values; tune them in `configs/monitoring_config.yaml` once real traffic exists.
+
+## Demonstration and roadmap
+
+- [`docs/DEMO.md`](docs/DEMO.md): a step-by-step guide for presenting the project, with what to start, what to click and what to say.
+- [`docs/OPEN_ITEMS.md`](docs/OPEN_ITEMS.md): the work that is on hold (more small-sign data, an optional React front end) and a few known manual steps.
 
 ## Project status
 

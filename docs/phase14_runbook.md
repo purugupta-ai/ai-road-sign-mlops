@@ -77,6 +77,10 @@ Every rollback is recorded in `artifacts\registry\rollbacks.jsonl`. `--no-deploy
 ```
 Restore (everything stopped): copy a `databases\mlflow_<time>.db` over `mlflow\mlflow.db`, copy `files\mlruns` back to `mlruns`, then `dvc pull`.
 
+**Weekly backup by itself.** `.\scripts\schedule_backup.ps1` creates a Windows scheduled task (Sunday 20:00; runs at the next start if the laptop was off). Switch off with `-Remove`. The `E:` drive must be connected then.
+
+**Both models at start.** Off by default (the 3 GB Docker VM is tight; a load once failed with 'Cannot allocate memory'). With `preload: ["challenger"]` in `configs/serving_docker.yaml` the API loads production, becomes ready, then loads the challenger in the background. Compare is fast straight after a restart. Cost: about 0.4 GB more in the API container (limit 2 GB; the whole stack then needs about 2.2 GB of the 3 GB given to Docker). Check with `docker stats`; if memory is short set `preload: []` and run `docker compose up -d api`.
+
 **Recording the data state in DVC.** When `dvc status` shows only description files changed (check with `dvc diff`; the split must still read 695 / 153 / 153), record it without re-running anything: `dvc commit -f`, then `dvc push`, then `git add dvc.lock` and commit.
 
 ## Things to know

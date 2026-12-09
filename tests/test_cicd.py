@@ -93,3 +93,14 @@ def test_the_scripts_start_and_stop_the_pipeline_worker_and_the_autostart_is_opt
     install = (ROOT / "scripts" / "install_autostart.ps1").read_text(encoding="utf-8")
     assert "Register-ScheduledTask" in install and "-WaitForDocker" in install and "RoadSignMLOps" in install
     assert "Unregister-ScheduledTask" in (ROOT / "scripts" / "uninstall_autostart.ps1").read_text(encoding="utf-8")
+
+
+def test_env_example_has_only_empty_secrets_and_the_weekly_backup_script_exists():
+    from pathlib import Path
+    root = Path(__file__).resolve().parent.parent
+    for line in (root / ".env.example").read_text(encoding="utf-8").splitlines():
+        if line.startswith(("ROBOFLOW_API_KEY", "KAGGLE_KEY", "KAGGLE_USERNAME", "ROAD_SIGN_API_KEY")):
+            assert line.split("=", 1)[1].strip() == "", f"a secret value in .env.example: {line.split('=')[0]}"
+    text = (root / "scripts" / "schedule_backup.ps1").read_text(encoding="utf-8")
+    assert "RoadSignBackup" in text and "-Remove" in text and "backup.ps1" in text
+    assert "preload" in (root / "configs" / "serving_docker.yaml").read_text(encoding="utf-8")

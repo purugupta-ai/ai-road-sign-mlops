@@ -1,4 +1,4 @@
-# Alertmanager groups and routes the alerts of alerts.yml. Alerts are always visible at http://localhost:9093 and in Grafana.
+# Alertmanager groups and routes the alerts of alerts.yml. Alerts are always visible at http://localhost:9094 (the container listens on 9093) and in Grafana.
 # To get them by email too, fill in the 'email' receiver below (use an app password, never your normal one) and make it the default route.
 route:
   receiver: dashboard-only

@@ -20,6 +20,7 @@ import base64
 import io
 import logging
 import os
+import threading
 import time
 import uuid
 from contextlib import asynccontextmanager
@@ -58,6 +59,8 @@ class Service:
         plog = settings["prediction_log"]
         self.prediction_log = PredictionLog(resolve(plog["dir"]), bool(plog.get("save_images", False)))
         self.started = time.time()
+        self.lock = threading.RLock()            # one load at a time: a request and the background preload never load the same model twice
+        self.preload_thread: threading.Thread | None = None
 
     def _registry_loader(self, alias: str) -> engine.LoadedModel:
         """The version with this alias: tries each architecture's registered model until one holds the alias."""
@@ -84,22 +87,41 @@ class Service:
             log.warning("warm-up failed (the first request will be slow): %s", error)
 
     def load(self, alias: str) -> engine.LoadedModel:
-        model = self.loader(alias)
-        self.warm_up(model)
-        self.models[alias] = model
-        self.errors.pop(alias, None)
-        self.metrics.model.labels(alias, model.arch, str(model.version)).set(1)
-        log.info("loaded %s v%s (%s) as %s", model.name, model.version, model.arch, alias)
-        return model
+        with self.lock:
+            model = self.loader(alias)
+            self.warm_up(model)
+            self.models[alias] = model
+            self.errors.pop(alias, None)
+            self.metrics.model.labels(alias, model.arch, str(model.version)).set(1)
+            log.info("loaded %s v%s (%s) as %s", model.name, model.version, model.arch, alias)
+            return model
 
     def get(self, alias: str) -> engine.LoadedModel:
         if alias not in self.models:
             try:
-                self.load(alias)
+                with self.lock:
+                    if alias not in self.models:                  # a request may have waited while the preload loaded it
+                        self.load(alias)
             except engine.ModelUnavailable as error:
                 self.errors[alias] = str(error)
                 raise HTTPException(503 if alias == self.s["registry"]["default_alias"] else 404, detail=str(error)) from error
         return self.models[alias]
+
+    def start_preload(self) -> None:
+        """Optional (setting 'preload'): load the other aliases in the background after the default one, so the first
+        'compare' after a restart is not slow. The service is already ready; a failure here is only logged."""
+        aliases = [a for a in self.s.get("preload", []) or [] if a not in self.models]
+        if not aliases:
+            return
+
+        def work():
+            for alias in aliases:
+                try:
+                    self.get(alias)
+                except Exception as error:                        # noqa: BLE001 - never harms serving
+                    log.warning("preload of '%s' failed (it loads on first use instead): %s", alias, getattr(error, "detail", error))
+        self.preload_thread = threading.Thread(target=work, name="preload", daemon=True)
+        self.preload_thread.start()
 
 
 def create_app(settings: dict | None = None, data_cfg: dict | None = None, loader=None, client=None) -> FastAPI:
@@ -120,6 +142,7 @@ def create_app(settings: dict | None = None, data_cfg: dict | None = None, loade
         except Exception as error:                                           # noqa: BLE001 - the service stays up and reports not ready
             service.errors[settings["registry"]["default_alias"]] = str(error)
             log.error("no model loaded at start: %s", error)
+        service.start_preload()
         yield
 
     app = FastAPI(title="Road sign reflectivity API", version="1.0", lifespan=lifespan,

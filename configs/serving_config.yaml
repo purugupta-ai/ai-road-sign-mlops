@@ -12,6 +12,7 @@ server:
   port: 8000
 device: "cpu"                      # "cpu" or "cuda"
 warmup: true                       # one throw-away prediction at start and after a reload, so the first real request is fast
+preload: []                        # aliases loaded in the background after start, e.g. ["challenger"] (uses more memory, makes Compare fast)
 limits:
   max_upload_mb: 15
   max_batch_files: 30              # pictures in one /predict/batch request

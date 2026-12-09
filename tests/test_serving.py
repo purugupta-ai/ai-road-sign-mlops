@@ -272,3 +272,17 @@ def test_any_other_header_value_counts_as_real_traffic(settings, tmp_path):
         body = c.post("/predict", files={"file": ("a.jpg", jpeg(), "image/jpeg")}, headers={"X-Test-Traffic": "0"}).json()
     assert "test_traffic" not in body
     assert len(list((tmp_path / "log").glob("predictions_*.jsonl"))) == 1
+
+
+def test_preload_loads_the_other_model_in_the_background_and_a_failure_is_harmless(settings):
+    models = {"production": fake_model(), "challenger": fake_model("challenger", "arch2", 1)}
+    with client_for({**settings, "preload": ["challenger"]}, models) as c:
+        service = c.app.state.service
+        service.preload_thread.join(timeout=10)
+        assert "challenger" in service.models                                # loaded before anyone asked
+        assert post(c, model="challenger").status_code == 200
+    with client_for({**settings, "preload": ["challenger"]}, {"production": fake_model()}) as c:   # no challenger exists
+        c.app.state.service.preload_thread.join(timeout=10)
+        assert c.get("/ready").status_code == 200                            # serving is unaffected
+    with client_for(settings, models) as c:                                  # default: nothing preloaded
+        assert c.app.state.service.preload_thread is None and "challenger" not in c.app.state.service.models

@@ -13,6 +13,7 @@ server:
   port: 8000
 device: "cpu"
 warmup: true
+preload: []                      # OFF: the 3 GB Docker VM is tight. To load the challenger at start use ["challenger"] (adds ~0.4 GB; check docker stats first)
 limits:
   max_upload_mb: 15
   max_batch_files: 30

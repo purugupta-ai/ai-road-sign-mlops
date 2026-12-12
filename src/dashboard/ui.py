@@ -10,8 +10,9 @@ LABEL_HEX = {"Reflective": TEAL, "Non-Reflective": ORANGE}
 
 CSS = f"""
 <style>
-#MainMenu, footer, [data-testid="stToolbar"], .stAppDeployButton, [data-testid="stAppDeployButton"], [data-testid="stDeployButton"], [data-testid="stToolbarActions"] {{ visibility: hidden; display: none; }}
+#MainMenu, footer, .stAppDeployButton, [data-testid="stAppDeployButton"], [data-testid="stDeployButton"], [data-testid="stToolbarActions"] {{ visibility: hidden; display: none; }}
 [data-testid="stHeader"] {{ background: transparent; }}
+[data-testid="stExpandSidebarButton"] {{ visibility: visible; display: flex; }}
 .block-container {{ padding-top: 1.4rem; padding-bottom: 3rem; max-width: 1280px; }}
 html, body, [class*="css"] {{ font-family: "Segoe UI", "Inter", system-ui, sans-serif; }}
 h2, h3, h4, h5 {{ color: {NAVY}; letter-spacing: -0.01em; }}
